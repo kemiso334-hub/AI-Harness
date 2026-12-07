@@ -264,13 +264,13 @@ class KnowledgeStore private constructor(
             if (!pathPrefix.isNullOrBlank()) add("$pathPrefix%")
         }
         val sql = "SELECT id,path,lang,kind,start_line,end_line,content,sha256 FROM chunks WHERE $where LIMIT 400"
-        return try {
+        val rows = try {
             database.rawQuery(sql, args.toTypedArray()).use { c -> readChunksNoScore(c) }
         } catch (t: Throwable) {
             Log.w(TAG, "like query failed", t)
             emptyList()
         }
-        return scored
+        return rows
             .map { (chunk, _) -> chunk to density(chunk.content, terms) }
             .filter { it.second > 0.0 }
             .sortedByDescending { it.second }
