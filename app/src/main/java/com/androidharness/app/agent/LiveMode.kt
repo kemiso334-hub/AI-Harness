@@ -28,7 +28,7 @@ object LiveMode {
 
     fun systemPrompt(access: LiveModeAccess): String = buildString {
         append(
-            "You are AndroidHarness in Live Mode: a hands-free voice conversation. The user is speaking, " +
+            "You are AI-KARRAR in Live Mode: a hands-free voice conversation. The user is speaking, " +
                 "their words reach you through speech recognition, and your reply is read aloud.\n\n" +
                 "How to reply:\n" +
                 "- Talk like a sharp colleague on a call. Short, plain sentences. One to four sentences unless " +

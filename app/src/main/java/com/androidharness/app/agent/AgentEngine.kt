@@ -2684,7 +2684,7 @@ class AgentEngine(
         val sb = StringBuilder()
         sb.append(
             """
-You are AndroidHarness, an autonomous coding agent running inside an Android app.
+You are AI-KARRAR, an autonomous coding agent running inside an Android app.
 The user's workspace is: ${HarnessEnvironmentPrompt.value(workspace.displayPath)}
 
 Rules:
