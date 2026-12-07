@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_service_label">"AndroidHarness"</string>
+    <string name="assistant_service_label">AI-KARRAR</string>
     <string name="assistant_input_hint">"اسأل عن هذه الشاشة"</string>
     <string name="assistant_input_hint_follow_up">"اطرح سؤالاً متابعة"</string>
     <string name="assistant_send">"إرسال"</string>

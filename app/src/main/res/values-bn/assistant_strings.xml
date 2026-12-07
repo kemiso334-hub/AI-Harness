@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_service_label">"AndroidHarness"</string>
+    <string name="assistant_service_label">AI-KARRAR</string>
     <string name="assistant_input_hint">"এই স্ক্রিন সম্পর্কে জিজ্ঞাসা করুন"</string>
     <string name="assistant_input_hint_follow_up">"আরেকটি প্রশ্ন করুন"</string>
     <string name="assistant_send">"পাঠান"</string>

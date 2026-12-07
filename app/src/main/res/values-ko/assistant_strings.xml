@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_service_label">"AndroidHarness"</string>
+    <string name="assistant_service_label">AI-KARRAR</string>
     <string name="assistant_input_hint">"이 화면에 대해 물어보세요"</string>
     <string name="assistant_input_hint_follow_up">"이어서 질문하기"</string>
     <string name="assistant_send">"보내기"</string>
