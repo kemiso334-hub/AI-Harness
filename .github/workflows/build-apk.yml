@@ -18,8 +18,14 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: |
+          yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          yes | sdkmanager --licenses || true
+
+      - name: Install platform 36 + build-tools
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" 2>&1 | tail -5 || true
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
