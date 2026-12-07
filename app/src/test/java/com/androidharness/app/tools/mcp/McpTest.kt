@@ -1,6 +1,6 @@
-package com.androidharness.app.tools.mcp
+package com.aikarrar.app.tools.mcp
 
-import com.androidharness.app.tools.ToolFailure
+import com.aikarrar.app.tools.ToolFailure
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject

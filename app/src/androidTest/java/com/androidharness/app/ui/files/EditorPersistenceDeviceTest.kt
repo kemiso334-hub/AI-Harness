@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.files
+package com.aikarrar.app.ui.files
 
 import android.view.View
 import android.view.ViewGroup
@@ -10,9 +10,9 @@ import androidx.activity.compose.setContent
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.theme.HarnessTheme
 import io.github.rosemoe.sora.widget.CodeEditor
 import java.io.File
 import java.util.Properties
@@ -59,7 +59,7 @@ class EditorPersistenceDeviceTest {
             open(sid, file.name).use { scenario ->
                 awaitEditor(scenario) { it.text.toString() == draft && it.isWordwrap }
                 awaitText("Recovered unsaved draft · file unchanged")
-                val reopenedSettings = com.androidharness.app.data.SettingsRepository(c.appContext).settings.first()
+                val reopenedSettings = com.aikarrar.app.data.SettingsRepository(c.appContext).settings.first()
                 assertTrue(reopenedSettings.editorMatchCase && reopenedSettings.editorRegexSearch)
                 assertArrayEquals(original, file.readBytes())
                 file.writeBytes(EditorFileCodec.encode(EditorFileCodec.decode(original)!!, "external\n"))

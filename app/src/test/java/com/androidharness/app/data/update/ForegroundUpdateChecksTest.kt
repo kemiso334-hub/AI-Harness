@@ -1,4 +1,4 @@
-package com.androidharness.app.data.update
+package com.aikarrar.app.data.update
 
 import kotlinx.coroutines.*
 import org.junit.Assert.*

@@ -1,6 +1,6 @@
-package com.androidharness.app.llm.debug
+package com.aikarrar.app.llm.debug
 
-import com.androidharness.app.llm.ProviderFactory
+import com.aikarrar.app.llm.ProviderFactory
 import java.net.InetAddress
 import java.net.ServerSocket
 import kotlin.concurrent.thread

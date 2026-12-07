@@ -1,7 +1,7 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.data.env.ShizukuState
-import com.androidharness.app.data.env.UserServiceState
+import com.aikarrar.app.data.env.ShizukuState
+import com.aikarrar.app.data.env.UserServiceState
 import org.junit.Assert.*
 import org.junit.Test
 

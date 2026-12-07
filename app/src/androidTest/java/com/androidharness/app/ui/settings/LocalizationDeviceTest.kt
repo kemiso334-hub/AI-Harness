@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
@@ -27,23 +27,23 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.R
-import com.androidharness.app.agent.PermissionMode
-import com.androidharness.app.data.AppSettings
-import com.androidharness.app.data.ModelShortcuts
-import com.androidharness.app.llm.ModelEntry
-import com.androidharness.app.llm.ProviderConfig
-import com.androidharness.app.llm.ProviderType
-import com.androidharness.app.ui.LocalDesktopLayout
-import com.androidharness.app.ui.automation.AutomationScreen
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.chat.components.ModelPickerSheet
-import com.androidharness.app.ui.common.localizedOptionLabel
-import com.androidharness.app.ui.files.FilesScreen
-import com.androidharness.app.ui.setup.SetupScreen
-import com.androidharness.app.ui.stats.StatsScreen
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.R
+import com.aikarrar.app.agent.PermissionMode
+import com.aikarrar.app.data.AppSettings
+import com.aikarrar.app.data.ModelShortcuts
+import com.aikarrar.app.llm.ModelEntry
+import com.aikarrar.app.llm.ProviderConfig
+import com.aikarrar.app.llm.ProviderType
+import com.aikarrar.app.ui.LocalDesktopLayout
+import com.aikarrar.app.ui.automation.AutomationScreen
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.components.ModelPickerSheet
+import com.aikarrar.app.ui.common.localizedOptionLabel
+import com.aikarrar.app.ui.files.FilesScreen
+import com.aikarrar.app.ui.setup.SetupScreen
+import com.aikarrar.app.ui.stats.StatsScreen
+import com.aikarrar.app.ui.theme.HarnessTheme
 import java.io.File
 import org.junit.Assert.*
 import org.junit.Before
@@ -715,9 +715,9 @@ class LocalizationDeviceTest {
         val answer = "# شرح بالعربية\n\nالنموذج GPT-5 · المسار /src/Main.kt · [المصدر](https://example.com/a?x=1&y=2)\n\n```javascript\n$code\n```\n\nرياضيات: ${'$'}x^2 = 4${'$'}"
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
             scenario.onActivity { activity -> show(activity, locale = "ar") {
-                com.androidharness.app.ui.chat.components.ChatAppearance {
+                com.aikarrar.app.ui.chat.components.ChatAppearance {
                     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp)) {
-                        com.androidharness.app.ui.chat.components.AssistantText(answer)
+                        com.aikarrar.app.ui.chat.components.AssistantText(answer)
                     }
                 }
             } }
@@ -745,9 +745,9 @@ class LocalizationDeviceTest {
                 {"type":"table","title":"مقارنة النماذج","columns":["النموذج","المسار"],"rows":[["GPT-5","/src/ملف.kt"],["Claude","https://example.com/a?x=1&y=2"]]}
                 ```""".trimIndent()
             scenario.onActivity { activity -> show(activity, scale = 1.5f, locale = "ar") {
-                com.androidharness.app.ui.chat.components.ChatAppearance {
+                com.aikarrar.app.ui.chat.components.ChatAppearance {
                     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(12.dp)) {
-                        com.androidharness.app.ui.chat.components.AssistantText(table)
+                        com.aikarrar.app.ui.chat.components.AssistantText(table)
                     }
                 }
             } }
@@ -769,9 +769,9 @@ class LocalizationDeviceTest {
         val answer = "# Penjelasan dalam bahasa Indonesia\n\nModel GPT-5 · jalur /src/Main.kt · [Sumber](https://example.com/a?x=1&y=2)\n\n```javascript\n$code\n```\n\nMatematika: ${'$'}x^2 = 4${'$'}"
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
             scenario.onActivity { activity -> show(activity, locale = "id") {
-                com.androidharness.app.ui.chat.components.ChatAppearance {
+                com.aikarrar.app.ui.chat.components.ChatAppearance {
                     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp)) {
-                        com.androidharness.app.ui.chat.components.AssistantText(answer)
+                        com.aikarrar.app.ui.chat.components.AssistantText(answer)
                     }
                 }
             } }
@@ -799,9 +799,9 @@ class LocalizationDeviceTest {
                 {"type":"table","title":"Perbandingan model","columns":["Model","Jalur"],"rows":[["GPT-5","/src/ملف.kt"],["Claude","https://example.com/a?x=1&y=2"]]}
                 ```""".trimIndent()
             scenario.onActivity { activity -> show(activity, scale = 1.5f, locale = "id") {
-                com.androidharness.app.ui.chat.components.ChatAppearance {
+                com.aikarrar.app.ui.chat.components.ChatAppearance {
                     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(12.dp)) {
-                        com.androidharness.app.ui.chat.components.AssistantText(table)
+                        com.aikarrar.app.ui.chat.components.AssistantText(table)
                     }
                 }
             } }

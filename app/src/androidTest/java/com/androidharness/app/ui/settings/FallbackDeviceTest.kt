@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -16,14 +16,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.ui.LocalDesktopLayout
-import com.androidharness.app.ui.LocalDesktopInput
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.chat.components.ModelPickerSheet
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.ui.LocalDesktopLayout
+import com.aikarrar.app.ui.LocalDesktopInput
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.components.ModelPickerSheet
+import com.aikarrar.app.ui.theme.HarnessTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
@@ -124,7 +124,7 @@ class FallbackDeviceTest {
             tap("Model options"); tap("Fallbacks"); await { find("For this chat") != null }; tap("Off"); scrollTo("Save fallbacks"); tap("Save fallbacks")
             await { c.runManager.controls.flow(sid).value.fallbackMode == FallbackMode.OFF }
             assertFalse(effectiveFallback(seeded, FallbackMode.OFF, null)!!.enabled)
-            val restored = com.androidharness.app.agent.TaskControlStore(File(c.appContext.filesDir, "task-controls")).flow(sid).value
+            val restored = com.aikarrar.app.agent.TaskControlStore(File(c.appContext.filesDir, "task-controls")).flow(sid).value
             assertEquals(FallbackMode.OFF, restored.fallbackMode)
         }
         File(c.appContext.filesDir, "task-controls/$sid.json").delete()

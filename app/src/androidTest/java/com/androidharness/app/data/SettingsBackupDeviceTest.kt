@@ -1,4 +1,4 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
 import android.net.Uri
 import android.content.ContentValues
@@ -6,8 +6,8 @@ import android.os.Build
 import android.provider.MediaStore
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.llm.ProviderType
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.llm.ProviderType
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.flow.first
@@ -25,8 +25,8 @@ class SettingsBackupDeviceTest {
         val savedSettings = container.settings.settings.first()
         val provider = container.providers.add("Backup device test", ProviderType.OPENAI_COMPAT,
             "https://example.com/v1", "test-model", "backup-fixture-key",
-            listOf(com.androidharness.app.llm.ProviderHeader("X-Custom-Token", "backup-fixture-header"),
-                com.androidharness.app.llm.ProviderHeader("X-Disabled", "disabled-value", false)))
+            listOf(com.aikarrar.app.llm.ProviderHeader("X-Custom-Token", "backup-fixture-header"),
+                com.aikarrar.app.llm.ProviderHeader("X-Disabled", "disabled-value", false)))
         val file = File(context.cacheDir, "settings-backup-device-test.hbackup")
         try {
             val backup = SettingsBackup(container)
@@ -39,7 +39,7 @@ class SettingsBackupDeviceTest {
                 val connection = restored.providers.single { it.config.id == provider.id }
                 assertEquals(provider.copy(headers = emptyList()), connection.config)
                 assertEquals(if (includeKeys) "backup-fixture-key" else null, connection.apiKey)
-                assertEquals(if (includeKeys) provider.headers else emptyList<com.androidharness.app.llm.ProviderHeader>(), connection.headers)
+                assertEquals(if (includeKeys) provider.headers else emptyList<com.aikarrar.app.llm.ProviderHeader>(), connection.headers)
                 assertFalse(file.readText(Charsets.ISO_8859_1).contains("backup-fixture-header"))
                 if (includeKeys) {
                     backup.restore(SettingsBackupFile(settings = AppSettings(), providers = listOf(connection)))

@@ -1,7 +1,7 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
-import com.androidharness.app.agent.StreamStalledException
-import com.androidharness.app.agent.stallGuard
+import com.aikarrar.app.agent.StreamStalledException
+import com.aikarrar.app.agent.stallGuard
 import java.net.InetAddress
 import java.net.ServerSocket
 import kotlin.concurrent.thread

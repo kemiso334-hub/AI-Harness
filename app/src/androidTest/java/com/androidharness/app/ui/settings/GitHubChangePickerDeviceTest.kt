@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.content.Intent
 import android.graphics.Bitmap
@@ -13,19 +13,19 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.androidharness.app.data.ThemeMode
-import com.androidharness.app.ui.theme.HarnessGlassMode
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.ui.theme.LocalHarnessGlassScene
-import com.androidharness.app.ui.theme.recordHarnessGlassScene
+import com.aikarrar.app.data.ThemeMode
+import com.aikarrar.app.ui.theme.HarnessGlassMode
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.ui.theme.LocalHarnessGlassScene
+import com.aikarrar.app.ui.theme.recordHarnessGlassScene
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.github.GitChange
-import com.androidharness.app.ui.github.GitHubChangePicker
-import com.androidharness.app.ui.github.GitHubCommitFooter
-import com.androidharness.app.ui.github.GitHubDialog
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.github.GitChange
+import com.aikarrar.app.ui.github.GitHubChangePicker
+import com.aikarrar.app.ui.github.GitHubCommitFooter
+import com.aikarrar.app.ui.github.GitHubDialog
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*

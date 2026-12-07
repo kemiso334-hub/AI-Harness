@@ -1,4 +1,4 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -171,7 +171,7 @@ class SecretRedactorTest {
     @Test
     fun `paths and prose survive`() {
         val raw = """
-            /data/data/com.androidharness.app/files/workspace/src/main/kotlin/Main.kt
+            /data/data/com.aikarrar.app/files/workspace/src/main/kotlin/Main.kt
             PWD=/home/sanuu/sanukey/coding/AndroidHarness
             The quick brown fox jumps over the lazy dog and then wanders off again.
             http://127.0.0.1:8080/health

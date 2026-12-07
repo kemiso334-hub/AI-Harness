@@ -1,4 +1,4 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4

@@ -1,11 +1,11 @@
-package com.androidharness.app.data.update
+package com.aikarrar.app.data.update
 
 import android.content.Context
 import android.content.ContextWrapper
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.env.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.env.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import okhttp3.*
@@ -85,7 +85,7 @@ class UpdateInstallDeviceTest {
         val manager = ShizukuManager(context, userServiceTag = "updater-${UUID.randomUUID()}")
         val access = DeviceAccessManager(context, manager, c.linuxEnv)
         val saved = access.store.preferences.first()
-        val scenario = androidx.test.core.app.ActivityScenario.launch(com.androidharness.app.ui.chat.ChatListTestActivity::class.java)
+        val scenario = androidx.test.core.app.ActivityScenario.launch(com.aikarrar.app.ui.chat.ChatListTestActivity::class.java)
         try {
             InstrumentationRegistry.getInstrumentation().runOnMainSync { manager.requestPermission() }
             try { withTimeout(60_000) { manager.serviceState.first { it.isReady } } }

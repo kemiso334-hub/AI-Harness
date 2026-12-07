@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.graphics.Bitmap
 import android.os.SystemClock
@@ -13,10 +13,10 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.theme.HarnessTheme
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -42,8 +42,8 @@ class SettingsExperienceDeviceTest {
                 }
             } } }
             await("Agent & workflow"); screenshot("coding-groups-dark")
-            click(c.appContext.getString(com.androidharness.app.R.string.settings_start_code))
-            click(c.appContext.getString(com.androidharness.app.R.string.settings_start_code_last))
+            click(c.appContext.getString(com.aikarrar.app.R.string.settings_start_code))
+            click(c.appContext.getString(com.aikarrar.app.R.string.settings_start_code_last))
             assertEquals(CodeStartMode.LAST_CODE, settings.value.codeStart)
             click(c.appContext.getString(SettingsPage.AGENT.title)); assertEquals(SettingsPage.AGENT, opened)
             click(c.appContext.getString(SettingsPage.ENVIRONMENT.title)); assertEquals(SettingsPage.ENVIRONMENT, opened)
@@ -59,9 +59,9 @@ class SettingsExperienceDeviceTest {
             click(c.appContext.getString(SettingsPage.ENVIRONMENT.title))
             await("Connections"); screenshot("terminal-connections-dark")
             assertNull(find("Access mode"))
-            assertNull(find(c.appContext.getString(com.androidharness.app.R.string.wireless_adb_explain_steps)))
+            assertNull(find(c.appContext.getString(com.aikarrar.app.R.string.wireless_adb_explain_steps)))
             click("How to connect")
-            await(c.appContext.getString(com.androidharness.app.R.string.wireless_adb_explain_steps))
+            await(c.appContext.getString(com.aikarrar.app.R.string.wireless_adb_explain_steps))
             click("How to connect")
             click("Advanced device access"); await("Access mode"); screenshot("terminal-advanced-expanded")
             click("Advanced device access")

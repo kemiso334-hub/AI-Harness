@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -16,14 +16,14 @@ import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.browser.BrowserController
-import com.androidharness.app.browser.BrowserToolActivity
-import com.androidharness.app.core.*
-import com.androidharness.app.data.ThemeMode
-import com.androidharness.app.ui.chat.components.*
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.browser.BrowserController
+import com.aikarrar.app.browser.BrowserToolActivity
+import com.aikarrar.app.core.*
+import com.aikarrar.app.data.ThemeMode
+import com.aikarrar.app.ui.chat.components.*
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.*

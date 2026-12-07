@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat.rich
+package com.aikarrar.app.ui.chat.rich
 
 import androidx.activity.compose.setContent
 import android.graphics.Bitmap
@@ -14,20 +14,20 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.*
-import com.androidharness.app.artifacts.ChatArtifact
-import com.androidharness.app.core.*
-import com.androidharness.app.core.response.RichResponse
-import com.androidharness.app.data.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.chat.ChatScreen
-import com.androidharness.app.ui.chat.ChatViewModel
-import com.androidharness.app.ui.chat.components.AssistantText
-import com.androidharness.app.ui.chat.components.ChatAppearance
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.artifacts.ChatArtifact
+import com.aikarrar.app.core.*
+import com.aikarrar.app.core.response.RichResponse
+import com.aikarrar.app.data.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.ChatScreen
+import com.aikarrar.app.ui.chat.ChatViewModel
+import com.aikarrar.app.ui.chat.components.AssistantText
+import com.aikarrar.app.ui.chat.components.ChatAppearance
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
@@ -148,8 +148,8 @@ After the callout."""
             tap("Ask about this")
             assertTrue(followUp.context.contains("Break length: 10 minutes"))
             scenario.onActivity { host ->
-                fun preview(view: android.view.View): com.androidharness.app.artifacts.ArtifactWebView? {
-                    if (view is com.androidharness.app.artifacts.ArtifactWebView) return view
+                fun preview(view: android.view.View): com.aikarrar.app.artifacts.ArtifactWebView? {
+                    if (view is com.aikarrar.app.artifacts.ArtifactWebView) return view
                     if (view is android.view.ViewGroup) for (i in 0 until view.childCount) preview(view.getChildAt(i))?.let { return it }
                     return null
                 }

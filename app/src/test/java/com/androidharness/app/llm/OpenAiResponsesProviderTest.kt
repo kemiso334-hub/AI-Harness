@@ -1,9 +1,9 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
-import com.androidharness.app.agent.ThinkingLevel
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.core.ToolCallData
+import com.aikarrar.app.agent.ThinkingLevel
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.core.ToolCallData
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -84,7 +84,7 @@ class OpenAiResponsesProviderTest {
                     role = Role.TOOL,
                     text = "file body",
                     toolCallId = "call_1",
-                    imageData = listOf(com.androidharness.app.core.ImageData("image/png", "base64data")),
+                    imageData = listOf(com.aikarrar.app.core.ImageData("image/png", "base64data")),
                 ),
             ),
             tools = emptyList(),

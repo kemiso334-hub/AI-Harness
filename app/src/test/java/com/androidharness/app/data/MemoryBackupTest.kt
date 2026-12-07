@@ -1,7 +1,7 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
-import com.androidharness.app.data.db.MemoryEntity
-import com.androidharness.app.data.db.SnippetEntity
+import com.aikarrar.app.data.db.MemoryEntity
+import com.aikarrar.app.data.db.SnippetEntity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

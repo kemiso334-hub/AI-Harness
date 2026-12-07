@@ -1,4 +1,4 @@
-package com.androidharness.app.config
+package com.aikarrar.app.config
 
 import android.graphics.Bitmap
 import android.os.Bundle
@@ -16,14 +16,14 @@ import androidx.javascriptengine.JavaScriptSandbox
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.settings.ConfigurationSection
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.settings.ConfigurationSection
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.serialization.json.*
@@ -165,16 +165,16 @@ class ConfigurationDeviceTest {
             val fs = FileFs(root)
             val config = HarnessConfigLoader(environment = { "env-secret" }, secret = { "saved-secret" }).load(fs)
             assertEquals(mapOf("A" to "env-secret", "B" to "file-secret", "C" to "saved-secret"), config.servers.single().env)
-            val ctx = com.androidharness.app.tools.ToolContext(fs, configuration = config)
-            val write = com.androidharness.app.tools.MemoryWriteTool()
+            val ctx = com.aikarrar.app.tools.ToolContext(fs, configuration = config)
+            val write = com.aikarrar.app.tools.MemoryWriteTool()
             write.execute(buildJsonObject { put("content", "one\ntwo\nthree"); put("mode", "replace") }, ctx)
             assertEquals("two\nthree\n", root.resolve("notes/core.md").readText())
             write.execute(buildJsonObject { put("topic", "architecture"); put("content", "Topic fixture") }, ctx)
             assertTrue(root.resolve("notes/topics/architecture.md").exists())
             assertFalse(root.resolve(".harness/memory.md").exists())
-            val read = com.androidharness.app.tools.MemoryReadTool().execute(buildJsonObject { put("topic", "architecture") }, ctx)
+            val read = com.aikarrar.app.tools.MemoryReadTool().execute(buildJsonObject { put("topic", "architecture") }, ctx)
             assertTrue(read.output.contains("Topic fixture"))
-            val search = com.androidharness.app.tools.MemorySearchTool().execute(buildJsonObject { put("query", "Topic") }, ctx)
+            val search = com.aikarrar.app.tools.MemorySearchTool().execute(buildJsonObject { put("query", "Topic") }, ctx)
             assertTrue(search.output.contains("notes/topics/architecture.md"))
         } finally { root.deleteRecursively() }
     }
@@ -184,7 +184,7 @@ class ConfigurationDeviceTest {
         val context = object : android.content.ContextWrapper(c.appContext) {
             override fun getFilesDir() = root.resolve("manager").apply { mkdirs() }
         }
-        val manager = com.androidharness.app.tools.mcp.McpManager(context, c.linuxEnv, c.keys)
+        val manager = com.aikarrar.app.tools.mcp.McpManager(context, c.linuxEnv, c.keys)
         val first = FixtureMcpServer("First workspace")
         val second = FixtureMcpServer("Second workspace")
         try {
@@ -203,8 +203,8 @@ class ConfigurationDeviceTest {
             val toolsB = manager.activeTools(fsB, configB, leaseId = "b-one")
             assertEquals("mcp__fixture__echo", toolsA.single().name)
             assertEquals(toolsA.single().name, toolsB.single().name)
-            suspend fun echo(tools: List<com.androidharness.app.tools.Tool>, fs: FileFs) =
-                tools.single().execute(buildJsonObject {}, com.androidharness.app.tools.ToolContext(fs)).output
+            suspend fun echo(tools: List<com.aikarrar.app.tools.Tool>, fs: FileFs) =
+                tools.single().execute(buildJsonObject {}, com.aikarrar.app.tools.ToolContext(fs)).output
             assertTrue(echo(toolsA, fsA).contains("First workspace"))
             assertTrue(echo(toolsB, fsB).contains("Second workspace"))
             assertEquals(1, first.initializations.get())

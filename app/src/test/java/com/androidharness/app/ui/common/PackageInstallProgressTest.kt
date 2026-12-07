@@ -1,6 +1,6 @@
-package com.androidharness.app.ui.common
+package com.aikarrar.app.ui.common
 
-import com.androidharness.app.data.env.EnvState
+import com.aikarrar.app.data.env.EnvState
 import org.junit.Assert.*
 import org.junit.Test
 

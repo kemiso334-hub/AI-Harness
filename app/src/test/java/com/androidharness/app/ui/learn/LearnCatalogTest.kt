@@ -1,12 +1,12 @@
-package com.androidharness.app.ui.learn
+package com.aikarrar.app.ui.learn
 
-import com.androidharness.app.data.FeatureAvailability
-import com.androidharness.app.ui.settings.AgentSettingsCatalog
-import com.androidharness.app.ui.settings.SettingsPage
-import com.androidharness.app.ui.settings.matchingSettingsEntries
-import com.androidharness.app.ui.settings.settingsDeepLink
-import com.androidharness.app.ui.settings.settingsHomePages
-import com.androidharness.app.ui.settings.settingsTestStrings
+import com.aikarrar.app.data.FeatureAvailability
+import com.aikarrar.app.ui.settings.AgentSettingsCatalog
+import com.aikarrar.app.ui.settings.SettingsPage
+import com.aikarrar.app.ui.settings.matchingSettingsEntries
+import com.aikarrar.app.ui.settings.settingsDeepLink
+import com.aikarrar.app.ui.settings.settingsHomePages
+import com.aikarrar.app.ui.settings.settingsTestStrings
 import java.io.File
 import java.net.URI
 import java.util.Locale

@@ -1,8 +1,8 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.data.SteeringMode
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.data.SteeringMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue

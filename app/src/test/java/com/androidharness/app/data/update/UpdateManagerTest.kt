@@ -1,4 +1,4 @@
-package com.androidharness.app.data.update
+package com.aikarrar.app.data.update
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

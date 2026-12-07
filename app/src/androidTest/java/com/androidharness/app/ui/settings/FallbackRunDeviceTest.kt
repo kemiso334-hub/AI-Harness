@@ -1,12 +1,12 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.Role
-import com.androidharness.app.llm.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.llm.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.*

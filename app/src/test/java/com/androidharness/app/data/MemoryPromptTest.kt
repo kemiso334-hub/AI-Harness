@@ -1,6 +1,6 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
-import com.androidharness.app.data.db.MemoryEntity
+import com.aikarrar.app.data.db.MemoryEntity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

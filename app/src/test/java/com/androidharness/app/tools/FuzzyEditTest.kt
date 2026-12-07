@@ -1,7 +1,7 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.tools.FuzzyEdit.Level
-import com.androidharness.app.tools.FuzzyEdit.Result
+import com.aikarrar.app.tools.FuzzyEdit.Level
+import com.aikarrar.app.tools.FuzzyEdit.Result
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

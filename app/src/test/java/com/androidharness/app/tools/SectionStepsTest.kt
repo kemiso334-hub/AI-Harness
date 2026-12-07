@@ -1,15 +1,15 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.agent.PermissionMode
-import com.androidharness.app.data.AgentSettingsAccess
-import com.androidharness.app.data.AppSettings
-import com.androidharness.app.data.CustomSettingsItem
-import com.androidharness.app.data.CustomSettingsSection
-import com.androidharness.app.data.CustomSettingsSections
-import com.androidharness.app.ui.chat.components.SectionsDiff
-import com.androidharness.app.ui.chat.components.sectionsDiff
-import com.androidharness.app.ui.settings.AgentSettingsCatalog
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.agent.PermissionMode
+import com.aikarrar.app.data.AgentSettingsAccess
+import com.aikarrar.app.data.AppSettings
+import com.aikarrar.app.data.CustomSettingsItem
+import com.aikarrar.app.data.CustomSettingsSection
+import com.aikarrar.app.data.CustomSettingsSections
+import com.aikarrar.app.ui.chat.components.SectionsDiff
+import com.aikarrar.app.ui.chat.components.sectionsDiff
+import com.aikarrar.app.ui.settings.AgentSettingsCatalog
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject

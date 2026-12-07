@@ -1,6 +1,6 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
-import com.androidharness.app.IHarnessService
+import com.aikarrar.app.IHarnessService
 import java.lang.reflect.Proxy
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch

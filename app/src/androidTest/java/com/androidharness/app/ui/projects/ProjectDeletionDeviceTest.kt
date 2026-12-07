@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.projects
+package com.aikarrar.app.ui.projects
 
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -11,15 +11,15 @@ import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.automation.*
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.data.db.ProjectEntity
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.automation.*
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.data.db.ProjectEntity
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.*

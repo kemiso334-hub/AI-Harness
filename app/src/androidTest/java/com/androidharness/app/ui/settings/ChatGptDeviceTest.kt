@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
@@ -9,16 +9,16 @@ import androidx.compose.runtime.remember
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.agent.*
-import com.androidharness.app.chatgpt.ChatGptProvider
-import com.androidharness.app.chatgpt.ChatGptThinking
-import com.androidharness.app.ui.chat.components.MainHeader
-import com.androidharness.app.ui.chat.components.ModelPickerSheet
-import com.androidharness.app.core.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.chatgpt.ChatGptProvider
+import com.aikarrar.app.chatgpt.ChatGptThinking
+import com.aikarrar.app.ui.chat.components.MainHeader
+import com.aikarrar.app.ui.chat.components.ModelPickerSheet
+import com.aikarrar.app.core.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeout
@@ -40,8 +40,8 @@ class ChatGptDeviceTest {
     @Test fun liveAccountReadsLimitsService() = runBlocking {
         assumeTrue("Pass liveUsageRead=true to check limits access", InstrumentationRegistry.getArguments().getString("liveUsageRead") == "true")
         ActivityScenario.launch(MainActivity::class.java).use {
-            val config = withTimeout(10_000) { container.providers.providers.first { list -> list.any { com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) } } }
-                .first { com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) }
+            val config = withTimeout(10_000) { container.providers.providers.first { list -> list.any { com.aikarrar.app.chatgpt.ChatGptProtocol.isProvider(it.id) } } }
+                .first { com.aikarrar.app.chatgpt.ChatGptProtocol.isProvider(it.id) }
             val token = container.chatGpt.accessToken(config.id)
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 val client = OkHttpClient.Builder().followRedirects(false).callTimeout(25, java.util.concurrent.TimeUnit.SECONDS).build()
@@ -61,8 +61,8 @@ class ChatGptDeviceTest {
     @Test fun liveAccountReportsUsageMetadata() = runBlocking {
         assumeTrue("Pass liveUsage=true to inspect usage metadata", InstrumentationRegistry.getArguments().getString("liveUsage") == "true")
         ActivityScenario.launch(MainActivity::class.java).use {
-            val config = withTimeout(10_000) { container.providers.providers.first { list -> list.any { com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) } } }
-                .first { com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) }
+            val config = withTimeout(10_000) { container.providers.providers.first { list -> list.any { com.aikarrar.app.chatgpt.ChatGptProtocol.isProvider(it.id) } } }
+                .first { com.aikarrar.app.chatgpt.ChatGptProtocol.isProvider(it.id) }
             val metadata = java.util.concurrent.atomic.AtomicReference<Map<String, String>>(emptyMap())
             val client = OkHttpClient.Builder().followRedirects(false).addNetworkInterceptor { chain ->
                 chain.proceed(chain.request()).also { response ->
@@ -139,8 +139,8 @@ class ChatGptDeviceTest {
         assumeTrue("Pass probeChatGpt=true to check model access", InstrumentationRegistry.getArguments().getString("probeChatGpt") == "true")
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             val config = withTimeout(10_000) {
-                container.providers.providers.first { providers -> providers.any { com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) } }
-            }.first { com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) }
+                container.providers.providers.first { providers -> providers.any { com.aikarrar.app.chatgpt.ChatGptProtocol.isProvider(it.id) } }
+            }.first { com.aikarrar.app.chatgpt.ChatGptProtocol.isProvider(it.id) }
             val models = withTimeout(150_000) { container.chatGpt.discoverModels(config.id) }
             val expected = setOf("gpt-6.1-sol", "gpt-6-sol", "gpt-6-luna")
             assertTrue(models.map { it.id }.toString(), models.map { it.id }.containsAll(expected))
@@ -194,8 +194,8 @@ class ChatGptDeviceTest {
         assumeTrue("Pass liveChatGpt=true after signing in", InstrumentationRegistry.getArguments().getString("liveChatGpt") == "true")
         val scenario = ActivityScenario.launch(MainActivity::class.java)
         try {
-        var config = withTimeout(10_000) { container.providers.providers.first { list -> list.any { com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) } } }
-            .first { com.androidharness.app.chatgpt.ChatGptProtocol.isProvider(it.id) }
+        var config = withTimeout(10_000) { container.providers.providers.first { list -> list.any { com.aikarrar.app.chatgpt.ChatGptProtocol.isProvider(it.id) } } }
+            .first { com.aikarrar.app.chatgpt.ChatGptProtocol.isProvider(it.id) }
         report("CHATGPT_CACHED_MODEL_IDS: ${container.chatGpt.state.value.accounts.first { it.providerId == config.id }.models.map { it.id }}")
         if (InstrumentationRegistry.getArguments().getString("refreshChatGpt") == "true") {
             println("CHATGPT_APP_INTERNET_PERMISSION: ${instrumentation.targetContext.checkSelfPermission(android.Manifest.permission.INTERNET)}")

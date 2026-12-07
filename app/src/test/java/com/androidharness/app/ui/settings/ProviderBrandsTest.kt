@@ -1,6 +1,6 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
-import com.androidharness.app.llm.ProviderType
+import com.aikarrar.app.llm.ProviderType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue

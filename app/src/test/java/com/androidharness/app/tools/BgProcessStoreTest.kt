@@ -1,7 +1,7 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.data.BgProcessEntry
-import com.androidharness.app.data.BgProcessStore
+import com.aikarrar.app.data.BgProcessEntry
+import com.aikarrar.app.data.BgProcessStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -13,7 +13,7 @@ import java.io.File
 class BgProcessStoreTest {
     @Test fun `chat and workspace job scopes retain legacy records without mixing owners`() {
         val root = tmp.newFolder("workspace")
-        val ctx = ToolContext(com.androidharness.app.workspace.FileFs(root), sessionId = "current")
+        val ctx = ToolContext(com.aikarrar.app.workspace.FileFs(root), sessionId = "current")
         val entry = BgProcessEntry(1, "server", root.path, "log", ownerSessionId = "other")
         assertFalse(backgroundJobMatches(entry, "chat", ctx))
         assertTrue(backgroundJobMatches(entry, "chat", ctx.copy(sessionId = "other")))
@@ -28,7 +28,7 @@ class BgProcessStoreTest {
             "echo done" to 0, "exec /bin/sh -c 'exit 7'" to 7, "if then" to 2)
         for ((command, expected) in cases) {
             val status = File(tmp.root, "job '${expected}.exit")
-            val process = ProcessBuilder("/bin/sh", "-c", com.androidharness.app.data.backgroundCommand(command, status.path))
+            val process = ProcessBuilder("/bin/sh", "-c", com.aikarrar.app.data.backgroundCommand(command, status.path))
                 .redirectErrorStream(true).start()
             val output = process.inputStream.bufferedReader().readText()
             assertTrue(process.waitFor(5, java.util.concurrent.TimeUnit.SECONDS))

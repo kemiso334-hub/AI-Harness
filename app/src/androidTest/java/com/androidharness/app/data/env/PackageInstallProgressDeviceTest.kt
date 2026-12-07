@@ -1,4 +1,4 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
 import android.content.ContextWrapper
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -26,7 +26,7 @@ import java.util.zip.GZIPOutputStream
 class PackageInstallProgressDeviceTest {
     @Test fun approvingInstallKeepsItsCardStateUntilInstallationFinishes() = runBlocking {
         val app = InstrumentationRegistry.getInstrumentation().targetContext
-        val c = (app.applicationContext as com.androidharness.app.HarnessApp).container
+        val c = (app.applicationContext as com.aikarrar.app.HarnessApp).container
         val root = File(app.cacheDir, "install-card-${System.nanoTime()}").apply { mkdirs() }
         val context = object : ContextWrapper(app) {
             override fun getFilesDir() = File(root, "files").apply { mkdirs() }
@@ -41,12 +41,12 @@ class PackageInstallProgressDeviceTest {
             release.await()
             error("Controlled install failure")
         })
-        val manager = com.androidharness.app.agent.RunManager(context, c.engine, c.sessions, c.checkpoints,
+        val manager = com.aikarrar.app.agent.RunManager(context, c.engine, c.sessions, c.checkpoints,
             c.workspace, env, c.settings, c.todoStore, c.providers)
-        val request = com.androidharness.app.agent.EnvironmentRequest(
-            com.androidharness.app.core.ToolCallData("install-call", "shell", "{}"), "python3 --version", listOf("python"))
+        val request = com.aikarrar.app.agent.EnvironmentRequest(
+            com.aikarrar.app.core.ToolCallData("install-call", "shell", "{}"), "python3 --version", listOf("python"))
         @Suppress("UNCHECKED_CAST")
-        val state = manager.live("install-progress-fixture") as kotlinx.coroutines.flow.MutableStateFlow<com.androidharness.app.agent.RunManager.LiveRunState>
+        val state = manager.live("install-progress-fixture") as kotlinx.coroutines.flow.MutableStateFlow<com.aikarrar.app.agent.RunManager.LiveRunState>
         state.value = state.value.copy(turnId = "fixture-turn", pendingEnvironment = request)
         try {
             assertTrue(manager.respondToRemoteEnvironment("install-progress-fixture", "fixture-turn", "install-call", true))

@@ -1,6 +1,6 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.tools.ShellPolicy
+import com.aikarrar.app.tools.ShellPolicy
 import org.junit.Assert.*
 import org.junit.Test
 

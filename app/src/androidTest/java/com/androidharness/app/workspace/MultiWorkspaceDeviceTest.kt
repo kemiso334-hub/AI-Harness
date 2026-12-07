@@ -1,4 +1,4 @@
-package com.androidharness.app.workspace
+package com.aikarrar.app.workspace
 
 import android.content.Intent
 import android.graphics.Rect
@@ -7,15 +7,15 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.core.ToolCallData
-import com.androidharness.app.data.db.AppDatabase
-import com.androidharness.app.data.db.SessionEntity
-import com.androidharness.app.llm.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.core.ToolCallData
+import com.aikarrar.app.data.db.AppDatabase
+import com.aikarrar.app.data.db.SessionEntity
+import com.aikarrar.app.llm.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import org.junit.Assert.*
@@ -23,10 +23,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
-import com.androidharness.app.tools.Tool
-import com.androidharness.app.tools.ToolContext
-import com.androidharness.app.tools.ToolResult
-import com.androidharness.app.tools.Schema
+import com.aikarrar.app.tools.Tool
+import com.aikarrar.app.tools.ToolContext
+import com.aikarrar.app.tools.ToolResult
+import com.aikarrar.app.tools.Schema
 import kotlinx.serialization.json.JsonObject
 
 @RunWith(AndroidJUnit4::class)
@@ -67,9 +67,9 @@ class MultiWorkspaceDeviceTest {
             val b = manager.addShellProject(root.resolve("b").apply { mkdirs() }.path)
             db.dao().insertSession(SessionEntity("chat", "Multi", 1, 1, projectId = a.id))
             root.resolve("a/same.txt").writeText("changed")
-            db.dao().insertCheckpoint(com.androidharness.app.data.db.CheckpointEntity("cp", "chat", "old-turn", "same.txt",
+            db.dao().insertCheckpoint(com.aikarrar.app.data.db.CheckpointEntity("cp", "chat", "old-turn", "same.txt",
                 java.util.Base64.getEncoder().encodeToString("original".toByteArray()), true, false, 1))
-            db.dao().upsertSessionFileChange(com.androidharness.app.data.db.SessionFileChangeEntity("chat", "same.txt", hasBase = true))
+            db.dao().upsertSessionFileChange(com.aikarrar.app.data.db.SessionFileChangeEntity("chat", "same.txt", hasBase = true))
             val selected = ChatWorkspaceSelection(a.id, listOf(ChatWorkspaceGrant(a.id, true), ChatWorkspaceGrant(b.id)))
             manager.assignSelection("chat", selected)
             assertTrue(runCatching { manager.deleteProject(b) }.isFailure)
@@ -83,7 +83,7 @@ class MultiWorkspaceDeviceTest {
             assertFalse(fs.binding(b.id).canEdit)
             assertEquals(fs.key(a.id, "same.txt"), db.dao().checkpointsForTurn("chat", "old-turn").single().relPath)
             assertEquals(fs.key(a.id, "same.txt"), db.dao().sessionFileChangesFlow("chat").first().single().relPath)
-            assertEquals(1, com.androidharness.app.data.CheckpointStore(db.dao()).rewind("chat", "old-turn", fs).restored)
+            assertEquals(1, com.aikarrar.app.data.CheckpointStore(db.dao()).rewind("chat", "old-turn", fs).restored)
             assertEquals("original", root.resolve("a/same.txt").readText())
             db.dao().deleteProject(b)
             assertTrue(runCatching { manager.forSession("chat") }.isFailure)

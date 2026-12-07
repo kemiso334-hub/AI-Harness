@@ -1,4 +1,4 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonPrimitive
@@ -13,7 +13,7 @@ import org.junit.Test
 /** web_search with several providers on: auto fall-through, a named provider, and providers that are off. */
 class WebSearchProvidersTest {
 
-    private val ctx = ToolContext(com.androidharness.app.workspace.FileFs(java.io.File("/tmp")))
+    private val ctx = ToolContext(com.aikarrar.app.workspace.FileFs(java.io.File("/tmp")))
     private val tag = System.nanoTime().toString()
 
     private fun client(respond: (okhttp3.Request) -> Pair<Int, String>) = okhttp3.OkHttpClient.Builder()

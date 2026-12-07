@@ -1,9 +1,9 @@
-package com.androidharness.app.browser
+package com.aikarrar.app.browser
 
-import com.androidharness.app.browser.HistoryStepOutcome.Bounce
-import com.androidharness.app.browser.HistoryStepOutcome.Correct
-import com.androidharness.app.browser.HistoryStepOutcome.Landed
-import com.androidharness.app.browser.HistoryStepOutcome.Stalled
+import com.aikarrar.app.browser.HistoryStepOutcome.Bounce
+import com.aikarrar.app.browser.HistoryStepOutcome.Correct
+import com.aikarrar.app.browser.HistoryStepOutcome.Landed
+import com.aikarrar.app.browser.HistoryStepOutcome.Stalled
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

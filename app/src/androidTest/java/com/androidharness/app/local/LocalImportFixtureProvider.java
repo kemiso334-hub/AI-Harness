@@ -1,4 +1,4 @@
-package com.androidharness.app.local;
+package com.aikarrar.app.local;
 
 import android.database.Cursor;
 import android.database.MatrixCursor;

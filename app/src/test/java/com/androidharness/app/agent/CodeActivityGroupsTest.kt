@@ -1,10 +1,10 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.agent.CodeActivityGroups.Slot
-import com.androidharness.app.agent.CodeActivityGroups.Verb
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.core.ToolCallData
+import com.aikarrar.app.agent.CodeActivityGroups.Slot
+import com.aikarrar.app.agent.CodeActivityGroups.Verb
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.core.ToolCallData
 import org.junit.Assert.*
 import org.junit.Test
 

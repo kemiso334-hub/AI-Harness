@@ -1,11 +1,11 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.*
-import com.androidharness.app.llm.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.llm.*
 import java.io.File
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -30,7 +30,7 @@ class RuntimeRecoveryDeviceTest {
         "fixture", PermissionMode.FULL_AUTO, AgentMode.ACT, 1024, 32000, ThinkingLevel.OFF, 10, notifyOnFinish = false)
 
     @Test fun chatResumeKeepsContinuationInModelContextWithoutShowingItInSearch() = runBlocking {
-        val sid = c.sessions.createSession("Continuation fixture", conversation = com.androidharness.app.data.ConversationConfig(com.androidharness.app.data.ConversationKind.CHAT))
+        val sid = c.sessions.createSession("Continuation fixture", conversation = com.aikarrar.app.data.ConversationConfig(com.aikarrar.app.data.ConversationKind.CHAT))
         var calls = 0
         var resumedHistory = emptyList<ChatMessage>()
         val provider = object : LlmProvider {

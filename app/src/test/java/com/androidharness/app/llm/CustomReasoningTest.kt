@@ -1,9 +1,9 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.data.ChatModelSelection
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.data.ChatModelSelection
 import kotlinx.serialization.json.*
 import okhttp3.OkHttpClient
 import org.junit.Assert.*

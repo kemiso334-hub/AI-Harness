@@ -1,13 +1,13 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.core.*
-import com.androidharness.app.data.AppSettings
-import com.androidharness.app.llm.*
-import com.androidharness.app.tools.*
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.core.*
+import com.aikarrar.app.data.AppSettings
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.tools.*
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.serialization.json.JsonObject

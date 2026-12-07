@@ -1,7 +1,7 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -10,7 +10,7 @@ import org.junit.Test
 class ContextHygieneTest {
     @Test fun evictedAndUnsupportedToolImagesNeverRetainATrueAttachmentClaim() {
         val tool = ChatMessage(Role.TOOL, "{\"ok\":true,\"image_attached\":true,\"image_id\":\"img_one\"}",
-            toolName = "view_chat_image", imageData = listOf(com.androidharness.app.core.ImageData("image/png", "first")))
+            toolName = "view_chat_image", imageData = listOf(com.aikarrar.app.core.ImageData("image/png", "first")))
         val evicted = ContextHygiene.shrinkToolResults(listOf(tool), maxImages = 0).single()
         assertTrue(evicted.isError); assertTrue(evicted.text.contains("\"image_attached\":false"))
         assertTrue(evicted.text.contains("not_in_current_context")); assertTrue(evicted.imageData.isEmpty())
@@ -21,10 +21,10 @@ class ContextHygieneTest {
     }
 
     @Test fun newestToolBatchImagesAllReachTheNextRequest() {
-        val calls = (1..4).map { com.androidharness.app.core.ToolCallData("image-$it", "view_chat_image", "{}") }
+        val calls = (1..4).map { com.aikarrar.app.core.ToolCallData("image-$it", "view_chat_image", "{}") }
         val history = listOf(ChatMessage(Role.ASSISTANT, toolCalls = calls)) + calls.map {
             ChatMessage(Role.TOOL, "{\"ok\":true,\"image_attached\":true}", toolCallId = it.id,
-                toolName = it.name, imageData = listOf(com.androidharness.app.core.ImageData("image/png", it.id)))
+                toolName = it.name, imageData = listOf(com.aikarrar.app.core.ImageData("image/png", it.id)))
         }
         val current = ContextHygiene.shrinkToolResults(history)
         assertEquals(4, current.sumOf { it.imageData.size })
@@ -34,7 +34,7 @@ class ContextHygieneTest {
     }
 
     @Test fun everyPhotoInTheNewestUserMessageIsSentWhileOlderPhotosKeepTheBudget() {
-        fun photos(n: Int, tag: String) = (1..n).map { com.androidharness.app.core.ImageData("image/png", "$tag-$it") }
+        fun photos(n: Int, tag: String) = (1..n).map { com.aikarrar.app.core.ImageData("image/png", "$tag-$it") }
         val older = ChatMessage(Role.USER, "earlier", imageData = photos(3, "old"))
         val reply = ChatMessage(Role.ASSISTANT, "seen")
         val newest = ChatMessage(Role.USER, "describe these", imageData = photos(5, "new"))
@@ -42,7 +42,7 @@ class ContextHygieneTest {
         assertEquals(5, prepared.last().imageData.size)
         assertEquals(0, prepared.first().imageData.size)
         // Tool steps inside the same turn still carry every photo the user sent.
-        val call = com.androidharness.app.core.ToolCallData("t1", "shell", "{}")
+        val call = com.aikarrar.app.core.ToolCallData("t1", "shell", "{}")
         val midTurn = ContextHygiene.shrinkToolResults(listOf(newest, ChatMessage(Role.ASSISTANT, toolCalls = listOf(call)),
             ChatMessage(Role.TOOL, "ok", toolCallId = "t1", toolName = "shell")))
         assertEquals(5, midTurn.first().imageData.size)
@@ -115,7 +115,7 @@ class ContextHygieneTest {
 
     @Test
     fun `evicts older images when exceeding maxImages cap`() {
-        val img = com.androidharness.app.core.ImageData("image/png", "b64")
+        val img = com.aikarrar.app.core.ImageData("image/png", "b64")
         val history = (1..6).map { i ->
             ChatMessage(
                 role = Role.TOOL,

@@ -1,7 +1,7 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.core.splitLines
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.core.splitLines
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -444,12 +444,12 @@ class FileToolsTest {
     @Test
     fun `clampForStorage bounds oversized text safely below CursorWindow ceiling`() {
         val huge = "x".repeat(500_000)
-        val clamped = com.androidharness.app.data.clampForStorage(huge)
+        val clamped = com.aikarrar.app.data.clampForStorage(huge)
         assertTrue(clamped.contains("[truncated for storage safety]"))
         assertTrue("Clamped length must be below 260_000, got ${clamped.length}", clamped.length < 260_000)
 
         val small = "regular message text"
-        assertEquals(small, com.androidharness.app.data.clampForStorage(small))
+        assertEquals(small, com.aikarrar.app.data.clampForStorage(small))
     }
 
     @Test

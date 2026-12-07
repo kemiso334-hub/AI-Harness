@@ -1,4 +1,4 @@
-package com.androidharness.app.data.transfer
+package com.aikarrar.app.data.transfer
 
 import org.junit.Assert.*
 import org.junit.Test

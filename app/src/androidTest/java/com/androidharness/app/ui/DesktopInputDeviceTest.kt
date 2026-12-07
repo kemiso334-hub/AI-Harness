@@ -1,4 +1,4 @@
-package com.androidharness.app.ui
+package com.aikarrar.app.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -20,12 +20,12 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.PermissionMode
-import com.androidharness.app.data.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.chat.components.MessageComposer
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.PermissionMode
+import com.aikarrar.app.data.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.components.MessageComposer
+import com.aikarrar.app.ui.theme.HarnessTheme
 import io.github.rosemoe.sora.widget.CodeEditor
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

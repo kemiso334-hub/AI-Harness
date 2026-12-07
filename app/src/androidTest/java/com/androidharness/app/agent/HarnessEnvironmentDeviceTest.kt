@@ -1,15 +1,15 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.core.*
-import com.androidharness.app.data.*
-import com.androidharness.app.data.env.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.skills.SkillStore
-import com.androidharness.app.tools.*
-import com.androidharness.app.workspace.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.core.*
+import com.aikarrar.app.data.*
+import com.aikarrar.app.data.env.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.skills.SkillStore
+import com.aikarrar.app.tools.*
+import com.aikarrar.app.workspace.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
@@ -157,7 +157,7 @@ class HarnessEnvironmentDeviceTest {
         val requests = mutableListOf<Request>()
         try {
             val local = config.copy(id = "local-model:qwen-05b")
-            assertTrue(com.androidharness.app.local.LocalModelCatalog.isLocal(local.id))
+            assertTrue(com.aikarrar.app.local.LocalModelCatalog.isLocal(local.id))
             run(engine(provider(requests), ToolRegistry(listOf(tool("read_file"))),
                 settings = AppSettings(localModelAgentContext = false)), FileFs(root), providerConfig = local)
             assertTrue(requests.single().prompt.isEmpty())

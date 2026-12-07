@@ -1,4 +1,4 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

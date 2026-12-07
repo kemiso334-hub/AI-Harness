@@ -1,8 +1,8 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.data.AppSettings
-import com.androidharness.app.llm.ProviderConfig
-import com.androidharness.app.llm.ProviderType
+import com.aikarrar.app.data.AppSettings
+import com.aikarrar.app.llm.ProviderConfig
+import com.aikarrar.app.llm.ProviderType
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test

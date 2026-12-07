@@ -1,4 +1,4 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
 import org.junit.Assert.*
 import org.junit.Test
@@ -12,11 +12,11 @@ class ShizukuStartupLogTest {
         val token = "12345678-abcd-1234-abcd-123456789012-1780000000000"
         val otherToken = "aaaaaaaa-abcd-1234-abcd-123456789012-1780000000000"
         val lines = listOf(
-            log(100, "UserServiceManager", "New service record com.androidharness.app:Runner ($token): version=1"),
+            log(100, "UserServiceManager", "New service record com.aikarrar.app:Runner ($token): version=1"),
             log(100, "UserServiceManager", "New service record other.app:Runner ($otherToken): version=1"),
-            log(200, "ShizukuServiceStarter", "starting service com.androidharness.app/Runner..."),
+            log(200, "ShizukuServiceStarter", "starting service com.aikarrar.app/Runner..."),
             log(201, "ShizukuServiceStarter", "starting service other.app/Runner..."),
-            log(200, "ShizukuServiceStarter", "unable to start service com.androidharness.app/Runner..."),
+            log(200, "ShizukuServiceStarter", "unable to start service com.aikarrar.app/Runner..."),
             log(200, "ShizukuServiceStarter", "Caused by: java.lang.NullPointerException: actual startup error"),
             log(200, "ShizukuServiceStarter", "\tat android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1519)"),
             log(201, "ShizukuServiceStarter", "private other app error"),
@@ -24,7 +24,7 @@ class ShizukuStartupLogTest {
             log(100, "UserServiceRecord", "Service record $otherToken is not started in 30000 ms"),
             log(300, "AndroidRuntime", "unrelated crash"),
         )
-        val filtered = filterShizukuStartupLog(lines.joinToString("\n"), "com.androidharness.app")
+        val filtered = filterShizukuStartupLog(lines.joinToString("\n"), "com.aikarrar.app")
         assertTrue(filtered.contains("actual startup error"))
         assertTrue(filtered.contains("LoadedApk.java:1519"))
         assertTrue(filtered.contains("not started in 30000 ms"))
@@ -35,22 +35,22 @@ class ShizukuStartupLogTest {
 
     @Test fun debugBuildAndPackagePrefixMatchesDoNotLeakIntoReleaseReport() {
         val raw = listOf(
-            log(200, "ShizukuServiceStarter", "starting service com.androidharness.app.debug/Runner..."),
+            log(200, "ShizukuServiceStarter", "starting service com.aikarrar.app.debug/Runner..."),
             log(200, "ShizukuServiceStarter", "private debug error"),
-            log(100, "UserServiceManager", "New service record com.androidharness.app.other:Runner"),
+            log(100, "UserServiceManager", "New service record com.aikarrar.app.other:Runner"),
         ).joinToString("\n")
-        assertEquals("", filterShizukuStartupLog(raw, "com.androidharness.app"))
+        assertEquals("", filterShizukuStartupLog(raw, "com.aikarrar.app"))
     }
 
     @Test fun crashProcessHeaderIdentifiesOurHelperAndKeepsItsTrace() {
         val raw = listOf(
             log(200, "AndroidRuntime", "FATAL EXCEPTION: main"),
-            log(200, "AndroidRuntime", "Process: com.androidharness.app:harness, PID: 200"),
+            log(200, "AndroidRuntime", "Process: com.aikarrar.app:harness, PID: 200"),
             log(200, "AndroidRuntime", "java.lang.IllegalStateException: crash"),
             log(201, "AndroidRuntime", "Process: other.app:harness, PID: 201"),
             log(201, "AndroidRuntime", "private crash"),
         ).joinToString("\n")
-        val filtered = filterShizukuStartupLog(raw, "com.androidharness.app")
+        val filtered = filterShizukuStartupLog(raw, "com.aikarrar.app")
         assertTrue(filtered.contains("FATAL EXCEPTION"))
         assertTrue(filtered.contains("IllegalStateException: crash"))
         assertFalse(filtered.contains("private crash"))
@@ -58,7 +58,7 @@ class ShizukuStartupLogTest {
 
     @Test fun unidentifiedStackTraceIsNotExportedAsOurFailure() {
         val raw = log(200, "ShizukuServiceStarter", "java.lang.IllegalStateException: unknown client")
-        assertEquals("", filterShizukuStartupLog(raw, "com.androidharness.app"))
+        assertEquals("", filterShizukuStartupLog(raw, "com.aikarrar.app"))
     }
 
     @Test fun oversizedPipeIsFullyDrainedAndKeepsRecentUnicodeText() {

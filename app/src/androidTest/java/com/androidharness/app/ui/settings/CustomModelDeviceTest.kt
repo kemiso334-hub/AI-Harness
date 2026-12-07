@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.graphics.Bitmap
 import android.os.Bundle
@@ -11,9 +11,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.local.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.local.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
 import java.io.File
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.flow.first

@@ -1,4 +1,4 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
 import android.content.ContextWrapper
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -83,7 +83,7 @@ class AndroidBuildToolchainDeviceTest {
 
     /** Opt in to real repository downloads on a dedicated test device. */
     @Test fun realOnDeviceJavaCompilationProducesDex() = runBlocking {
-        val env = (app.applicationContext as com.androidharness.app.HarnessApp).container.linuxEnv
+        val env = (app.applicationContext as com.aikarrar.app.HarnessApp).container.linuxEnv
         val args = InstrumentationRegistry.getArguments()
         val platformJar = args.getString("androidPlatformJar")?.let(::File)
         if (args.getString("installAndroidBuildTools") == "true") {

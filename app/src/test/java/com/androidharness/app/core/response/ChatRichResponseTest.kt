@@ -1,4 +1,4 @@
-package com.androidharness.app.core.response
+package com.aikarrar.app.core.response
 
 import org.junit.Assert.*
 import org.junit.Test

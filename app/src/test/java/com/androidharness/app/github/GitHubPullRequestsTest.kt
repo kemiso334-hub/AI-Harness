@@ -1,7 +1,7 @@
-package com.androidharness.app.github
+package com.aikarrar.app.github
 
-import com.androidharness.app.agent.CheckStatus
-import com.androidharness.app.agent.VerificationCheck
+import com.aikarrar.app.agent.CheckStatus
+import com.aikarrar.app.agent.VerificationCheck
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject

@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat.rich
+package com.aikarrar.app.ui.chat.rich
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -17,14 +17,14 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.ThemeMode
-import com.androidharness.app.tools.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.chat.LocalChatImagesEnabled
-import com.androidharness.app.ui.chat.components.AssistantText
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.ThemeMode
+import com.aikarrar.app.tools.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.LocalChatImagesEnabled
+import com.aikarrar.app.ui.chat.components.AssistantText
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.*
@@ -76,7 +76,7 @@ class ResponseProfileDeviceTest {
                 tap("Source biography"); assertEquals(source, opened)
                 scrollBackToPortrait()
                 tapPortrait()
-                await(c.appContext.getString(com.androidharness.app.R.string.chat_image_close)); screenshot("profile-expanded-image")
+                await(c.appContext.getString(com.aikarrar.app.R.string.chat_image_close)); screenshot("profile-expanded-image")
                 instrumentation.uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
                 SystemClock.sleep(300)
                 scenario.onActivity { dark.value = true; images.value = false }
@@ -122,7 +122,7 @@ class ResponseProfileDeviceTest {
                 await("Inline before 1")
                 reach("Inline before 2"); reach("Example scientist")
                 reach("1 / 13")
-                repeat(12) { page -> tap(c.appContext.getString(com.androidharness.app.R.string.rich_next)); await("${page + 2} / 13") }
+                repeat(12) { page -> tap(c.appContext.getString(com.aikarrar.app.R.string.rich_next)); await("${page + 2} / 13") }
                 reach("Inline after 1"); reach("Inline after 2")
                 assertNull(find { it.text?.toString()?.contains("harness-ui") == true })
                 scenario.onActivity { images.value = false }
@@ -156,14 +156,14 @@ class ResponseProfileDeviceTest {
         val dir = File(c.appContext.cacheDir, "profile-fallback-${System.nanoTime()}").apply { mkdirs() }
         val html = "<html><title>Rendered fixture</title><main id='text'></main><script>document.getElementById('text').innerText='A useful article rendered by JavaScript, with real readable information from the document.'</script></html>"
         File(dir, "article.html").writeText(html)
-        val controller = com.androidharness.app.browser.BrowserController(c.appContext, c.images)
+        val controller = com.aikarrar.app.browser.BrowserController(c.appContext, c.images)
         val client = OkHttpClient.Builder().addInterceptor { chain -> Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("fixture")
             .body("<html><body>Please enable JavaScript to continue.</body></html>".toResponseBody("text/html".toMediaType())).build() }.build()
         try {
             ActivityScenario.launch(ChatListTestActivity::class.java).use {
                 val budget = SearchSourceBudget(20, 1, 1)
                 val tool = WebFetchTool(client, renderedReader = { BrowserReadTool(controller, it) }).forBudget(budget)
-                val args = buildJsonObject { put("url", com.androidharness.app.browser.BrowserController.localFileUrl("article.html")) }
+                val args = buildJsonObject { put("url", com.aikarrar.app.browser.BrowserController.localFileUrl("article.html")) }
                 val ctx = ToolContext(FileFs(dir))
                 val result = withTimeout(30_000) { tool.execute(args, ctx) }
                 assertTrue(result.output, result.ok); assertTrue(result.output.contains("real readable information"))

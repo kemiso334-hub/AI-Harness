@@ -1,10 +1,10 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
-import com.androidharness.app.agent.PermissionMode
-import com.androidharness.app.llm.HarnessProvider
-import com.androidharness.app.llm.ProviderConfig
-import com.androidharness.app.llm.ProviderType
-import com.androidharness.app.tools.mcp.McpServerConfig
+import com.aikarrar.app.agent.PermissionMode
+import com.aikarrar.app.llm.HarnessProvider
+import com.aikarrar.app.llm.ProviderConfig
+import com.aikarrar.app.llm.ProviderType
+import com.aikarrar.app.tools.mcp.McpServerConfig
 import kotlinx.serialization.json.Json
 import org.junit.Assert.*
 import org.junit.Test

@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat.rich
+package com.aikarrar.app.ui.chat.rich
 
 import android.graphics.Bitmap
 import android.os.Bundle
@@ -17,19 +17,19 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.*
-import com.androidharness.app.core.response.RichResponse
-import com.androidharness.app.data.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.chat.ChatScreen
-import com.androidharness.app.ui.chat.ChatViewModel
-import com.androidharness.app.ui.chat.RemoteContentLoader
-import com.androidharness.app.ui.chat.components.AssistantText
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.core.response.RichResponse
+import com.aikarrar.app.data.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.ChatScreen
+import com.aikarrar.app.ui.chat.ChatViewModel
+import com.aikarrar.app.ui.chat.RemoteContentLoader
+import com.aikarrar.app.ui.chat.components.AssistantText
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
@@ -147,7 +147,7 @@ class RichReplyFeaturesDeviceTest {
                 scenario.onActivity { host -> host.setContent { HarnessTheme(dynamicColor = false) {
                     val density = LocalDensity.current
                     CompositionLocalProvider(LocalDensity provides Density(density.density, scale.value),
-                        com.androidharness.app.ui.chat.LocalChatImagesEnabled provides imagesOn.value,
+                        com.aikarrar.app.ui.chat.LocalChatImagesEnabled provides imagesOn.value,
                         LocalResponseContext provides { _, state -> attached = state }, LocalResponseFileOpen provides { path, line -> file = "$path:$line" }) {
                         Column(Modifier.width(320.dp).fillMaxHeight().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(12.dp)) {
                             key(mode.value) { AssistantText(ui(listOf(gallery, evidence, diff, writing)[mode.value]), onOpenUrl = { opened = it }, onFollowUp = { follow = it }) }

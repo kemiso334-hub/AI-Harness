@@ -1,4 +1,4 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -36,16 +36,16 @@ class SearchSourceBudgetTest {
     }
 
     @Test fun researchLevelsPullFullBatchesRegardlessOfModelCount() {
-        val max = com.androidharness.app.data.SearchDepth.MAX_RESEARCH
+        val max = com.aikarrar.app.data.SearchDepth.MAX_RESEARCH
         assertEquals(20, searchBatchCount(max, null, 100))
         assertEquals(20, searchBatchCount(max, 5, 100))
         assertEquals(20, searchBatchCount(max, 50, 100))
         assertEquals(12, searchBatchCount(max, null, 12))
 
-        val deep = com.androidharness.app.data.SearchDepth.DEEP
+        val deep = com.aikarrar.app.data.SearchDepth.DEEP
         assertEquals(20, searchBatchCount(deep, 8, 20))
 
-        val instant = com.androidharness.app.data.SearchDepth.INSTANT
+        val instant = com.aikarrar.app.data.SearchDepth.INSTANT
         assertEquals(5, searchBatchCount(instant, null, 5))
         assertEquals(5, searchBatchCount(instant, 15, 5))
         assertEquals(3, searchBatchCount(instant, null, 3))
@@ -69,12 +69,12 @@ class SearchSourceBudgetTest {
     }
 
     @Test fun researchLevelsCarryReadTargets() {
-        assertEquals(0, researchReadMinimum(com.androidharness.app.data.SearchDepth.INSTANT))
-        assertEquals(2, researchReadMinimum(com.androidharness.app.data.SearchDepth.DEEP))
-        assertEquals(5, researchReadMinimum(com.androidharness.app.data.SearchDepth.DEEP_RESEARCH))
-        assertEquals(8, researchReadMinimum(com.androidharness.app.data.SearchDepth.MAX_RESEARCH))
-        assertEquals(10, researchReadLimit(com.androidharness.app.data.SearchDepth.DEEP))
-        assertTrue(researchReadLimit(com.androidharness.app.data.SearchDepth.AUTO) == null)
+        assertEquals(0, researchReadMinimum(com.aikarrar.app.data.SearchDepth.INSTANT))
+        assertEquals(2, researchReadMinimum(com.aikarrar.app.data.SearchDepth.DEEP))
+        assertEquals(5, researchReadMinimum(com.aikarrar.app.data.SearchDepth.DEEP_RESEARCH))
+        assertEquals(8, researchReadMinimum(com.aikarrar.app.data.SearchDepth.MAX_RESEARCH))
+        assertEquals(10, researchReadLimit(com.aikarrar.app.data.SearchDepth.DEEP))
+        assertTrue(researchReadLimit(com.aikarrar.app.data.SearchDepth.AUTO) == null)
     }
 
     @Test fun pageOffsetsTrackingAndRenderedFallbackDoNotConsumeDistinctReadsAgain() {
@@ -111,16 +111,16 @@ class SearchSourceBudgetTest {
     @Test fun depthCopiesExposeTheirLimitAndAutoHasNone() {
         val client = okhttp3.OkHttpClient()
         val base = WebSearchTool(client)
-        assertTrue(base.forDepth(com.androidharness.app.data.SearchDepth.AUTO).budget() == null)
-        val instant = base.forDepth(com.androidharness.app.data.SearchDepth.INSTANT)
+        assertTrue(base.forDepth(com.aikarrar.app.data.SearchDepth.AUTO).budget() == null)
+        val instant = base.forDepth(com.aikarrar.app.data.SearchDepth.INSTANT)
         assertTrue(instant.description.contains("at most 5 distinct sources"))
-        val max = base.forDepth(com.androidharness.app.data.SearchDepth.MAX_RESEARCH)
+        val max = base.forDepth(com.aikarrar.app.data.SearchDepth.MAX_RESEARCH)
         assertTrue(max.description.contains("at most 100 distinct sources"))
     }
 
     @Test fun autoReportsRepeatedResultsWithoutLimitingTheSearch() {
         val base = WebSearchTool(okhttp3.OkHttpClient())
-        val auto = base.forDepth(com.androidharness.app.data.SearchDepth.AUTO)
+        val auto = base.forDepth(com.aikarrar.app.data.SearchDepth.AUTO)
         assertEquals("", auto.repeatNote((1..4).map { hit("https://example.com/$it") }))
         // One repeat out of four is normal overlap and stays quiet.
         assertEquals("", auto.repeatNote(listOf(hit("https://example.com/1/"), hit("https://a.test"), hit("https://b.test"), hit("https://c.test"))))
@@ -130,8 +130,8 @@ class SearchSourceBudgetTest {
             .contains("All 2 results were already returned"))
 
         // A new turn starts clean, and budgeted depths and Code report repeats their own way.
-        assertEquals("", base.forDepth(com.androidharness.app.data.SearchDepth.AUTO).repeatNote(listOf(hit("https://example.com/1"))))
-        val deep = base.forDepth(com.androidharness.app.data.SearchDepth.DEEP)
+        assertEquals("", base.forDepth(com.aikarrar.app.data.SearchDepth.AUTO).repeatNote(listOf(hit("https://example.com/1"))))
+        val deep = base.forDepth(com.aikarrar.app.data.SearchDepth.DEEP)
         deep.repeatNote(listOf(hit("https://example.com/1")))
         assertEquals("", deep.repeatNote(listOf(hit("https://example.com/1"))))
         base.repeatNote(listOf(hit("https://example.com/1")))

@@ -1,11 +1,11 @@
-package com.androidharness.app.ui.projects
+package com.aikarrar.app.ui.projects
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.ProjectCheckStatus
-import com.androidharness.app.data.ProjectCheckStore
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.ProjectCheckStatus
+import com.aikarrar.app.data.ProjectCheckStore
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout

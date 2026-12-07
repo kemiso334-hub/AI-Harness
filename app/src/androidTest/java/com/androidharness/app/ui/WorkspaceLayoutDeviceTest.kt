@@ -1,4 +1,4 @@
-package com.androidharness.app.ui
+package com.aikarrar.app.ui
 
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -22,13 +22,13 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.lifecycle.viewModelScope
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.chat.ChatViewModel
-import com.androidharness.app.ui.settings.WorkspaceLayoutSection
-import com.androidharness.app.ui.settings.SettingsScreen
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.ChatViewModel
+import com.aikarrar.app.ui.settings.WorkspaceLayoutSection
+import com.aikarrar.app.ui.settings.SettingsScreen
+import com.aikarrar.app.ui.theme.HarnessTheme
 import io.github.rosemoe.sora.widget.CodeEditor
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -12,13 +12,13 @@ import androidx.room.Room
 import androidx.lifecycle.viewModelScope
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.*
-import com.androidharness.app.data.*
-import com.androidharness.app.data.db.*
-import com.androidharness.app.llm.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.data.*
+import com.aikarrar.app.data.db.*
+import com.aikarrar.app.llm.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import org.junit.Assert.*
@@ -210,7 +210,7 @@ class ModelLockingDeviceTest {
     private suspend fun fixture(block: suspend (MainActivity, ProviderConfig, String, String, MutableList<String>) -> Unit) {
         val saved = c.settings.settings.first()
         // This suite checks the phone header across rotations, regardless of the user's saved layout.
-        c.settings.setWorkspaceLayout(com.androidharness.app.data.WorkspaceLayoutMode.PHONE)
+        c.settings.setWorkspaceLayout(com.aikarrar.app.data.WorkspaceLayoutMode.PHONE)
         val previous = c.workspace.currentProjectOnce()
         val requests = Collections.synchronizedList(mutableListOf<String>())
         val server = FixtureServer(requests)

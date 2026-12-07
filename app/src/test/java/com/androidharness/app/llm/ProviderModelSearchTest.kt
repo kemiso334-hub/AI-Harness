@@ -1,6 +1,6 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
-import com.androidharness.app.data.ModelShortcut
+import com.aikarrar.app.data.ModelShortcut
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -43,7 +43,7 @@ class ProviderModelSearchTest {
     }
 
     @Test fun quickSelectionFiltersHiddenModelsEvenInSearchFavouritesAndRecents() {
-        val visibility = com.androidharness.app.data.ModelVisibilityState().save("a", emptySet())
+        val visibility = com.aikarrar.app.data.ModelVisibilityState().save("a", emptySet())
         for (collection in listOf("All", "Favourites", "Recent")) {
             assertTrue(ProviderModelSearch.results(listOf(a, b), catalogs, "shared", collection,
                 favourites = listOf(ModelShortcut("a", "shared")), recent = listOf(ModelShortcut("a", "shared")),

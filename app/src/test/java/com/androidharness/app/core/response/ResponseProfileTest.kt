@@ -1,6 +1,6 @@
-package com.androidharness.app.core.response
+package com.aikarrar.app.core.response
 
-import com.androidharness.app.core.ChatExperience
+import com.aikarrar.app.core.ChatExperience
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -18,8 +18,8 @@ class ResponseProfileTest {
         assertTrue(copied.contains("https://example.com/biography"))
         assertFalse(copied.contains("harness-ui"))
         assertEquals("https://example.com/portrait.png", RichResponse.images(normalized).single().url)
-        val inventory = com.androidharness.app.tools.ChatImageInventory.from(listOf(com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.ASSISTANT, normalized)))
-        assertEquals("https://example.com/portrait.png", (inventory.single() as com.androidharness.app.tools.ChatImageSource.Remote).url)
+        val inventory = com.aikarrar.app.tools.ChatImageInventory.from(listOf(com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.ASSISTANT, normalized)))
+        assertEquals("https://example.com/portrait.png", (inventory.single() as com.aikarrar.app.tools.ChatImageSource.Remote).url)
         assertTrue(ChatExperience.SYSTEM_PROMPT.contains("native profile card"))
         val example = RichResponse.INSTRUCTIONS.lineSequence().first { it.startsWith("{\"type\":\"profile\"") }.substringBefore(" (")
         assertNotNull(RichResponse.decode(example))

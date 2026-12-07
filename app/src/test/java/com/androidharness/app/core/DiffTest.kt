@@ -1,4 +1,4 @@
-package com.androidharness.app.core
+package com.aikarrar.app.core
 
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals

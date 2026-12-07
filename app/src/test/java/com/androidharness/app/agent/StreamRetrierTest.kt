@@ -1,10 +1,10 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.llm.ApiException
-import com.androidharness.app.llm.ProviderConfig
-import com.androidharness.app.llm.ProviderType
-import com.androidharness.app.llm.RequestOptions
-import com.androidharness.app.llm.StreamEvent
+import com.aikarrar.app.llm.ApiException
+import com.aikarrar.app.llm.ProviderConfig
+import com.aikarrar.app.llm.ProviderType
+import com.aikarrar.app.llm.RequestOptions
+import com.aikarrar.app.llm.StreamEvent
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -34,15 +34,15 @@ class StreamRetrierTest {
     }
 
     @Test fun `free model rate limit retries for about a minute and honors the suggested wait`() = runBlocking {
-        val notice = com.androidharness.app.llm.HarnessFreeLimit.message(
-            com.androidharness.app.llm.HarnessFreeLimit.Notice(com.androidharness.app.llm.HarnessFreeLimit.Kind.TEMPORARY, 9))
+        val notice = com.aikarrar.app.llm.HarnessFreeLimit.message(
+            com.aikarrar.app.llm.HarnessFreeLimit.Notice(com.aikarrar.app.llm.HarnessFreeLimit.Kind.TEMPORARY, 9))
         var requests = 0
         val waits = mutableListOf<Long>()
         val reasons = mutableListOf<String>()
         var recoverable: Boolean? = null
         val result = StreamRetrier.run(
             streamFor = { requests++; flowOf(StreamEvent.Failure(notice, 429,
-                com.androidharness.app.llm.HarnessFreeLimit.RATE_CODE, retryAfterSeconds = 9)) },
+                com.aikarrar.app.llm.HarnessFreeLimit.RATE_CODE, retryAfterSeconds = 9)) },
             onAttemptStart = {}, hasOutput = { false }, handleEvent = {}, retryReason = { it },
             emitEvent = { reasons += it.reason }, sleep = { waits += it }, onTerminalFailure = { recoverable = it },
         )
@@ -452,8 +452,8 @@ class StreamRetrierTest {
 
     @Test
     fun `self-hosted servers get time to read a long prompt before the first token`() {
-        val llama = com.androidharness.app.llm.ProviderConfig("llama", "llama.cpp",
-            com.androidharness.app.llm.ProviderType.OPENAI_COMPAT, "http://127.0.0.1:8080/v1", "qwen")
+        val llama = com.aikarrar.app.llm.ProviderConfig("llama", "llama.cpp",
+            com.aikarrar.app.llm.ProviderType.OPENAI_COMPAT, "http://127.0.0.1:8080/v1", "qwen")
         val lan = llama.copy(baseUrl = "http://192.168.1.20:8080/v1")
         val cloud = llama.copy(baseUrl = "https://openrouter.ai/api/v1")
         assertEquals(600_000L, StreamRetrier.firstOutputWindow(90_000, ThinkingLevel.OFF, llama))
@@ -472,6 +472,6 @@ class StreamRetrierTest {
             .startsWith("The subagent's model sent nothing for 90s."))
         assertTrue(StreamRetrier.describeStall("OpenRouter: $main").startsWith("OpenRouter sent nothing for 90s"))
         assertEquals("HTTP 500 boom", StreamRetrier.describeStall("HTTP 500 boom"))
-        assertTrue(com.androidharness.app.ui.chat.PausedReason.summary(main)!!.contains("never counts"))
+        assertTrue(com.aikarrar.app.ui.chat.PausedReason.summary(main)!!.contains("never counts"))
     }
 }

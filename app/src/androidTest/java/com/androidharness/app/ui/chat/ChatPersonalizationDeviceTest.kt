@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Rect
 import android.os.SystemClock
@@ -14,16 +14,16 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.core.ChatExperience
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.data.*
-import com.androidharness.app.ui.chat.components.EmptyState
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.agent.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.tools.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.core.ChatExperience
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.data.*
+import com.aikarrar.app.ui.chat.components.EmptyState
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.tools.*
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.first
@@ -137,7 +137,7 @@ class ChatPersonalizationDeviceTest {
                 messages: List<ChatMessage>, tools: List<ToolSchema>, options: RequestOptions) = flow {
                 captured += systemPrompt to tools.map { it.name }.toSet()
                 if (round++ == 0) {
-                    emit(StreamEvent.ToolCallReady(com.androidharness.app.core.ToolCallData("fixture-${System.nanoTime()}", "read_chat_text", "{}")))
+                    emit(StreamEvent.ToolCallReady(com.aikarrar.app.core.ToolCallData("fixture-${System.nanoTime()}", "read_chat_text", "{}")))
                     emit(StreamEvent.Done("tool_calls"))
                 } else {
                     emit(StreamEvent.TextDelta("Fixture answer")); emit(StreamEvent.Done("stop"))
@@ -275,10 +275,10 @@ class ChatPersonalizationDeviceTest {
             scenario.onActivity { host -> host.setContent {
                 val density = LocalDensity.current
                 CompositionLocalProvider(LocalDensity provides Density(density.density, 1.5f),
-                    com.androidharness.app.ui.LocalDesktopLayout provides desktop.value) {
+                    com.aikarrar.app.ui.LocalDesktopLayout provides desktop.value) {
                     HarnessTheme { Surface(Modifier.fillMaxSize()) {
                         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-                            if (chat.value) com.androidharness.app.ui.chat.components.ChatPersonalizationDropdown(
+                            if (chat.value) com.aikarrar.app.ui.chat.components.ChatPersonalizationDropdown(
                                 enabled.value, true, onSelect = { enabled.value = it })
                             EmptyState(true, {}, {}, chatOnly = chat.value, modifier = Modifier.weight(1f))
                         }

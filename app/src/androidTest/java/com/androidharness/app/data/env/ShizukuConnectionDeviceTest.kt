@@ -1,8 +1,8 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
+import com.aikarrar.app.HarnessApp
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout

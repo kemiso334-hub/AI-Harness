@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.common
+package com.aikarrar.app.ui.common
 
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -14,15 +14,15 @@ import androidx.core.content.ContextCompat
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.data.env.ExecutionTier
-import com.androidharness.app.data.env.StorageAccess
-import com.androidharness.app.ui.settings.SettingsScreen
-import com.androidharness.app.workspace.FileFs
-import com.androidharness.app.workspace.WorkspaceManager
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.data.env.ExecutionTier
+import com.aikarrar.app.data.env.StorageAccess
+import com.aikarrar.app.ui.settings.SettingsScreen
+import com.aikarrar.app.workspace.FileFs
+import com.aikarrar.app.workspace.WorkspaceManager
 import java.io.File
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.flow.first

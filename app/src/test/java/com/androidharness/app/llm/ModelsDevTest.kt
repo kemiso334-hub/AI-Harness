@@ -1,4 +1,4 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -193,10 +193,10 @@ class ModelsDevTest {
     fun `parse builds the searchable provider directory`() {
         val parsed = ModelsDev.parse(sample)
         val openai = parsed.providers.first { it.id == "openai" }
-        assertEquals(ModelsDev.protocolFor(openai.npm), com.androidharness.app.llm.ProviderType.OPENAI_COMPAT)
+        assertEquals(ModelsDev.protocolFor(openai.npm), com.aikarrar.app.llm.ProviderType.OPENAI_COMPAT)
         // Unsupported protocols stay off the add-provider list.
         assertNull(ModelsDev.protocolFor("@ai-sdk/amazon-bedrock"))
-        assertEquals(com.androidharness.app.llm.ProviderType.ANTHROPIC, ModelsDev.protocolFor("@ai-sdk/anthropic"))
+        assertEquals(com.aikarrar.app.llm.ProviderType.ANTHROPIC, ModelsDev.protocolFor("@ai-sdk/anthropic"))
     }
 
     @Test

@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
@@ -7,13 +7,13 @@ import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.CodeDraftStage
-import com.androidharness.app.agent.LiveCodePreview
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.core.ToolCallData
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.CodeDraftStage
+import com.aikarrar.app.agent.LiveCodePreview
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.core.ToolCallData
+import com.aikarrar.app.ui.theme.HarnessTheme
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first

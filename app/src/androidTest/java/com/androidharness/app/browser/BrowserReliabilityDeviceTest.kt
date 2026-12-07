@@ -1,11 +1,11 @@
-package com.androidharness.app.browser
+package com.aikarrar.app.browser
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.data.ImageStore
-import com.androidharness.app.tools.BrowserEvalTool
-import com.androidharness.app.tools.ToolContext
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.data.ImageStore
+import com.aikarrar.app.tools.BrowserEvalTool
+import com.aikarrar.app.tools.ToolContext
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.buildJsonObject

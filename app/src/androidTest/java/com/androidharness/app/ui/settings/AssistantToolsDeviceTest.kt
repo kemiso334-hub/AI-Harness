@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.content.ClipboardManager
 import android.content.Context
@@ -18,16 +18,16 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.ModelShortcut
-import com.androidharness.app.data.ModelShortcuts
-import com.androidharness.app.llm.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.chat.ChatScreen
-import com.androidharness.app.ui.chat.ChatViewModel
-import com.androidharness.app.ui.chat.components.ModelPickerSheet
-import com.androidharness.app.ui.files.*
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.ModelShortcut
+import com.aikarrar.app.data.ModelShortcuts
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.ChatScreen
+import com.aikarrar.app.ui.chat.ChatViewModel
+import com.aikarrar.app.ui.chat.components.ModelPickerSheet
+import com.aikarrar.app.ui.files.*
+import com.aikarrar.app.ui.theme.HarnessTheme
 import io.github.rosemoe.sora.widget.CodeEditor
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.collect
@@ -49,11 +49,11 @@ class AssistantToolsDeviceTest {
         val root = File(c.appContext.cacheDir, "live-code-pipeline-${System.nanoTime()}").apply { mkdirs() }
         val session = c.sessions.createSession("Live code pipeline fixture")
         val file = File(root, "example.kt")
-        val call = com.androidharness.app.core.ToolCallData("live-write", "write_file", """{"path":"example.kt","content":"one\ntwo\nthree\nfour\nfive\n"}""")
+        val call = com.aikarrar.app.core.ToolCallData("live-write", "write_file", """{"path":"example.kt","content":"one\ntwo\nthree\nfour\nfive\n"}""")
         var request = 0
         val fixture = object : LlmProvider {
             override fun streamChat(config: ProviderConfig, apiKey: String, systemPrompt: String,
-                messages: List<com.androidharness.app.core.ChatMessage>, tools: List<ToolSchema>, options: RequestOptions) = kotlinx.coroutines.flow.flow {
+                messages: List<com.aikarrar.app.core.ChatMessage>, tools: List<ToolSchema>, options: RequestOptions) = kotlinx.coroutines.flow.flow {
                 if (request++ == 0) {
                     emit(StreamEvent.ToolCallDelta(call.id, call.name, "{\"path\":\"example.kt\",\"content\":\"one\\n"))
                     for (line in listOf("two", "three", "four", "five")) {
@@ -69,7 +69,7 @@ class AssistantToolsDeviceTest {
                 }
             }
         }
-        val engine = com.androidharness.app.agent.AgentEngine({ fixture }, c.registry, c.checkpoints, c.images,
+        val engine = com.aikarrar.app.agent.AgentEngine({ fixture }, c.registry, c.checkpoints, c.images,
             c.linuxEnv, c.shizuku, c.skills)
         val counts = mutableListOf<Int>()
         var approved = false
@@ -77,19 +77,19 @@ class AssistantToolsDeviceTest {
         try {
             engine.run(session, "turn-live", ProviderConfig("fixture", "Fixture",
                 ProviderType.OPENAI_COMPAT, "http://localhost", "fixture"), "", emptyList(),
-                permissionMode = { com.androidharness.app.agent.PermissionMode.CONFIRM_ALL }, sessionAllowedTools = mutableSetOf(),
-                workspace = com.androidharness.app.workspace.FileFs(root), options = RequestOptions(), maxContextTokens = 100_000,
-                mode = com.androidharness.app.agent.AgentMode.ACT, repoMapEnabled = false).collect { event ->
+                permissionMode = { com.aikarrar.app.agent.PermissionMode.CONFIRM_ALL }, sessionAllowedTools = mutableSetOf(),
+                workspace = com.aikarrar.app.workspace.FileFs(root), options = RequestOptions(), maxContextTokens = 100_000,
+                mode = com.aikarrar.app.agent.AgentMode.ACT, repoMapEnabled = false).collect { event ->
                 when (event) {
-                    is com.androidharness.app.agent.AgentEvent.CodeDraft -> {
+                    is com.aikarrar.app.agent.AgentEvent.CodeDraft -> {
                         assertFalse("Preview must not write the file", file.exists())
-                        if (event.draft.stage == com.androidharness.app.agent.CodeDraftStage.GENERATING)
+                        if (event.draft.stage == com.aikarrar.app.agent.CodeDraftStage.GENERATING)
                             counts += event.draft.files.single().added
                     }
-                    is com.androidharness.app.agent.AgentEvent.ApprovalNeeded -> {
+                    is com.aikarrar.app.agent.AgentEvent.ApprovalNeeded -> {
                         assertFalse(file.exists()); approved = true; event.request.response.complete(true)
                     }
-                    is com.androidharness.app.agent.AgentEvent.FileEdited -> {
+                    is com.aikarrar.app.agent.AgentEvent.FileEdited -> {
                         assertTrue(approved); assertEquals(5L, event.added); assertEquals(0L, event.removed)
                         assertEquals(call.id, event.callId); measured = true
                     }
@@ -109,8 +109,8 @@ class AssistantToolsDeviceTest {
         fun awaitLiveText(text: String) = await {
             it.text?.toString()?.contains(text) == true || it.contentDescription?.toString()?.contains(text) == true
         }
-        val draft = androidx.compose.runtime.mutableStateOf(com.androidharness.app.agent.LiveCodeDraft(
-            "live-test", "edit_file", listOf(com.androidharness.app.agent.LiveCodeFile(
+        val draft = androidx.compose.runtime.mutableStateOf(com.aikarrar.app.agent.LiveCodeDraft(
+            "live-test", "edit_file", listOf(com.aikarrar.app.agent.LiveCodeFile(
                 "src/main/java/com/example/very/long/project/path/MainActivity.kt", 0, 0, emptyList())), 40))
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
             scenario.onActivity { host -> host.setContent { HarnessTheme {
@@ -118,7 +118,7 @@ class AssistantToolsDeviceTest {
                 androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides
                     androidx.compose.ui.unit.Density(density.density, 1.4f)) {
                     Column(Modifier.width(320.dp).fillMaxHeight().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(8.dp)) {
-                        com.androidharness.app.ui.chat.components.LiveCodeCard(draft.value)
+                        com.aikarrar.app.ui.chat.components.LiveCodeCard(draft.value)
                     }
                 }
             } } }
@@ -127,7 +127,7 @@ class AssistantToolsDeviceTest {
             assertNull(find { it.text?.toString()?.contains("val line1") == true })
             for (count in 1..5) {
                 scenario.onActivity { draft.value = draft.value.copy(files = listOf(draft.value.files.single().copy(
-                    added = count, lines = (1..count).map { com.androidharness.app.agent.LiveCodeLine('+', "val line$it = $it") }))) }
+                    added = count, lines = (1..count).map { com.aikarrar.app.agent.LiveCodeLine('+', "val line$it = $it") }))) }
                 awaitLiveText("$count lines added")
                 SystemClock.sleep(180)
             }
@@ -145,7 +145,7 @@ class AssistantToolsDeviceTest {
             assertTrue(toggle.performAction(AccessibilityNodeInfo.ACTION_CLICK))
             awaitLiveText("MainActivity.kt"); awaitLiveText("5 lines added")
             awaitCondition { find { it.text?.toString()?.contains("tool tokens") == true } == null }
-            scenario.onActivity { draft.value = draft.value.copy(stage = com.androidharness.app.agent.CodeDraftStage.SAVED, responseOutputTokens = 123) }
+            scenario.onActivity { draft.value = draft.value.copy(stage = com.aikarrar.app.agent.CodeDraftStage.SAVED, responseOutputTokens = 123) }
             awaitLiveText("Edit")
             assertNull(find { it.text?.toString()?.contains("Response:") == true })
             SystemClock.sleep(220)
@@ -159,17 +159,17 @@ class AssistantToolsDeviceTest {
 
     @Test fun inlineCodeRowsKeepFilesVisibleAndExpandIndependently() {
         fun awaitFile(name: String) = await { it.text?.toString()?.startsWith(name) == true }
-        val draft = com.androidharness.app.agent.LiveCodeDraft("inline-patch", "apply_patch", listOf(
-            com.androidharness.app.agent.LiveCodeFile("android-landing/index.html", 238, 0,
-                listOf(com.androidharness.app.agent.LiveCodeLine('+', "<main>Android</main>"))),
-            com.androidharness.app.agent.LiveCodeFile("android-landing/styles.css", 344, 0,
-                listOf(com.androidharness.app.agent.LiveCodeLine('+', ".hero { color: green; }"))),
-            com.androidharness.app.agent.LiveCodeFile("android-landing/script.js", 5, 4,
-                listOf(com.androidharness.app.agent.LiveCodeLine('+', "const android = true;")))), 800)
+        val draft = com.aikarrar.app.agent.LiveCodeDraft("inline-patch", "apply_patch", listOf(
+            com.aikarrar.app.agent.LiveCodeFile("android-landing/index.html", 238, 0,
+                listOf(com.aikarrar.app.agent.LiveCodeLine('+', "<main>Android</main>"))),
+            com.aikarrar.app.agent.LiveCodeFile("android-landing/styles.css", 344, 0,
+                listOf(com.aikarrar.app.agent.LiveCodeLine('+', ".hero { color: green; }"))),
+            com.aikarrar.app.agent.LiveCodeFile("android-landing/script.js", 5, 4,
+                listOf(com.aikarrar.app.agent.LiveCodeLine('+', "const android = true;")))), 800)
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
             scenario.onActivity { host -> host.setContent { HarnessTheme {
                 Column(Modifier.fillMaxWidth().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp)) {
-                    com.androidharness.app.ui.chat.components.LiveCodeCard(draft)
+                    com.aikarrar.app.ui.chat.components.LiveCodeCard(draft)
                 }
             } } }
             awaitFile("index.html"); awaitFile("styles.css"); awaitFile("script.js")
@@ -189,17 +189,17 @@ class AssistantToolsDeviceTest {
 
     @Test fun measuredCodeCountsSurviveReloadAndInvalidateOnlyTheirCachedCall() = runBlocking {
         val db = androidx.room.Room.inMemoryDatabaseBuilder(instrumentation.targetContext,
-            com.androidharness.app.data.db.AppDatabase::class.java).build()
+            com.aikarrar.app.data.db.AppDatabase::class.java).build()
         try {
-            val repo = com.androidharness.app.data.SessionRepository(db)
+            val repo = com.aikarrar.app.data.SessionRepository(db)
             val sid = repo.createSession("Saved code counts")
             val other = repo.createSession("Other session")
-            val calls = listOf(com.androidharness.app.core.ToolCallData("write", "write_file",
+            val calls = listOf(com.aikarrar.app.core.ToolCallData("write", "write_file",
                 """{"path":"a.kt","content":"one\ntwo\nthree\n"}"""),
-                com.androidharness.app.core.ToolCallData("edit", "apply_patch", "{}"))
-            repo.addMessage(sid, com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.ASSISTANT,
+                com.aikarrar.app.core.ToolCallData("edit", "apply_patch", "{}"))
+            repo.addMessage(sid, com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.ASSISTANT,
                 toolCalls = calls), "turn")
-            repo.addMessage(other, com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.ASSISTANT,
+            repo.addMessage(other, com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.ASSISTANT,
                 toolCalls = calls), "turn")
             assertTrue(repo.messagesFlow(sid).first().single().toolCalls.first().codeChanges.isEmpty())
             repo.recordToolCodeChange(sid, "turn", "write", "a.kt", 1, 4)
@@ -207,11 +207,11 @@ class AssistantToolsDeviceTest {
             repo.recordToolCodeChange(sid, "turn", "edit", "c.js", 3, 0)
             repo.recordToolCodeChange(sid, "turn", "edit", "b.py", 5, 2)
             val cached = repo.messagesFlow(sid).first().single().toolCalls
-            val reopened = com.androidharness.app.data.SessionRepository(db).messagesFlow(sid).first().single().toolCalls
+            val reopened = com.aikarrar.app.data.SessionRepository(db).messagesFlow(sid).first().single().toolCalls
             assertEquals(cached, reopened)
-            assertEquals(listOf(com.androidharness.app.core.ToolCodeChange("a.kt", 1, 4)), reopened.first().codeChanges)
-            assertEquals(listOf(com.androidharness.app.core.ToolCodeChange("c.js", 3, 0),
-                com.androidharness.app.core.ToolCodeChange("b.py", 5, 2)), reopened.last().codeChanges)
+            assertEquals(listOf(com.aikarrar.app.core.ToolCodeChange("a.kt", 1, 4)), reopened.first().codeChanges)
+            assertEquals(listOf(com.aikarrar.app.core.ToolCodeChange("c.js", 3, 0),
+                com.aikarrar.app.core.ToolCodeChange("b.py", 5, 2)), reopened.last().codeChanges)
             assertTrue(repo.messagesFlow(other).first().single().toolCalls.all { it.codeChanges.isEmpty() })
         } finally { db.close() }
     }
@@ -413,15 +413,15 @@ class AssistantToolsDeviceTest {
     }
 
     @Test fun editorReturnsToExistingChatDraftAcrossWorkspaceNavigation(): Unit = runBlocking {
-        codeNavigation(com.androidharness.app.data.WorkspaceLayoutMode.PHONE)
+        codeNavigation(com.aikarrar.app.data.WorkspaceLayoutMode.PHONE)
     }
 
     @Test fun selectedCodeWorksInDesktopWorkspace(): Unit = runBlocking {
         org.junit.Assume.assumeTrue(c.appContext.resources.configuration.screenWidthDp >= 720)
-        codeNavigation(com.androidharness.app.data.WorkspaceLayoutMode.DESKTOP)
+        codeNavigation(com.aikarrar.app.data.WorkspaceLayoutMode.DESKTOP)
     }
 
-    private suspend fun codeNavigation(layout: com.androidharness.app.data.WorkspaceLayoutMode) {
+    private suspend fun codeNavigation(layout: com.aikarrar.app.data.WorkspaceLayoutMode) {
         val saved = c.settings.settings.first()
         val defaultProject = c.workspace.currentProjectOnce()
         val root = File(c.appContext.cacheDir, "code-navigation-${System.nanoTime()}").apply { mkdirs() }
@@ -434,13 +434,13 @@ class AssistantToolsDeviceTest {
             c.settings.setLastActiveSessionId(sid)
             c.settings.setWorkspaceLayout(layout)
             ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
-                scenario.onActivity { host -> host.setContent { HarnessTheme { com.androidharness.app.ui.AppNav(c) } } }
+                scenario.onActivity { host -> host.setContent { HarnessTheme { com.aikarrar.app.ui.AppNav(c) } } }
                 val input = awaitComposer()
                 input.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, android.os.Bundle().apply {
                     putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, "Keep existing chat draft")
                 })
                 await { it.text?.toString() == "Keep existing chat draft" }
-                tap(if (layout == com.androidharness.app.data.WorkspaceLayoutMode.PHONE) "Workspace files" else "Files"); tap("sample.kt")
+                tap(if (layout == com.aikarrar.app.data.WorkspaceLayoutMode.PHONE) "Workspace files" else "Files"); tap("sample.kt")
                 var editor: CodeEditor? = null
                 awaitCondition { scenario.onActivity { editor = editorIn(it.window.decorView) }; editor != null }
                 scenario.onActivity { editor!!.setSelectionRegion(0, 0, 1, 0) }

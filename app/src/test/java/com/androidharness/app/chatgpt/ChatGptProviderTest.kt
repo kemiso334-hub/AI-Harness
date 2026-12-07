@@ -1,7 +1,7 @@
-package com.androidharness.app.chatgpt
+package com.aikarrar.app.chatgpt
 
-import com.androidharness.app.core.*
-import com.androidharness.app.llm.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.llm.*
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
@@ -45,18 +45,18 @@ class ChatGptProviderTest {
 
     @Test fun `selected thinking is encoded with the same supported vocabulary as the picker`() {
         val provider = provider("")
-        fun effort(model: String, level: com.androidharness.app.agent.ThinkingLevel) = provider.body(config.copy(model = model), "sys", emptyList(), emptyList(), RequestOptions(thinking = level))["reasoning"]?.jsonObject?.get("effort")?.jsonPrimitive?.content
-        assertEquals("max", effort("gpt-6.1-sol", com.androidharness.app.agent.ThinkingLevel.ULTRA))
-        assertEquals("medium", effort("gpt-6.1-sol", com.androidharness.app.agent.ThinkingLevel.OFF))
-        assertEquals("none", effort("gpt-6-sol", com.androidharness.app.agent.ThinkingLevel.OFF))
-        assertEquals("low", effort("gpt-6-sol", com.androidharness.app.agent.ThinkingLevel.LOW))
+        fun effort(model: String, level: com.aikarrar.app.agent.ThinkingLevel) = provider.body(config.copy(model = model), "sys", emptyList(), emptyList(), RequestOptions(thinking = level))["reasoning"]?.jsonObject?.get("effort")?.jsonPrimitive?.content
+        assertEquals("max", effort("gpt-6.1-sol", com.aikarrar.app.agent.ThinkingLevel.ULTRA))
+        assertEquals("medium", effort("gpt-6.1-sol", com.aikarrar.app.agent.ThinkingLevel.OFF))
+        assertEquals("none", effort("gpt-6-sol", com.aikarrar.app.agent.ThinkingLevel.OFF))
+        assertEquals("low", effort("gpt-6-sol", com.aikarrar.app.agent.ThinkingLevel.LOW))
     }
 
     @Test fun `custom CEL is merged into the final account request after protocol shaping`() {
         val c = config.copy(model = "gpt-6.1-sol")
-        val custom = com.androidharness.app.agent.CustomReasoningConfig(listOf("Low", "Max"),
+        val custom = com.aikarrar.app.agent.CustomReasoningConfig(listOf("Low", "Max"),
             """{"reasoning": {"effort": reasoningLevel, "summary": "auto"}, "max_output_tokens": 5000}""")
-        val key = com.androidharness.app.agent.CustomReasoning.key(c)
+        val key = com.aikarrar.app.agent.CustomReasoning.key(c)
         val opts = RequestOptions(customReasoning = mapOf(key to custom), customThinkingLevels = mapOf(key to "MAX"))
         val body = provider("").body(c, "sys", emptyList(), tools, opts)
         assertEquals("max", body["reasoning"]!!.jsonObject["effort"]!!.jsonPrimitive.content)

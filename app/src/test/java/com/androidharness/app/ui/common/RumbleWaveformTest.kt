@@ -1,14 +1,14 @@
-package com.androidharness.app.ui.common
+package com.aikarrar.app.ui.common
 
-import com.androidharness.app.data.RumbleCue
-import com.androidharness.app.data.RumbleCueConfig
-import com.androidharness.app.data.RumblePattern
-import com.androidharness.app.data.RUMBLE_COMBO_COUNT
-import com.androidharness.app.data.RUMBLE_DEFAULT_COMBO
-import com.androidharness.app.data.configFor
-import com.androidharness.app.data.rumbleComboConfig
-import com.androidharness.app.data.decodeRumbleCues
-import com.androidharness.app.data.encodeRumbleCues
+import com.aikarrar.app.data.RumbleCue
+import com.aikarrar.app.data.RumbleCueConfig
+import com.aikarrar.app.data.RumblePattern
+import com.aikarrar.app.data.RUMBLE_COMBO_COUNT
+import com.aikarrar.app.data.RUMBLE_DEFAULT_COMBO
+import com.aikarrar.app.data.configFor
+import com.aikarrar.app.data.rumbleComboConfig
+import com.aikarrar.app.data.decodeRumbleCues
+import com.aikarrar.app.data.encodeRumbleCues
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Bitmap
 import android.os.SystemClock
@@ -12,14 +12,14 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.*
-import com.androidharness.app.data.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.ui.chat.components.ProviderFailureNotice
-import com.androidharness.app.ui.chat.components.ChatRecovery
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.data.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.ui.chat.components.ProviderFailureNotice
+import com.aikarrar.app.ui.chat.components.ChatRecovery
+import com.aikarrar.app.ui.theme.HarnessTheme
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import okio.buffer
@@ -128,26 +128,26 @@ class HarnessFreeLimitDeviceTest {
             for (kind in listOf(HarnessFreeLimit.Kind.QUOTA, HarnessFreeLimit.Kind.TEMPORARY)) {
                 onMain { reason.value = HarnessFreeLimit.message(HarnessFreeLimit.Notice(kind)) }
                 instrumentation.waitForIdleSync()
-                assertNull(find(c.appContext.getString(com.androidharness.app.R.string.ui_resume_task)))
-                assertNull(find(c.appContext.getString(com.androidharness.app.R.string.ui_context_limits)))
-                assertNull(find(c.appContext.getString(com.androidharness.app.R.string.chat_continue_reply)))
-                assertNull(find(c.appContext.getString(com.androidharness.app.R.string.chat_response_interrupted)))
+                assertNull(find(c.appContext.getString(com.aikarrar.app.R.string.ui_resume_task)))
+                assertNull(find(c.appContext.getString(com.aikarrar.app.R.string.ui_context_limits)))
+                assertNull(find(c.appContext.getString(com.aikarrar.app.R.string.chat_continue_reply)))
+                assertNull(find(c.appContext.getString(com.aikarrar.app.R.string.chat_response_interrupted)))
                 assertNull(find(reason.value))
             }
             onMain {
                 reason.value = "HTTP 429: {\"error\":{\"code\":\"PROMOTION_MODEL_LIMIT_REACHED\",\"message\":\"Come back later\"}}"
             }
             instrumentation.waitForIdleSync()
-            assertNull(find(c.appContext.getString(com.androidharness.app.R.string.ui_resume_task)))
+            assertNull(find(c.appContext.getString(com.aikarrar.app.R.string.ui_resume_task)))
             assertNull(find(reason.value))
             onMain {
                 provider.value = ProviderConfig("other", "Other provider", ProviderType.OPENAI_COMPAT, "https://example.com", "model")
                 reason.value = "HTTP 429: Another provider is rate limited"
             }
             await(reason.value)
-            tap(c.appContext.getString(com.androidharness.app.R.string.ui_resume_task))
-            tap(c.appContext.getString(com.androidharness.app.R.string.ui_context_limits))
-            tap(c.appContext.getString(com.androidharness.app.R.string.chat_continue_reply))
+            tap(c.appContext.getString(com.aikarrar.app.R.string.ui_resume_task))
+            tap(c.appContext.getString(com.aikarrar.app.R.string.ui_context_limits))
+            tap(c.appContext.getString(com.aikarrar.app.R.string.chat_continue_reply))
             assertEquals(1, resumed)
             assertEquals(1, settingsOpened)
             assertEquals(1, continued)

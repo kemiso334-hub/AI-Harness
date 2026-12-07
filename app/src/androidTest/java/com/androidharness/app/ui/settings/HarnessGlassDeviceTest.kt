@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -23,26 +23,26 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.ThemeMode
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.chat.ChatScreen
-import com.androidharness.app.ui.chat.ChatViewModel
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.ThemeMode
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.ChatScreen
+import com.aikarrar.app.ui.chat.ChatViewModel
 import androidx.lifecycle.ViewModelStore
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.data.ConversationConfig
-import com.androidharness.app.data.ConversationKind
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.ui.theme.LocalHarnessGlassScene
-import com.androidharness.app.ui.theme.recordHarnessGlassScene
-import com.androidharness.app.ui.theme.harnessGlassChrome
-import com.androidharness.app.ui.theme.LocalHarnessGlassChromeBackdrop
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.data.ConversationConfig
+import com.aikarrar.app.data.ConversationKind
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.ui.theme.LocalHarnessGlassScene
+import com.aikarrar.app.ui.theme.recordHarnessGlassScene
+import com.aikarrar.app.ui.theme.harnessGlassChrome
+import com.aikarrar.app.ui.theme.LocalHarnessGlassChromeBackdrop
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
-import com.androidharness.app.ui.theme.HarnessGlassScene
-import com.androidharness.app.ui.theme.LocalHarnessGlassBackdrop
-import com.androidharness.app.ui.common.ExpressiveDropdownMenu
+import com.aikarrar.app.ui.theme.HarnessGlassScene
+import com.aikarrar.app.ui.theme.LocalHarnessGlassBackdrop
+import com.aikarrar.app.ui.common.ExpressiveDropdownMenu
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.runBlocking
@@ -62,26 +62,26 @@ class HarnessGlassDeviceTest {
 
     @org.junit.Before fun requiresAvailableGlassFeature() {
         // These are opt-in experiment tests; LearnGuideDeviceTest verifies the hidden/off state.
-        assumeTrue(com.androidharness.app.data.FeatureAvailability.HARNESS_GLASS)
+        assumeTrue(com.aikarrar.app.data.FeatureAvailability.HARNESS_GLASS)
     }
 
     @Test fun providerConnectionFormKeepsItsControlsWorkingOnSharedGlass() {
         assumeTrue(Build.VERSION.SDK_INT >= 33)
-        val provider = com.androidharness.app.llm.ProviderConfig("glass-form", "Glass connection",
-            com.androidharness.app.llm.ProviderType.OPENAI_COMPAT, "https://example.com", "alpha")
+        val provider = com.aikarrar.app.llm.ProviderConfig("glass-form", "Glass connection",
+            com.aikarrar.app.llm.ProviderType.OPENAI_COMPAT, "https://example.com", "alpha")
         var saved = false
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
             scenario.onActivity { host ->
                 host.window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 host.setContent {
                     HarnessTheme(themeMode = ThemeMode.DARK, dynamicColor = false, glassEnabled = true, liquidGlass = true) {
-                        ProviderSheet(provider, { com.androidharness.app.llm.ProviderKeyPool(listOf(com.androidharness.app.llm.ProviderApiKey(value = "")), rotate = false) }, {},
+                        ProviderSheet(provider, { com.aikarrar.app.llm.ProviderKeyPool(listOf(com.aikarrar.app.llm.ProviderApiKey(value = "")), rotate = false) }, {},
                             onSave = { _, _, _, _, _, _ -> saved = true })
                     }
                 }
             }
             await("Connect Custom endpoint")
-            val label = context.getString(com.androidharness.app.R.string.provider_rotate_keys)
+            val label = context.getString(com.aikarrar.app.R.string.provider_rotate_keys)
             fun scrollable(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
                 if (node == null) return null
                 if (node.isScrollable) return node
@@ -103,8 +103,8 @@ class HarnessGlassDeviceTest {
 
     @Test fun glassModelAndProviderSheetsKeepBrowsingSeparateFromSelection() {
         assumeTrue(Build.VERSION.SDK_INT >= 33)
-        val first = com.androidharness.app.llm.ProviderConfig("glass-one", "Glass Provider One",
-            com.androidharness.app.llm.ProviderType.OPENAI_COMPAT, "https://example.com", "alpha")
+        val first = com.aikarrar.app.llm.ProviderConfig("glass-one", "Glass Provider One",
+            com.aikarrar.app.llm.ProviderType.OPENAI_COMPAT, "https://example.com", "alpha")
         val second = first.copy(id = "glass-two", name = "Glass Provider Two", model = "beta")
         val open = mutableStateOf(true)
         var selected = ""
@@ -116,10 +116,10 @@ class HarnessGlassDeviceTest {
                         Box(Modifier.fillMaxSize().recordHarnessGlassScene(LocalHarnessGlassScene.current).background(Color(0xFF773D28))) {
                             Column { repeat(25) { Text("Conversation behind the model picker $it", Modifier.padding(12.dp), color = Color.White) } }
                         }
-                        if (open.value) com.androidharness.app.ui.chat.components.ModelPickerSheet(
+                        if (open.value) com.aikarrar.app.ui.chat.components.ModelPickerSheet(
                             providers = listOf(first, second), activeProviderId = first.id, activeModel = "alpha",
-                            catalogs = mapOf(first.id to listOf(com.androidharness.app.llm.ModelEntry("alpha", displayName = "Alpha model")),
-                                second.id to listOf(com.androidharness.app.llm.ModelEntry("beta", displayName = "Beta model"))),
+                            catalogs = mapOf(first.id to listOf(com.aikarrar.app.llm.ModelEntry("alpha", displayName = "Alpha model")),
+                                second.id to listOf(com.aikarrar.app.llm.ModelEntry("beta", displayName = "Beta model"))),
                             onDismiss = { open.value = false }, onSelect = { id, model -> selected = "$id/$model" },
                             onRefreshCatalog = { null }, onManageProviders = {})
                     }
@@ -133,7 +133,7 @@ class HarnessGlassDeviceTest {
             screenshot("provider-picker-clear-glass").recycle()
             tap("Glass Provider Two")
             screenshot("model-picker-after-provider").recycle()
-            tap(context.getString(com.androidharness.app.R.string.ui_choose_from, "Beta model", "Glass Provider Two"))
+            tap(context.getString(com.aikarrar.app.R.string.ui_choose_from, "Beta model", "Glass Provider Two"))
             assertEquals("Browsing must not change the active model", "", selected)
             tap("Use model")
             assertEquals("glass-two/beta", selected)
@@ -153,14 +153,14 @@ class HarnessGlassDeviceTest {
                     host.window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     host.setContent {
                         HarnessTheme(themeMode = ThemeMode.DARK, dynamicColor = false, glassEnabled = true, liquidGlass = true) {
-                            com.androidharness.app.ui.theme.HarnessCanvasBackdrop(com.androidharness.app.data.HarnessCanvasSettings(enabled = false), true, Modifier.fillMaxSize()) {
-                            val rasterScene = requireNotNull(com.androidharness.app.ui.theme.rememberHarnessGlassScene())
+                            com.aikarrar.app.ui.theme.HarnessCanvasBackdrop(com.aikarrar.app.data.HarnessCanvasSettings(enabled = false), true, Modifier.fillMaxSize()) {
+                            val rasterScene = requireNotNull(com.aikarrar.app.ui.theme.rememberHarnessGlassScene())
                             val rasterBackdrop = rememberCombinedBackdrop(requireNotNull(LocalHarnessGlassBackdrop.current), rasterScene)
                             Box(Modifier.fillMaxSize().safeDrawingPadding().recordHarnessGlassScene(LocalHarnessGlassScene.current)) {
                                 Column(Modifier.fillMaxSize().recordHarnessGlassScene(rasterScene, fadeTop = 96f, fadeBottom = 140f)
                                     .verticalScroll(rememberScrollState()).padding(20.dp)) {
-                                    com.androidharness.app.ui.chat.rich.RichResponseContent(response, false, null, null)
-                                    com.androidharness.app.ui.chat.MarkdownText("Equation: $" + "E=mc^2" + "$\n\n```mermaid\ngraph TD\n A[Start] --> B[Ready]\n```")
+                                    com.aikarrar.app.ui.chat.rich.RichResponseContent(response, false, null, null)
+                                    com.aikarrar.app.ui.chat.MarkdownText("Equation: $" + "E=mc^2" + "$\n\n```mermaid\ngraph TD\n A[Start] --> B[Ready]\n```")
                                 }
                                 androidx.compose.runtime.CompositionLocalProvider(LocalHarnessGlassChromeBackdrop provides rasterBackdrop) {
                                 repeat(8) { lensIndex ->
@@ -219,8 +219,8 @@ class HarnessGlassDeviceTest {
                     HarnessTheme(themeMode = ThemeMode.DARK, dynamicColor = false, glassEnabled = true,
                         liquidGlass = true, glassTransparency = transparency.value) {
                         if (rich.value) Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp)) {
-                            com.androidharness.app.ui.chat.rich.RichResponseContent(response, false, null, null)
-                        } else com.androidharness.app.ui.chat.components.EmptyState(true, { selected = it }, {}, chatOnly = chat.value,
+                            com.aikarrar.app.ui.chat.rich.RichResponseContent(response, false, null, null)
+                        } else com.aikarrar.app.ui.chat.components.EmptyState(true, { selected = it }, {}, chatOnly = chat.value,
                             modifier = Modifier.fillMaxSize().safeDrawingPadding())
                     }
                 }

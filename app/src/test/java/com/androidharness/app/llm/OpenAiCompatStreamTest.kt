@@ -1,9 +1,9 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
-import com.androidharness.app.agent.StreamRetrier
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.core.ToolCallData
+import com.aikarrar.app.agent.StreamRetrier
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.core.ToolCallData
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.runBlocking

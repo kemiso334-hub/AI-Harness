@@ -1,4 +1,4 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.buildJsonObject
@@ -80,7 +80,7 @@ class GitHubToolsTest {
             auth = request.header("Authorization")
         }
         val result = GitHubApiTool(client) { "test-token" }.execute(buildJsonObject { put("path", "/repos/o/r") },
-            ToolContext(com.androidharness.app.workspace.FileFs(java.io.File("/tmp"))))
+            ToolContext(com.aikarrar.app.workspace.FileFs(java.io.File("/tmp"))))
         assertEquals("Bearer test-token", auth)
         assertTrue(result.ok)
         assertTrue(result.output.contains("GitHub API /repos/o/r (connected account)"))
@@ -92,7 +92,7 @@ class GitHubToolsTest {
         var auth: String? = "unset"
         val client = stubClient(body = """{"login":"octocat"}""") { request -> auth = request.header("Authorization") }
         val result = GitHubApiTool(client) { null }.execute(buildJsonObject { put("path", "/users/octocat") },
-            ToolContext(com.androidharness.app.workspace.FileFs(java.io.File("/tmp"))))
+            ToolContext(com.aikarrar.app.workspace.FileFs(java.io.File("/tmp"))))
         assertNull(auth)
         assertTrue(result.output.contains("(public, no account)"))
     }
@@ -102,7 +102,7 @@ class GitHubToolsTest {
             headers = mapOf("X-RateLimit-Remaining" to "0"))
         val error = failure {
             GitHubApiTool(client) { "secret-token" }.execute(buildJsonObject { put("path", "/repos/o/r") },
-                ToolContext(com.androidharness.app.workspace.FileFs(java.io.File("/tmp"))))
+                ToolContext(com.aikarrar.app.workspace.FileFs(java.io.File("/tmp"))))
         }
         assertTrue(error.message.orEmpty().contains("rate limit"))
         assertFalse(error.message.orEmpty().contains("secret-token"))
@@ -115,7 +115,7 @@ class GitHubToolsTest {
             {"full_name":"o/s","stargazers_count":2,"html_url":"https://github.com/o/s"}]}""") { requested = it }
         val result = GitHubSearchTool(client) { null }.execute(
             buildJsonObject { put("query", "android harness"); put("kind", "repositories") },
-            ToolContext(com.androidharness.app.workspace.FileFs(java.io.File("/tmp"))))
+            ToolContext(com.aikarrar.app.workspace.FileFs(java.io.File("/tmp"))))
         assertEquals("/search/repositories", requested!!.url.encodedPath)
         assertEquals("android harness", requested!!.url.queryParameter("q"))
         assertEquals("10", requested!!.url.queryParameter("per_page"))
@@ -135,7 +135,7 @@ class GitHubToolsTest {
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK")
                 .body(body.toResponseBody("application/json".toMediaType())).build()
         }.build()
-        val context = ToolContext(com.androidharness.app.workspace.FileFs(java.io.File("/tmp")))
+        val context = ToolContext(com.aikarrar.app.workspace.FileFs(java.io.File("/tmp")))
         val file = GitHubFileTool(client) { null }.execute(
             buildJsonObject { put("repository", "o/r"); put("path", "README.md") }, context)
         assertTrue(file.output.contains("o/r/README.md (5 bytes):"))
@@ -160,7 +160,7 @@ class GitHubToolsTest {
         }.build()
         val result = GitHubFileTool(client) { null }.execute(
             buildJsonObject { put("repository", "o/r"); put("path", "big.txt") },
-            ToolContext(com.androidharness.app.workspace.FileFs(java.io.File("/tmp"))))
+            ToolContext(com.aikarrar.app.workspace.FileFs(java.io.File("/tmp"))))
         assertTrue(result.output.contains("world"))
     }
 
@@ -169,7 +169,7 @@ class GitHubToolsTest {
             headers = mapOf("Link" to "<https://api.github.com/repos/o/r/issues?page=2>; rel=\"next\", <https://api.github.com/repos/o/r/issues?page=3>; rel=\"last\""))
         val result = GitHubApiTool(client) { null }.execute(
             buildJsonObject { put("path", "/repos/o/r/issues") },
-            ToolContext(com.androidharness.app.workspace.FileFs(java.io.File("/tmp"))))
+            ToolContext(com.aikarrar.app.workspace.FileFs(java.io.File("/tmp"))))
         assertTrue(result.output.contains("[next page: /repos/o/r/issues?page=2]"))
     }
 }

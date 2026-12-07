@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -21,9 +21,9 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.R
-import com.androidharness.app.data.ThemeMode
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.R
+import com.aikarrar.app.data.ThemeMode
+import com.aikarrar.app.ui.theme.HarnessTheme
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith

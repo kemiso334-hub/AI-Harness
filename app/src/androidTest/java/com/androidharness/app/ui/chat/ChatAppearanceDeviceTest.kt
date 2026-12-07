@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Rect
 import android.os.SystemClock
@@ -21,17 +21,17 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.ThinkingLevel
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.core.ToolCallData
-import com.androidharness.app.data.ThemeMode
-import com.androidharness.app.llm.ModelEntry
-import com.androidharness.app.llm.ProviderType
-import com.androidharness.app.ui.chat.components.ChatAppearance
-import com.androidharness.app.ui.chat.components.MessageComposer
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.ThinkingLevel
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.core.ToolCallData
+import com.aikarrar.app.data.ThemeMode
+import com.aikarrar.app.llm.ModelEntry
+import com.aikarrar.app.llm.ProviderType
+import com.aikarrar.app.ui.chat.components.ChatAppearance
+import com.aikarrar.app.ui.chat.components.MessageComposer
+import com.aikarrar.app.ui.theme.HarnessTheme
 import java.io.File
 import java.util.concurrent.atomic.AtomicReference
 import java.util.concurrent.atomic.AtomicInteger
@@ -214,7 +214,7 @@ class ChatAppearanceDeviceTest {
         throw AssertionError(message)
     }
 
-    private val voiceLabel get() = c.appContext.getString(com.androidharness.app.R.string.settings_page_voice_title)
+    private val voiceLabel get() = c.appContext.getString(com.aikarrar.app.R.string.settings_page_voice_title)
 
     private fun find(node: AccessibilityNodeInfo?, text: String, contains: Boolean): AccessibilityNodeInfo? {
         if (node == null) return null

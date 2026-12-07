@@ -1,12 +1,12 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.data.ConversationConfig
-import com.androidharness.app.data.ConversationKind
-import com.androidharness.app.data.MessageHit
-import com.androidharness.app.data.db.SessionEntity
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.data.ConversationConfig
+import com.aikarrar.app.data.ConversationKind
+import com.aikarrar.app.data.MessageHit
+import com.aikarrar.app.data.db.SessionEntity
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.buildJsonObject

@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat.components
+package com.aikarrar.app.ui.chat.components
 
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.geometry.Offset

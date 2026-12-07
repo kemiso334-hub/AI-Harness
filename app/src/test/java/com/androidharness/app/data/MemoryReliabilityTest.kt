@@ -1,6 +1,6 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
-import com.androidharness.app.data.db.MemoryEntity
+import com.aikarrar.app.data.db.MemoryEntity
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -98,14 +98,14 @@ class MemoryReliabilityTest {
     }
 
     @Test fun receiptDistinguishesSuccessfulUpdatesFromFailedOrUnchangedWrites() {
-        val calls = com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.ASSISTANT,
-            toolCalls = listOf(com.androidharness.app.core.ToolCallData("memory", "remember", "{}")))
-        fun result(action: String, failed: Boolean = false) = com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.TOOL,
+        val calls = com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.ASSISTANT,
+            toolCalls = listOf(com.aikarrar.app.core.ToolCallData("memory", "remember", "{}")))
+        fun result(action: String, failed: Boolean = false) = com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.TOOL,
             "[memory_id:a]\n[memory_action:$action]", toolCallId = "memory", toolName = "remember", isError = failed)
-        assertEquals("updated", com.androidharness.app.core.ChatActivityPresentation.memoryAction(listOf(calls, result("updated"))))
-        assertEquals("unchanged", com.androidharness.app.core.ChatActivityPresentation.memoryAction(listOf(calls, result("unchanged"))))
-        assertFalse(com.androidharness.app.core.ChatActivityPresentation.savedMemory(listOf(calls, result("updated", true))))
-        assertEquals("saved", com.androidharness.app.core.ChatActivityPresentation.memoryAction(listOf(calls, result("saved"))))
+        assertEquals("updated", com.aikarrar.app.core.ChatActivityPresentation.memoryAction(listOf(calls, result("updated"))))
+        assertEquals("unchanged", com.aikarrar.app.core.ChatActivityPresentation.memoryAction(listOf(calls, result("unchanged"))))
+        assertFalse(com.aikarrar.app.core.ChatActivityPresentation.savedMemory(listOf(calls, result("updated", true))))
+        assertEquals("saved", com.aikarrar.app.core.ChatActivityPresentation.memoryAction(listOf(calls, result("saved"))))
     }
 
 }

@@ -1,6 +1,6 @@
-package com.androidharness.app.core
+package com.aikarrar.app.core
 
-import com.androidharness.app.data.*
+import com.aikarrar.app.data.*
 import kotlinx.serialization.json.Json
 import org.junit.Assert.*
 import org.junit.Test
@@ -84,9 +84,9 @@ class ChatHistoryTest {
             hit.copy(sessionId = "a"), hit.copy(sessionId = "b")))))
         val turn = listOf(calls, found)
         val placed = "Here it is.\n\n```harness-ui\n{\"type\":\"chats\",\"title\":\"Earlier\",\"ids\":[\"b\",\"made-up\",\"b\"]}\n```\n\nMore text."
-        val node = com.androidharness.app.core.response.RichResponse.parse(placed)
-            .filterIsInstance<com.androidharness.app.core.response.RichResponse.Part.Content>().single().node
-        assertEquals(com.androidharness.app.core.response.RichResponse.Node.Chats("Earlier", listOf("b", "made-up")), node)
+        val node = com.aikarrar.app.core.response.RichResponse.parse(placed)
+            .filterIsInstance<com.aikarrar.app.core.response.RichResponse.Part.Content>().single().node
+        assertEquals(com.aikarrar.app.core.response.RichResponse.Node.Chats("Earlier", listOf("b", "made-up")), node)
         // An answer that placed its own cards gets nothing extra underneath.
         assertTrue(ChatHistoryPresentation.fallback(turn, placed).isEmpty())
         // One that placed none falls back to the chats the agent settled on.

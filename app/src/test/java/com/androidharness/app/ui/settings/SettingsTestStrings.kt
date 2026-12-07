@@ -1,6 +1,6 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
-import com.androidharness.app.R
+import com.aikarrar.app.R
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 

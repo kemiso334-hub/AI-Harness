@@ -1,4 +1,4 @@
-package com.androidharness.app.data.audio
+package com.aikarrar.app.data.audio
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull

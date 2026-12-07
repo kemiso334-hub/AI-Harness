@@ -1,9 +1,9 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.core.*
-import com.androidharness.app.data.*
-import com.androidharness.app.data.db.SessionEntity
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.core.*
+import com.aikarrar.app.data.*
+import com.aikarrar.app.data.db.SessionEntity
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
 import org.junit.Assert.*

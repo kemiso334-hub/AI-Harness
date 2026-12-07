@@ -1,14 +1,14 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import android.content.ContextWrapper
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.BgProcessStore
-import com.androidharness.app.data.env.EnvState
-import com.androidharness.app.data.env.LinuxEnvironmentManager
-import com.androidharness.app.data.env.PkgMeta
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.BgProcessStore
+import com.aikarrar.app.data.env.EnvState
+import com.aikarrar.app.data.env.LinuxEnvironmentManager
+import com.aikarrar.app.data.env.PkgMeta
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
 import org.junit.Assert.*

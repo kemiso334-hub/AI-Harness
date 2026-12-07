@@ -1,4 +1,4 @@
-package com.androidharness.app.llm.debug
+package com.aikarrar.app.llm.debug
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -70,8 +70,8 @@ class DebugRedactTest {
     }
 
     @Test fun appDataPathsAreHidden() {
-        val body = DebugRedact.body("""{"db":"/data/user/0/com.androidharness.app/files/x.db"}""", emptyList())
-        assertFalse(body.contains("com.androidharness.app/files"))
+        val body = DebugRedact.body("""{"db":"/data/user/0/com.aikarrar.app/files/x.db"}""", emptyList())
+        assertFalse(body.contains("com.aikarrar.app/files"))
         assertTrue(body.contains("<app data path>"))
     }
 }

@@ -1,11 +1,11 @@
-package com.androidharness.app.local
+package com.aikarrar.app.local
 
 import android.os.SystemClock
 import androidx.test.core.app.ActivityScenario
-import com.androidharness.app.MainActivity
+import com.aikarrar.app.MainActivity
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
+import com.aikarrar.app.HarnessApp
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.*

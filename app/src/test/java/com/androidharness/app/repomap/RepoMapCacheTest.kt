@@ -1,6 +1,6 @@
-package com.androidharness.app.repomap
+package com.aikarrar.app.repomap
 
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.workspace.FileFs
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*

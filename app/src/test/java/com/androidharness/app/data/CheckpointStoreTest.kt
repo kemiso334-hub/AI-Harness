@@ -1,9 +1,9 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
-import com.androidharness.app.data.db.CheckpointEntity
-import com.androidharness.app.data.db.HarnessDao
-import com.androidharness.app.workspace.FsNode
-import com.androidharness.app.workspace.WorkspaceFs
+import com.aikarrar.app.data.db.CheckpointEntity
+import com.aikarrar.app.data.db.HarnessDao
+import com.aikarrar.app.workspace.FsNode
+import com.aikarrar.app.workspace.WorkspaceFs
 import java.lang.reflect.Proxy
 import java.util.Base64
 import kotlinx.coroutines.CancellationException
@@ -118,7 +118,7 @@ class CheckpointStoreTest {
     @Test fun `rewinding an agent created directory preserves untracked shell files and saves removed source`() = runBlocking {
         val root = java.nio.file.Files.createTempDirectory("rewind-safety").toFile()
         try {
-            val fs = com.androidharness.app.workspace.FileFs(java.io.File(root, "workspace"))
+            val fs = com.aikarrar.app.workspace.FileFs(java.io.File(root, "workspace"))
             fs.resolve("site/tracked.js").writeText("saved source")
             fs.resolve("site/untracked.css").writeText("shell work")
             val rows = mutableListOf(checkpoint("site", false), checkpoint("site/tracked.js", false))

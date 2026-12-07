@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.projects
+package com.aikarrar.app.ui.projects
 
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -10,12 +10,12 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.automation.AutomationTask
-import com.androidharness.app.data.SessionRepository
-import com.androidharness.app.data.db.AppDatabase
-import com.androidharness.app.workspace.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.automation.AutomationTask
+import com.aikarrar.app.data.SessionRepository
+import com.aikarrar.app.data.db.AppDatabase
+import com.aikarrar.app.workspace.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.*
@@ -192,8 +192,8 @@ class ProjectsDeviceTest {
         }
     }
 
-    private suspend fun fixture(block: suspend (MainActivity, com.androidharness.app.data.db.ProjectEntity,
-        com.androidharness.app.data.db.ProjectEntity, String, String) -> Unit) {
+    private suspend fun fixture(block: suspend (MainActivity, com.aikarrar.app.data.db.ProjectEntity,
+        com.aikarrar.app.data.db.ProjectEntity, String, String) -> Unit) {
         val previous = c.workspace.currentProjectOnce()
         val saved = c.settings.settings.first()
         val roots = File(c.appContext.cacheDir, "projects-ui-${System.nanoTime()}").apply { mkdirs() }

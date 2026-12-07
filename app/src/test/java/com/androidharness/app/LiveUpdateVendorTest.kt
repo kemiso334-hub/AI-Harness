@@ -1,7 +1,7 @@
-package com.androidharness.app
+package com.aikarrar.app
 
-import com.androidharness.app.ui.settings.LiveUpdateVendor
-import com.androidharness.app.ui.settings.detectLiveUpdateVendor
+import com.aikarrar.app.ui.settings.LiveUpdateVendor
+import com.aikarrar.app.ui.settings.detectLiveUpdateVendor
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

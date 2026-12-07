@@ -1,11 +1,11 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.data.AppSettings
-import com.androidharness.app.data.LiveModeAccess
-import com.androidharness.app.data.LiveModeSettings
-import com.androidharness.app.data.SettingsBackupPolicy
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.data.AppSettings
+import com.aikarrar.app.data.LiveModeAccess
+import com.aikarrar.app.data.LiveModeSettings
+import com.aikarrar.app.data.SettingsBackupPolicy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

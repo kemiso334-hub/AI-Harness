@@ -1,9 +1,9 @@
-package com.androidharness.app.ui.theme
+package com.aikarrar.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import com.androidharness.app.data.AppSettings
-import com.androidharness.app.data.ThemePalette
+import com.aikarrar.app.data.AppSettings
+import com.aikarrar.app.data.ThemePalette
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.junit.Assert.*

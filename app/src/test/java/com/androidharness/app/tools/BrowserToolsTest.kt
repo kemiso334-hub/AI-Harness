@@ -1,11 +1,11 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.browser.BrowserController
-import com.androidharness.app.browser.BrowserConsoleLog
-import com.androidharness.app.browser.BrowserElement
-import com.androidharness.app.browser.BrowserState
-import com.androidharness.app.browser.ElementTarget
-import com.androidharness.app.browser.WorkspacePathHandler
+import com.aikarrar.app.browser.BrowserController
+import com.aikarrar.app.browser.BrowserConsoleLog
+import com.aikarrar.app.browser.BrowserElement
+import com.aikarrar.app.browser.BrowserState
+import com.aikarrar.app.browser.ElementTarget
+import com.aikarrar.app.browser.WorkspacePathHandler
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

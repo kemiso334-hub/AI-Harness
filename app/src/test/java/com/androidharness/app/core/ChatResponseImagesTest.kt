@@ -1,4 +1,4 @@
-package com.androidharness.app.core
+package com.aikarrar.app.core
 
 import org.junit.Assert.*
 import org.junit.Test
@@ -28,6 +28,6 @@ class ChatResponseImagesTest {
         for (tool in listOf("web_fetch", "browser_read", "view_chat_image", "zoom_chat_image")) assertTrue(guide.contains(tool))
         assertTrue(guide.contains("Zoom is optional")); assertTrue(guide.contains("Do not routinely zoom every image"))
         assertTrue(guide.contains("display_url")); assertTrue(guide.contains("wherever it best supports the answer"))
-        assertFalse(com.androidharness.app.core.response.RichResponse.INSTRUCTIONS.contains("harness-image:"))
+        assertFalse(com.aikarrar.app.core.response.RichResponse.INSTRUCTIONS.contains("harness-image:"))
     }
 }

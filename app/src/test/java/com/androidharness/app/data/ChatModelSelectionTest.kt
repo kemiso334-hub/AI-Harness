@@ -1,8 +1,8 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
-import com.androidharness.app.agent.ThinkingLevel
-import com.androidharness.app.llm.ProviderConfig
-import com.androidharness.app.llm.ProviderType
+import com.aikarrar.app.agent.ThinkingLevel
+import com.aikarrar.app.llm.ProviderConfig
+import com.aikarrar.app.llm.ProviderType
 import org.junit.Assert.*
 import org.junit.Test
 

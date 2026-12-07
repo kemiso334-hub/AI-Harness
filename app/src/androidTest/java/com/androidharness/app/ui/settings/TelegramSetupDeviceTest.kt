@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.Manifest
 import android.graphics.Bitmap
@@ -19,11 +19,11 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.telegram.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.telegram.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*

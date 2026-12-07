@@ -1,6 +1,6 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
-import com.androidharness.app.R
+import com.aikarrar.app.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

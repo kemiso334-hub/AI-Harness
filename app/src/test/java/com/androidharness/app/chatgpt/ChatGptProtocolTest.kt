@@ -1,4 +1,4 @@
-package com.androidharness.app.chatgpt
+package com.aikarrar.app.chatgpt
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first

@@ -1,6 +1,6 @@
-package com.androidharness.app.automation
+package com.aikarrar.app.automation
 
-import com.androidharness.app.agent.TaskRecord
+import com.aikarrar.app.agent.TaskRecord
 import kotlinx.serialization.json.Json
 import org.junit.Assert.*
 import org.junit.Test

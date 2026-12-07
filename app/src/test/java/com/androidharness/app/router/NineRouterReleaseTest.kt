@@ -1,4 +1,4 @@
-package com.androidharness.app.router
+package com.aikarrar.app.router
 
 import org.junit.Assert.*
 import org.junit.Test

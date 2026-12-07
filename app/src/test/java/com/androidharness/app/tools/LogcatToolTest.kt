@@ -1,6 +1,6 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.workspace.WorkspaceFs
+import com.aikarrar.app.workspace.WorkspaceFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -28,7 +28,7 @@ class LogcatToolTest {
         override val shellRoot: File? = null
         override val isSaf: Boolean = false
         override fun resolve(path: String) = throw UnsupportedOperationException()
-        override fun walk(path: String) = emptySequence<com.androidharness.app.workspace.FsNode>()
+        override fun walk(path: String) = emptySequence<com.aikarrar.app.workspace.FsNode>()
     }
 
     private val stubContext = ToolContext(workspace = StubWorkspace())
@@ -127,13 +127,13 @@ class LogcatToolTest {
 
         val res = tool.execute(
             buildJsonObject {
-                put("package_name", "com.androidharness.app")
+                put("package_name", "com.aikarrar.app")
             },
             stubContext,
         )
 
         assertTrue(res.ok)
-        assertTrue(res.output.contains("[filtered by PID 456 for package com.androidharness.app]"))
+        assertTrue(res.output.contains("[filtered by PID 456 for package com.aikarrar.app]"))
         assertTrue(res.output.contains("crash"))
     }
 

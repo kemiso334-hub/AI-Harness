@@ -1,4 +1,4 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -136,14 +136,14 @@ class GitCommandTest {
         success(gitCommitCmd("initial"))
         tmp.root.resolve("untracked").mkdirs()
         val (code, output) = shell(gitLogCmd(20, "untracked", false))
-        val result = gitLogResult(buildGitResult(com.androidharness.app.data.env.ShellRunResult(
-            code, false, output, "", com.androidharness.app.data.env.ExecutionTier.TOYBOX, null,
+        val result = gitLogResult(buildGitResult(com.aikarrar.app.data.env.ShellRunResult(
+            code, false, output, "", com.aikarrar.app.data.env.ExecutionTier.TOYBOX, null,
         )), "untracked")
         assertTrue(result.ok)
         assertTrue(result.output, result.output.contains("No commit history found for 'untracked'"))
         val (outsideCode, outsideOutput) = shell(gitLogCmd(20, tmp.root.parentFile.path, false))
-        val outside = buildGitResult(com.androidharness.app.data.env.ShellRunResult(
-            outsideCode, false, "", outsideOutput, com.androidharness.app.data.env.ExecutionTier.TOYBOX, null,
+        val outside = buildGitResult(com.aikarrar.app.data.env.ShellRunResult(
+            outsideCode, false, "", outsideOutput, com.aikarrar.app.data.env.ExecutionTier.TOYBOX, null,
         ))
         assertFalse(outside.ok)
         assertFalse(outside.output, outside.output.contains("fatal:"))
@@ -151,13 +151,13 @@ class GitCommandTest {
 
     @Test
     fun `quiet git successes say what happened and failures stay untouched`() {
-        val quiet = buildGitResult(com.androidharness.app.data.env.ShellRunResult(
-            0, false, "", "", com.androidharness.app.data.env.ExecutionTier.TOYBOX, null,
+        val quiet = buildGitResult(com.aikarrar.app.data.env.ShellRunResult(
+            0, false, "", "", com.aikarrar.app.data.env.ExecutionTier.TOYBOX, null,
         ))
         assertEquals("(no output)", quiet.output)
         assertEquals("Created branch 'x' at HEAD.", gitQuietSuccess(quiet, "Created branch 'x' at HEAD.").output)
-        val failed = buildGitResult(com.androidharness.app.data.env.ShellRunResult(
-            128, false, "", "", com.androidharness.app.data.env.ExecutionTier.TOYBOX, null,
+        val failed = buildGitResult(com.aikarrar.app.data.env.ShellRunResult(
+            128, false, "", "", com.aikarrar.app.data.env.ExecutionTier.TOYBOX, null,
         ))
         assertEquals(failed, gitQuietSuccess(failed, "Created branch 'x' at HEAD."))
     }
@@ -166,8 +166,8 @@ class GitCommandTest {
     fun `non repository errors are actionable`() {
         for (command in listOf(gitCmd("status"), gitLogCmd(20, null, false), gitCmd("diff"))) {
             val (code, output) = shell(command)
-            val result = buildGitResult(com.androidharness.app.data.env.ShellRunResult(
-                code, false, "", output, com.androidharness.app.data.env.ExecutionTier.TOYBOX, null,
+            val result = buildGitResult(com.aikarrar.app.data.env.ShellRunResult(
+                code, false, "", output, com.aikarrar.app.data.env.ExecutionTier.TOYBOX, null,
             ))
             assertFalse(result.ok)
             assertTrue(result.output, result.output.contains("git init"))
@@ -220,7 +220,7 @@ class GitCommandTest {
     fun `dubious ownership detector matches real git phrasing`() {
         assertTrue(
             isDubiousOwnership(
-                "fatal: detected dubious ownership in repository at '/data/data/com.androidharness.app/files/ws'",
+                "fatal: detected dubious ownership in repository at '/data/data/com.aikarrar.app/files/ws'",
             ),
         )
         assertFalse(isDubiousOwnership("Everything up-to-date"))
@@ -371,12 +371,12 @@ class GitCommandTest {
 
     @Test
     fun `firstOutputLine reads the stdout section of a built result`() {
-        val ok = buildGitResult(com.androidharness.app.data.env.ShellRunResult(
-            0, false, "refs/heads/master\n", "", com.androidharness.app.data.env.ExecutionTier.TOYBOX, null,
+        val ok = buildGitResult(com.aikarrar.app.data.env.ShellRunResult(
+            0, false, "refs/heads/master\n", "", com.aikarrar.app.data.env.ExecutionTier.TOYBOX, null,
         ))
         assertEquals("refs/heads/master", ok.firstOutputLine())
-        val empty = buildGitResult(com.androidharness.app.data.env.ShellRunResult(
-            0, false, "", "", com.androidharness.app.data.env.ExecutionTier.TOYBOX, null,
+        val empty = buildGitResult(com.aikarrar.app.data.env.ShellRunResult(
+            0, false, "", "", com.aikarrar.app.data.env.ExecutionTier.TOYBOX, null,
         ))
         assertEquals(null, empty.firstOutputLine())
     }

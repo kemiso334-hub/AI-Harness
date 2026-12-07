@@ -1,10 +1,10 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.core.ToolCallData
-import com.androidharness.app.data.env.PackageInstallPhase
-import com.androidharness.app.data.env.PackageInstallStatus
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.core.ToolCallData
+import com.aikarrar.app.data.env.PackageInstallPhase
+import com.aikarrar.app.data.env.PackageInstallStatus
 import org.junit.Assert.*
 import org.junit.Test
 

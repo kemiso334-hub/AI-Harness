@@ -1,6 +1,6 @@
-package com.androidharness.app.chatgpt
+package com.aikarrar.app.chatgpt
 
-import com.androidharness.app.llm.*
+import com.aikarrar.app.llm.*
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import okhttp3.*

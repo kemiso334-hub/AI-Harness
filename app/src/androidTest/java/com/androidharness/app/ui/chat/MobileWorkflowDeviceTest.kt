@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.os.SystemClock
 import android.view.MotionEvent
@@ -13,13 +13,13 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.CheckStatus
-import com.androidharness.app.agent.VerificationCheck
-import com.androidharness.app.ui.chat.components.VerificationCard
-import com.androidharness.app.ui.chat.components.WebPreviewSheet
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.CheckStatus
+import com.aikarrar.app.agent.VerificationCheck
+import com.aikarrar.app.ui.chat.components.VerificationCard
+import com.aikarrar.app.ui.chat.components.WebPreviewSheet
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -67,7 +67,7 @@ class MobileWorkflowDeviceTest {
             val point = AtomicReference<String?>()
             instrumentation.runOnMainSync { view.evaluateJavascript("(function(){const r=document.querySelector('#cta').getBoundingClientRect();return JSON.stringify({x:r.x+r.width/2,y:r.y+r.height/2});})()") { point.set(it) } }
             await("button bounds") { point.get() != null }
-            val obj = kotlinx.serialization.json.Json.parseToJsonElement(com.androidharness.app.browser.BrowserController.decodeJsJson(point.get()!!)!!).jsonObject
+            val obj = kotlinx.serialization.json.Json.parseToJsonElement(com.aikarrar.app.browser.BrowserController.decodeJsJson(point.get()!!)!!).jsonObject
             val position = IntArray(2)
             var scale = 1f
             instrumentation.runOnMainSync { view.getLocationOnScreen(position); @Suppress("DEPRECATION") run { scale = view.scale } }
@@ -112,7 +112,7 @@ class MobileWorkflowDeviceTest {
         try {
             ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
                 scenario.onActivity { activity -> activity.setContent { HarnessTheme {
-                    com.androidharness.app.ui.buildtest.BuildTestScreen(c, {}, { _, _ -> }, {}, {})
+                    com.aikarrar.app.ui.buildtest.BuildTestScreen(c, {}, { _, _ -> }, {}, {})
                 } } }
                 await("project launch card") { hasNode("Run & preview") }
                 screenshot("workflow-launch.png")
@@ -125,7 +125,7 @@ class MobileWorkflowDeviceTest {
             }
             ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
                 scenario.onActivity { activity -> activity.setContent { HarnessTheme {
-                    com.androidharness.app.ui.files.ChangesScreen(c, sid, {}, onAskAgent = { question.set(it) })
+                    com.aikarrar.app.ui.files.ChangesScreen(c, sid, {}, onAskAgent = { question.set(it) })
                 } } }
                 instrumentation.waitForIdleSync()
                 tapNode("sample.txt")
@@ -172,7 +172,7 @@ class MobileWorkflowDeviceTest {
         try {
             ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
                 scenario.onActivity { activity -> activity.setContent { HarnessTheme {
-                    com.androidharness.app.ui.buildtest.BuildTestScreen(c, {}, { _, _ -> }, {}, {})
+                    com.aikarrar.app.ui.buildtest.BuildTestScreen(c, {}, { _, _ -> }, {}, {})
                 } } }
                 await("detected npm script") { hasNode("Script: dev") }
                 screenshot("workflow-npm-launch.png")

@@ -1,15 +1,15 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.data.SessionRepository
-import com.androidharness.app.data.db.AppDatabase
-import com.androidharness.app.data.db.MessageEntity
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.data.SessionRepository
+import com.aikarrar.app.data.db.AppDatabase
+import com.aikarrar.app.data.db.MessageEntity
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

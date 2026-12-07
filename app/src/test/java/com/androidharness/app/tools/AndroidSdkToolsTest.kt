@@ -1,10 +1,10 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.data.env.AndroidSdkInstaller
-import com.androidharness.app.data.env.AndroidSdkRepository
-import com.androidharness.app.data.env.PackageInstallPhase
-import com.androidharness.app.data.env.PackageInstallStatus
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.data.env.AndroidSdkInstaller
+import com.aikarrar.app.data.env.AndroidSdkRepository
+import com.aikarrar.app.data.env.PackageInstallPhase
+import com.aikarrar.app.data.env.PackageInstallStatus
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

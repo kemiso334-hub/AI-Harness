@@ -1,4 +1,4 @@
-package com.androidharness.app.llm.debug
+package com.aikarrar.app.llm.debug
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

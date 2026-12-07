@@ -1,11 +1,11 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import android.os.Bundle
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.TerminalManager
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.TerminalManager
+import com.aikarrar.app.workspace.FileFs
 import java.io.File
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku

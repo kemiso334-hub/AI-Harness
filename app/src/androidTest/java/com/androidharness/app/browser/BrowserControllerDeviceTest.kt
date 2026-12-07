@@ -1,10 +1,10 @@
-package com.androidharness.app.browser
+package com.aikarrar.app.browser
 
 import android.graphics.BitmapFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.data.ImageStore
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.data.ImageStore
+import com.aikarrar.app.workspace.FileFs
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -59,8 +59,8 @@ class BrowserControllerDeviceTest {
         controller.scroll("down", 1_400)
 
         // No activity and no preview: the browser renders in its offscreen window.
-        val result = com.androidharness.app.tools.BrowserScreenshotTool(controller).execute(
-            kotlinx.serialization.json.JsonObject(emptyMap()), com.androidharness.app.tools.ToolContext(fs))
+        val result = com.aikarrar.app.tools.BrowserScreenshotTool(controller).execute(
+            kotlinx.serialization.json.JsonObject(emptyMap()), com.aikarrar.app.tools.ToolContext(fs))
         assertTrue(result.output, result.ok)
         val bytes = requireNotNull(fs.resolve(".harness/screenshots").list().firstOrNull()?.openInputStream()).use { it.readBytes() }
         val bitmap = requireNotNull(BitmapFactory.decodeByteArray(bytes, 0, bytes.size))

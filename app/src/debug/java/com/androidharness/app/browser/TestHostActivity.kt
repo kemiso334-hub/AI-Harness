@@ -1,4 +1,4 @@
-package com.androidharness.app.browser
+package com.aikarrar.app.browser
 
 import android.app.Activity
 import android.os.Bundle

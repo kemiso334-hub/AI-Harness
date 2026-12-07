@@ -1,6 +1,6 @@
-package com.androidharness.app
+package com.aikarrar.app
 
-import com.androidharness.app.data.audio.GroqTtsClient
+import com.aikarrar.app.data.audio.GroqTtsClient
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

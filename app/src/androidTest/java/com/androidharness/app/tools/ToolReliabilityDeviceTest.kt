@@ -1,10 +1,10 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
@@ -16,7 +16,7 @@ import java.io.FileInputStream
 @RunWith(AndroidJUnit4::class)
 class ToolReliabilityDeviceTest {
     @Test fun defaultBrowserUsesAndroidViewIntentAndRejectsNonWebSchemes() = runBlocking {
-        val app = (context.applicationContext as com.androidharness.app.HarnessApp).container
+        val app = (context.applicationContext as com.aikarrar.app.HarnessApp).container
         val filter = android.content.IntentFilter(android.content.Intent.ACTION_VIEW).apply {
             addDataScheme("http"); addCategory(android.content.Intent.CATEGORY_BROWSABLE)
         }
@@ -82,7 +82,7 @@ class ToolReliabilityDeviceTest {
     }
 
     @Test fun registeredOutputReaderRestoresPersistedMiddleAndEnforcesChatOwnership() = runBlocking<Unit> {
-        val app = (context.applicationContext as com.androidharness.app.HarnessApp).container
+        val app = (context.applicationContext as com.aikarrar.app.HarnessApp).container
         val first = app.sessions.createSession("Output regression A")
         val second = app.sessions.createSession("Output regression B")
         try {

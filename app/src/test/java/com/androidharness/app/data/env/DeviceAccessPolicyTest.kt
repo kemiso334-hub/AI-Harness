@@ -1,6 +1,6 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
-import com.androidharness.app.core.GenerationMetadata
+import com.aikarrar.app.core.GenerationMetadata
 import org.junit.Assert.*
 import org.junit.Test
 

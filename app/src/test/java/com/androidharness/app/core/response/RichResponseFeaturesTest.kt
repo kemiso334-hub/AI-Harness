@@ -1,6 +1,6 @@
-package com.androidharness.app.core.response
+package com.aikarrar.app.core.response
 
-import com.androidharness.app.core.ChatExperience
+import com.aikarrar.app.core.ChatExperience
 import org.junit.Assert.*
 import org.junit.Test
 

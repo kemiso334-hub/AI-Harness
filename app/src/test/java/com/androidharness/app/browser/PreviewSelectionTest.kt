@@ -1,4 +1,4 @@
-package com.androidharness.app.browser
+package com.aikarrar.app.browser
 
 import org.junit.Assert.*
 import org.junit.Test

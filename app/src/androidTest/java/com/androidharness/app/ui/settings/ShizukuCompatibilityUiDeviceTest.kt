@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.content.ClipboardManager
 import android.content.Context
@@ -19,11 +19,11 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.data.env.HarnessUserService
-import com.androidharness.app.data.env.ShizukuManager
-import com.androidharness.app.data.env.UserServiceState
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.data.env.HarnessUserService
+import com.aikarrar.app.data.env.ShizukuManager
+import com.aikarrar.app.data.env.UserServiceState
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.theme.HarnessTheme
 import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.flow.first

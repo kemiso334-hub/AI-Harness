@@ -1,4 +1,4 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals

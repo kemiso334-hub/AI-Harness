@@ -1,12 +1,12 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.agent.PermissionMode
-import com.androidharness.app.data.AgentSettingsAccess
-import com.androidharness.app.data.AppSettings
-import com.androidharness.app.data.CustomThemePalette
-import com.androidharness.app.ui.settings.AgentSettingsCatalog
-import com.androidharness.app.ui.settings.SettingKind
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.agent.PermissionMode
+import com.aikarrar.app.data.AgentSettingsAccess
+import com.aikarrar.app.data.AppSettings
+import com.aikarrar.app.data.CustomThemePalette
+import com.aikarrar.app.ui.settings.AgentSettingsCatalog
+import com.aikarrar.app.ui.settings.SettingKind
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject

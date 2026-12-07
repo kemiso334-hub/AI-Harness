@@ -1,6 +1,6 @@
-package com.androidharness.app.telegram
+package com.aikarrar.app.telegram
 
-import com.androidharness.app.AppContainer
+import com.aikarrar.app.AppContainer
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.channels.Channel

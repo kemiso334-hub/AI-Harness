@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -8,15 +8,15 @@ import android.graphics.Paint
 import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.*
-import com.androidharness.app.data.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.tools.*
-import com.androidharness.app.workspace.FileFs
-import com.androidharness.app.workspace.ChatWorkspaceFs
-import com.androidharness.app.workspace.ChatWorkspaceBinding
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.data.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.tools.*
+import com.aikarrar.app.workspace.FileFs
+import com.aikarrar.app.workspace.ChatWorkspaceFs
+import com.aikarrar.app.workspace.ChatWorkspaceBinding
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout

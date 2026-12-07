@@ -1,4 +1,4 @@
-package com.androidharness.app.tools.mcp
+package com.aikarrar.app.tools.mcp
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.buildJsonObject

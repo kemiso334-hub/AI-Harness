@@ -1,7 +1,7 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.core.*
-import com.androidharness.app.llm.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.llm.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import org.junit.Assert.*

@@ -1,4 +1,4 @@
-package com.androidharness.app.llm.debug
+package com.aikarrar.app.llm.debug
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray

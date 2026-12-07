@@ -1,6 +1,6 @@
-package com.androidharness.app
+package com.aikarrar.app
 
-import com.androidharness.app.data.audio.SpeechText
+import com.aikarrar.app.data.audio.SpeechText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

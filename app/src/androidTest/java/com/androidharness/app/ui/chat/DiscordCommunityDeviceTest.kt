@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -16,12 +16,12 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.R
-import com.androidharness.app.data.ThemeMode
-import com.androidharness.app.ui.chat.components.DISCORD_INVITE_URL
-import com.androidharness.app.ui.chat.components.EmptyState
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.R
+import com.aikarrar.app.data.ThemeMode
+import com.aikarrar.app.ui.chat.components.DISCORD_INVITE_URL
+import com.aikarrar.app.ui.chat.components.EmptyState
+import com.aikarrar.app.ui.theme.HarnessTheme
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -58,7 +58,7 @@ class DiscordCommunityDeviceTest {
                 screenshot("donation-funding-message")
                 tap(label(R.string.donate_dismiss_message))
                 awaitCondition { find(label(R.string.donate_funding_message)) == null }
-                assertTrue(com.androidharness.app.data.SettingsRepository(context).donationNoticeDismissed.first())
+                assertTrue(com.aikarrar.app.data.SettingsRepository(context).donationNoticeDismissed.first())
                 reveal(label(R.string.ui_donate))
                 reveal(label(R.string.chat_support_discord))
                 screenshot("donation-message-dismissed")

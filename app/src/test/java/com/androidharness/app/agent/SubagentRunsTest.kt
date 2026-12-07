@@ -1,10 +1,10 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.core.ToolCallData
-import com.androidharness.app.tools.ToolResult
-import com.androidharness.app.tools.ToolContext
-import com.androidharness.app.tools.subagentControlTools
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.core.ToolCallData
+import com.aikarrar.app.tools.ToolResult
+import com.aikarrar.app.tools.ToolContext
+import com.aikarrar.app.tools.subagentControlTools
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.first

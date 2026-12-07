@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.database.sqlite.SQLiteDatabase
 import android.graphics.Rect
@@ -18,13 +18,13 @@ import androidx.room.Room
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.*
-import com.androidharness.app.data.*
-import com.androidharness.app.data.db.AppDatabase
-import com.androidharness.app.llm.*
-import com.androidharness.app.ui.chat.components.*
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.data.*
+import com.aikarrar.app.data.db.AppDatabase
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.ui.chat.components.*
+import com.aikarrar.app.ui.theme.HarnessTheme
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.cancel
@@ -42,7 +42,7 @@ class ReasoningDeviceTest {
     private val context get() = instrumentation.targetContext
 
     @Test fun engineKeepsReasoningDurationAndUsageSeparateFromAnswerStreaming() = runBlocking {
-        val c = (context.applicationContext as com.androidharness.app.HarnessApp).container
+        val c = (context.applicationContext as com.aikarrar.app.HarnessApp).container
         val provider = object : LlmProvider {
             override fun streamChat(config: ProviderConfig, apiKey: String, systemPrompt: String,
                 messages: List<ChatMessage>, tools: List<ToolSchema>, options: RequestOptions) = kotlinx.coroutines.flow.flow {
@@ -54,13 +54,13 @@ class ReasoningDeviceTest {
                 emit(StreamEvent.Done("stop"))
             }
         }
-        val engine = AgentEngine({ provider }, com.androidharness.app.tools.ToolRegistry(emptyList()),
+        val engine = AgentEngine({ provider }, com.aikarrar.app.tools.ToolRegistry(emptyList()),
             c.checkpoints, c.images, c.linuxEnv, c.shizuku, c.skills)
         val events = mutableListOf<AgentEvent>()
         engine.run("thinking-metrics-fixture", "turn",
             ProviderConfig("fixture", "Fixture", ProviderType.OPENAI_COMPAT, "https://fixture.invalid", "fixture-model"),
             "fixture", listOf(ChatMessage(Role.USER, "Question")), { PermissionMode.CONFIRM_ALL }, mutableSetOf(),
-            com.androidharness.app.workspace.FileFs(context.cacheDir), RequestOptions(), 32_000, AgentMode.ACT,
+            com.aikarrar.app.workspace.FileFs(context.cacheDir), RequestOptions(), 32_000, AgentMode.ACT,
             repoMapEnabled = false).collect { events += it }
         val message = events.filterIsInstance<AgentEvent.AssistantCommitted>().single().message
         assertEquals(42, message.generation.reasoningTokens)
@@ -151,7 +151,7 @@ class ReasoningDeviceTest {
             scenario.onActivity { it.setContent { HarnessTheme {
                 androidx.compose.runtime.CompositionLocalProvider(
                     androidx.compose.ui.platform.LocalLayoutDirection provides direction.value,
-                    com.androidharness.app.ui.LocalDesktopLayout provides
+                    com.aikarrar.app.ui.LocalDesktopLayout provides
                         (InstrumentationRegistry.getArguments().getString("desktop") == "true"),
                 ) {
                     Surface(Modifier.fillMaxSize()) {
@@ -203,7 +203,7 @@ class ReasoningDeviceTest {
     }
 
     @Test fun modelSelectionDetectsLevelsForNormalMenuAndCustomEditorWithoutReplacingOverrides() = runBlocking {
-        val c = (context.applicationContext as com.androidharness.app.HarnessApp).container
+        val c = (context.applicationContext as com.aikarrar.app.HarnessApp).container
         val original = c.settings.settings.first()
         val socket = java.net.ServerSocket(0)
         val requests = java.util.concurrent.atomic.AtomicInteger()
@@ -383,10 +383,10 @@ class ReasoningDeviceTest {
             imported = Room.databaseBuilder(context, AppDatabase::class.java, importedName).build()
             run {
                 val manager = ChatBackupManager(imported, context)
-                val target = com.androidharness.app.workspace.WorkspaceManager(context, imported.dao()).currentProjectOnce()
+                val target = com.aikarrar.app.workspace.WorkspaceManager(context, imported.dao()).currentProjectOnce()
                 val preview = manager.prepareImport(Uri.fromFile(backup))
                 val all = preview.chats.map { it.info.id }.toSet()
-                manager.importPrepared(preview, manager.missingWorkspaces(preview, all, com.androidharness.app.data.DuplicatePolicy.SKIP, true).associate { it.id to target.id })
+                manager.importPrepared(preview, manager.missingWorkspaces(preview, all, com.aikarrar.app.data.DuplicatePolicy.SKIP, true).associate { it.id to target.id })
             }
             assertEquals(restored.generation, SessionRepository(imported).messages(sid).last().generation)
             assertEquals(2, SessionRepository(imported).messages(sid).size)
@@ -408,7 +408,7 @@ class ReasoningDeviceTest {
                 scenario.onActivity { it.setContent { HarnessTheme {
                     Surface(Modifier.fillMaxSize()) { Column {
                         val resolved = ThinkingSpecs.resolve(provider.value, selected.value)
-                        androidx.compose.runtime.CompositionLocalProvider(com.androidharness.app.ui.LocalDesktopLayout provides
+                        androidx.compose.runtime.CompositionLocalProvider(com.aikarrar.app.ui.LocalDesktopLayout provides
                             (InstrumentationRegistry.getArguments().getString("desktop") == "true")) {
                         MainHeader("Reasoning controls", true, provider.value.model, AgentMode.ACT,
                             thinkingLevel = resolved.level, thinkingLevels = resolved.spec.levels,
@@ -466,7 +466,7 @@ class ReasoningDeviceTest {
                             customReasoning = custom.value?.let { mapOf(key to it) }.orEmpty(),
                             customThinkingLevels = mapOf(key to selected.value))
                         val resolved = options.resolveThinking(config)
-                        androidx.compose.runtime.CompositionLocalProvider(com.androidharness.app.ui.LocalDesktopLayout provides
+                        androidx.compose.runtime.CompositionLocalProvider(com.aikarrar.app.ui.LocalDesktopLayout provides
                             (InstrumentationRegistry.getArguments().getString("desktop") == "true")) {
                         MainHeader("Custom reasoning", false, "DeepSeek", AgentMode.ACT,
                             thinkingLevel = resolved.level, thinkingLevels = resolved.spec.levels,
@@ -572,7 +572,7 @@ class ReasoningDeviceTest {
         val key = CustomReasoning.key(ProviderConfig("fixture", "Fixture", ProviderType.OPENAI_COMPAT, "https://fixture.invalid/v1", "model"))
         try {
             val sessions = SessionRepository(db)
-            val providers = (context.applicationContext as com.androidharness.app.HarnessApp).container.providers
+            val providers = (context.applicationContext as com.aikarrar.app.HarnessApp).container.providers
             val chats = ChatModelRepository(prefs, providers, sessions)
             val a = sessions.createSession("Reasoning A")
             val b = sessions.createSession("Reasoning B")

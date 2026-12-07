@@ -1,4 +1,4 @@
-package com.androidharness.app.data.storage
+package com.aikarrar.app.data.storage
 
 import org.junit.Assert.*
 import org.junit.Rule

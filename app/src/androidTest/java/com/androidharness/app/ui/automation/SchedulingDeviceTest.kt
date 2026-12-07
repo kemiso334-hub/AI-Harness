@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.automation
+package com.aikarrar.app.ui.automation
 
 import android.content.Intent
 import android.graphics.Bitmap
@@ -11,15 +11,15 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.work.NetworkType
 import androidx.work.WorkManager
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.agent.*
-import com.androidharness.app.automation.*
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.core.ToolCallData
-import com.androidharness.app.llm.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.automation.*
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.core.ToolCallData
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import java.io.File
@@ -46,7 +46,7 @@ class SchedulingDeviceTest {
         try {
             ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
                 scenario.onActivity { activity -> activity.setContent {
-                    com.androidharness.app.ui.theme.HarnessTheme { AutomationScreen(c, {}, {}, projectId = projectId) }
+                    com.aikarrar.app.ui.theme.HarnessTheme { AutomationScreen(c, {}, {}, projectId = projectId) }
                 } }
                 for ((index, task) in tasks.withIndex()) {
                     if (task.schedule == AutomationSchedule.HOURLY) c.automation.save(task)
@@ -154,7 +154,7 @@ class SchedulingDeviceTest {
             withTimeout(15000) { while (c.automation.repository.task(task.id)?.model != "fixture-alternative") delay(50) }
             assertEquals(AutomationSchedule.DAILY, c.automation.repository.task(task.id)?.schedule)
             assertEquals(session, c.automation.repository.task(task.id)?.targetSessionId)
-            instrumentation.runOnMainSync { activity.setContent { com.androidharness.app.ui.theme.HarnessTheme { AutomationScreen(c, {}, {}) } } }
+            instrumentation.runOnMainSync { activity.setContent { com.aikarrar.app.ui.theme.HarnessTheme { AutomationScreen(c, {}, {}) } } }
             awaitText("Automation"); SystemClock.sleep(700); screenshot("schedule-automations")
             scrollTo("Pause"); tap("Pause")
             withTimeout(15000) { while (c.automation.repository.task(task.id)?.enabled != false) delay(50) }

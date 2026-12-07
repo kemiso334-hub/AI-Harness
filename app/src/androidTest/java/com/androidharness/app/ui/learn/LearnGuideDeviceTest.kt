@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.learn
+package com.aikarrar.app.ui.learn
 
 import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
@@ -16,14 +16,14 @@ import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.ThemeMode
-import com.androidharness.app.ui.LocalDesktopLayout
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.settings.SettingsScreen
-import com.androidharness.app.ui.theme.HarnessGlassMode
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.ui.theme.LocalHarnessGlass
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.ThemeMode
+import com.aikarrar.app.ui.LocalDesktopLayout
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.settings.SettingsScreen
+import com.aikarrar.app.ui.theme.HarnessGlassMode
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.ui.theme.LocalHarnessGlass
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith

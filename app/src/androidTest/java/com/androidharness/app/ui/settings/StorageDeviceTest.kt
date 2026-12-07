@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.content.Intent
 import android.graphics.Rect
@@ -6,8 +6,8 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.*
@@ -39,13 +39,13 @@ class StorageDeviceTest {
             val other = File(bRoot, "keep.txt").apply { writeText("second project kept") }
             val inventory = c.storage.scan()
             assertTrue(inventory.bytes > 0)
-            val workspaces = inventory.report.items.filter { it.role == com.androidharness.app.data.storage.StorageRole.WORKSPACE }
+            val workspaces = inventory.report.items.filter { it.role == com.aikarrar.app.data.storage.StorageRole.WORKSPACE }
             assertNotNull(workspaces.first { it.key == a.id }.bytes)
             assertNotNull(workspaces.first { it.key == b.id }.bytes)
-            val chosen = inventory.plan.entries.filter { it.kind == com.androidharness.app.data.storage.CleanupKind.DOWNLOADS }
+            val chosen = inventory.plan.entries.filter { it.kind == com.aikarrar.app.data.storage.CleanupKind.DOWNLOADS }
             assertEquals(1, chosen.size)
-            assertTrue(inventory.plan.entries.none { it.item.role == com.androidharness.app.data.storage.StorageRole.ROUTER ||
-                it.item.role == com.androidharness.app.data.storage.StorageRole.WORKSPACE })
+            assertTrue(inventory.plan.entries.none { it.item.role == com.aikarrar.app.data.storage.StorageRole.ROUTER ||
+                it.item.role == com.aikarrar.app.data.storage.StorageRole.WORKSPACE })
             c.runManager.runningSessionIds.value = setOf("storage-test-busy")
             try { assertTrue(runCatching { c.storage.cleanUp(chosen) }.isFailure) }
             finally { c.runManager.runningSessionIds.value = emptySet() }
@@ -73,9 +73,9 @@ class StorageDeviceTest {
         val prefix = File(root, "linux").apply { mkdirs() }
         val binary = File(prefix, "bin/tool").apply { parentFile!!.mkdirs(); writeText("shared tool") }
         try {
-            val store = com.androidharness.app.data.storage.SharedToolStore(File(root, "metadata"), prefix)
-            val stamp = com.androidharness.app.data.storage.StorageFiles.snapshot(prefix, binary).single().copy(path = "bin/tool")
-            store.put(com.androidharness.app.data.storage.ManagedTool("tool", "1", emptyList(), listOf(stamp), true))
+            val store = com.aikarrar.app.data.storage.SharedToolStore(File(root, "metadata"), prefix)
+            val stamp = com.aikarrar.app.data.storage.StorageFiles.snapshot(prefix, binary).single().copy(path = "bin/tool")
+            store.put(com.aikarrar.app.data.storage.ManagedTool("tool", "1", emptyList(), listOf(stamp), true))
             store.require(listOf("tool"), "Project A"); store.require(listOf("tool"), "Project B")
             store.release("tool", "Project A")
             assertNull(store.preview("tool", setOf("tool"), emptySet()))
@@ -97,7 +97,7 @@ class StorageDeviceTest {
             override fun getExternalFilesDir(type: String?) = File(root, "external").apply { mkdirs() }
         }
         try {
-            val env = com.androidharness.app.data.env.LinuxEnvironmentManager(fixtureContext)
+            val env = com.aikarrar.app.data.env.LinuxEnvironmentManager(fixtureContext)
             val payload = java.io.ByteArrayOutputStream()
             org.apache.commons.compress.archivers.tar.TarArchiveOutputStream(java.util.zip.GZIPOutputStream(payload)).use { tar ->
                 mapOf("bin/storage-tool" to "tool bytes", "lib/storage-test.dat" to "library bytes").forEach { (path, content) ->
@@ -117,7 +117,7 @@ class StorageDeviceTest {
             val extract = env.javaClass.getDeclaredMethod("extractDeb", File::class.java).apply { isAccessible = true }
             @Suppress("UNCHECKED_CAST") val paths = extract.invoke(env, deb) as List<String>
             assertEquals(setOf("bin/storage-tool", "lib/storage-test.dat"), paths.toSet())
-            env.recordPackageFiles(com.androidharness.app.data.env.PkgMeta("storage-tool", "1", emptyList(), "fixture.deb", deb.length(), ""), paths)
+            env.recordPackageFiles(com.aikarrar.app.data.env.PkgMeta("storage-tool", "1", emptyList(), "fixture.deb", deb.length(), ""), paths)
             val record = requireNotNull(env.managedTools()["storage-tool"])
             assertTrue(record.complete); assertEquals(23L, record.files.sumOf { it.size })
             assertEquals(paths.toSet(), record.ownedPaths.toSet())
@@ -129,11 +129,11 @@ class StorageDeviceTest {
         val root = File(c.appContext.cacheDir, "storage-process-${System.nanoTime()}").apply { mkdirs() }
         val context = object : android.content.ContextWrapper(c.appContext) { override fun getFilesDir() = root }
         try {
-            val entry = com.androidharness.app.data.BgProcessEntry(77, "fixture only", root.path, "fixture.log",
+            val entry = com.aikarrar.app.data.BgProcessEntry(77, "fixture only", root.path, "fixture.log",
                 777777, "SHIZUKU", System.currentTimeMillis() - 3L * 24 * 60 * 60 * 1000)
             File(root, "bg-processes.json").writeText(kotlinx.serialization.json.Json.encodeToString(
-                kotlinx.serialization.builtins.ListSerializer(com.androidharness.app.data.BgProcessEntry.serializer()), listOf(entry)))
-            val store = com.androidharness.app.data.BgProcessStore(context, c.linuxEnv, c.shizuku, root, privilegedLiveness = { null })
+                kotlinx.serialization.builtins.ListSerializer(com.aikarrar.app.data.BgProcessEntry.serializer()), listOf(entry)))
+            val store = com.aikarrar.app.data.BgProcessStore(context, c.linuxEnv, c.shizuku, root, privilegedLiveness = { null })
             assertNotNull(store.get(77))
             var ran = false
             assertTrue(runCatching { store.withIdleStorage { ran = true } }.isFailure)

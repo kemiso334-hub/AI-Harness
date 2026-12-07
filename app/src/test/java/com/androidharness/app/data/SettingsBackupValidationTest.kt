@@ -1,8 +1,8 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
-import com.androidharness.app.llm.ProviderConfig
-import com.androidharness.app.llm.ProviderType
-import com.androidharness.app.tools.mcp.McpServerConfig
+import com.aikarrar.app.llm.ProviderConfig
+import com.aikarrar.app.llm.ProviderType
+import com.aikarrar.app.tools.mcp.McpServerConfig
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
@@ -10,10 +10,10 @@ import org.junit.Test
 class SettingsBackupValidationTest {
     @Test fun providerControlsRoundTripAndInvalidControlsBlockRestore() {
         val json = kotlinx.serialization.json.Json { encodeDefaults = true }
-        val pool = com.androidharness.app.llm.ProviderKeyPool(listOf(
-            com.androidharness.app.llm.ProviderApiKey("a", "Primary", "key-one"),
-            com.androidharness.app.llm.ProviderApiKey("b", "Spare", "key-two", false)), rotate = false)
-        val proxy = com.androidharness.app.llm.ProviderProxy(com.androidharness.app.llm.ProviderProxyMode.CUSTOM,
+        val pool = com.aikarrar.app.llm.ProviderKeyPool(listOf(
+            com.aikarrar.app.llm.ProviderApiKey("a", "Primary", "key-one"),
+            com.aikarrar.app.llm.ProviderApiKey("b", "Spare", "key-two", false)), rotate = false)
+        val proxy = com.aikarrar.app.llm.ProviderProxy(com.aikarrar.app.llm.ProviderProxyMode.CUSTOM,
             host = "proxy.example", port = 3128, username = "user", password = "proxy-secret")
         val entry = BackupProvider(provider().config, keyPool = pool, proxy = proxy)
         val original = SettingsBackupFile(settings = AppSettings(), providers = listOf(entry), providerProxy = proxy)
@@ -32,7 +32,7 @@ class SettingsBackupValidationTest {
         }
         val old = json.decodeFromString(SettingsBackupFile.serializer(), """{"version":3,"settings":{}}""")
         SettingsBackupValidation.validate(old)
-        assertEquals(com.androidharness.app.llm.ProviderProxy(), old.providerProxy)
+        assertEquals(com.aikarrar.app.llm.ProviderProxy(), old.providerProxy)
     }
 
     private fun provider(id: String = "test", url: String = "https://example.com/v1") =

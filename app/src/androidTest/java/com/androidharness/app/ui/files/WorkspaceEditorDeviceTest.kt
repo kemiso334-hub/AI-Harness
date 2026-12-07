@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.files
+package com.aikarrar.app.ui.files
 
 import android.graphics.Rect
 import android.os.SystemClock
@@ -11,9 +11,9 @@ import androidx.activity.compose.setContent
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.theme.HarnessTheme
 import io.github.rosemoe.sora.widget.CodeEditor
 import java.io.File
 import java.util.Properties
@@ -121,14 +121,14 @@ class WorkspaceEditorDeviceTest {
     }
 
     @Test fun chatOverflowOpensPaletteAndQuickOpenInItsWorkspace(): Unit = fixture { sid, _ ->
-        var vm:com.androidharness.app.ui.chat.ChatViewModel?=null
+        var vm:com.aikarrar.app.ui.chat.ChatViewModel?=null
         var opened:String?=null
         try {
-            instrumentation.runOnMainSync{vm=com.androidharness.app.ui.chat.ChatViewModel(c,sid)}
+            instrumentation.runOnMainSync{vm=com.aikarrar.app.ui.chat.ChatViewModel(c,sid)}
             withTimeout(10000){vm!!.state.first{!it.isLoadingMessages}}
             ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
                 scenario.onActivity { activity -> activity.setContent { HarnessTheme {
-                    com.androidharness.app.ui.ChatWorkspaceScreen(vm!!, onOpenDrawer={},onOpenFile={path,_->opened=path},onNewChat={},onOpenTerminal={},onOpenSubagent={})
+                    com.aikarrar.app.ui.ChatWorkspaceScreen(vm!!, onOpenDrawer={},onOpenFile={path,_->opened=path},onNewChat={},onOpenTerminal={},onOpenSubagent={})
                 } } }
                 tapDesc("More options");tapText("Command palette");awaitText("Command palette")
                 setField("Search commands","quick");tapText("Quick Open");awaitText("Quick Open")
@@ -141,14 +141,14 @@ class WorkspaceEditorDeviceTest {
     @Test fun embeddedEditorReopensTheFileChosenFromTheBrowser(): Unit = fixture { sid, _ ->
         assumeTrue("Requires wide workspace verification",InstrumentationRegistry.getArguments().getString("desktop")=="true")
         val oldLayout=c.settings.settings.first().workspaceLayout
-        var vm:com.androidharness.app.ui.chat.ChatViewModel?=null
+        var vm:com.aikarrar.app.ui.chat.ChatViewModel?=null
         try {
-            c.settings.setWorkspaceLayout(com.androidharness.app.data.WorkspaceLayoutMode.DESKTOP)
-            instrumentation.runOnMainSync{vm=com.androidharness.app.ui.chat.ChatViewModel(c,sid)}
+            c.settings.setWorkspaceLayout(com.aikarrar.app.data.WorkspaceLayoutMode.DESKTOP)
+            instrumentation.runOnMainSync{vm=com.aikarrar.app.ui.chat.ChatViewModel(c,sid)}
             withTimeout(10000){vm!!.state.first{!it.isLoadingMessages}}
             ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
                 scenario.onActivity { activity -> activity.setContent { HarnessTheme {
-                    com.androidharness.app.ui.ChatWorkspaceScreen(vm!!, onOpenDrawer={},onOpenFile={_,_->fail("Expected embedded editor")},onNewChat={},onOpenTerminal={},onOpenSubagent={})
+                    com.aikarrar.app.ui.ChatWorkspaceScreen(vm!!, onOpenDrawer={},onOpenFile={_,_->fail("Expected embedded editor")},onNewChat={},onOpenTerminal={},onOpenSubagent={})
                 } } }
                 tapText("Files");tapText("a.txt");awaitEditor(scenario){it.text.toString().startsWith("hello a")}
                 openAnother("b.txt");awaitEditor(scenario){it.text.toString().startsWith("hello b")}

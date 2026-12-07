@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.files
+package com.aikarrar.app.ui.files
 
 import org.junit.Assert.*
 import org.junit.Test

@@ -1,13 +1,13 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.db.AppDatabase
-import com.androidharness.app.data.db.SessionEntity
-import com.androidharness.app.tools.*
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.db.AppDatabase
+import com.aikarrar.app.data.db.SessionEntity
+import com.aikarrar.app.tools.*
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
@@ -114,33 +114,33 @@ class MemoryReliabilityDeviceTest {
         val original = requireNotNull(repo.remember("Name is Sam", MemoryCategory.PROFILE, MemoryScope.GLOBAL, "chat"))
         var round = 0
         val prompts = mutableListOf<String>()
-        val provider = object : com.androidharness.app.llm.LlmProvider {
-            override fun streamChat(config: com.androidharness.app.llm.ProviderConfig, apiKey: String, systemPrompt: String,
-                messages: List<com.androidharness.app.core.ChatMessage>, tools: List<com.androidharness.app.llm.ToolSchema>, options: com.androidharness.app.llm.RequestOptions) = kotlinx.coroutines.flow.flow {
+        val provider = object : com.aikarrar.app.llm.LlmProvider {
+            override fun streamChat(config: com.aikarrar.app.llm.ProviderConfig, apiKey: String, systemPrompt: String,
+                messages: List<com.aikarrar.app.core.ChatMessage>, tools: List<com.aikarrar.app.llm.ToolSchema>, options: com.aikarrar.app.llm.RequestOptions) = kotlinx.coroutines.flow.flow {
                 prompts += systemPrompt
-                if (round++ == 0) emit(com.androidharness.app.llm.StreamEvent.ToolCallBatch(listOf(
-                    com.androidharness.app.core.ToolCallData("update-name", "remember", buildJsonObject {
+                if (round++ == 0) emit(com.aikarrar.app.llm.StreamEvent.ToolCallBatch(listOf(
+                    com.aikarrar.app.core.ToolCallData("update-name", "remember", buildJsonObject {
                         put("memory_id", original.id); put("previous_text", original.text); put("text", "Name is Samuel")
                     }.toString()))))
-                else emit(com.androidharness.app.llm.StreamEvent.TextDelta("I updated your name."))
-                emit(com.androidharness.app.llm.StreamEvent.Done(if (round == 1) "tool_calls" else "stop"))
+                else emit(com.aikarrar.app.llm.StreamEvent.TextDelta("I updated your name."))
+                emit(com.aikarrar.app.llm.StreamEvent.Done(if (round == 1) "tool_calls" else "stop"))
             }
         }
         val root = File(c.appContext.cacheDir, "memory-engine-${System.nanoTime()}").apply { mkdirs() }
         try {
-            val engine = com.androidharness.app.agent.AgentEngine({ provider }, ToolRegistry(listOf(RememberTool(repo), RecallTool(repo))),
+            val engine = com.aikarrar.app.agent.AgentEngine({ provider }, ToolRegistry(listOf(RememberTool(repo), RecallTool(repo))),
                 c.checkpoints, c.images, c.linuxEnv, c.shizuku, c.skills, universalMemory = repo)
-            val events = engine.run("chat", "memory-turn", com.androidharness.app.llm.ProviderConfig("fixture", "Fixture",
-                com.androidharness.app.llm.ProviderType.OPENAI_COMPAT, "http://localhost", "fixture"), "",
-                listOf(com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.USER, "My name is Samuel. Update the saved name.")),
-                { com.androidharness.app.agent.PermissionMode.FULL_ACCESS }, mutableSetOf(), FileFs(root),
-                com.androidharness.app.llm.RequestOptions(), 100_000, com.androidharness.app.agent.AgentMode.ACT,
+            val events = engine.run("chat", "memory-turn", com.aikarrar.app.llm.ProviderConfig("fixture", "Fixture",
+                com.aikarrar.app.llm.ProviderType.OPENAI_COMPAT, "http://localhost", "fixture"), "",
+                listOf(com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.USER, "My name is Samuel. Update the saved name.")),
+                { com.aikarrar.app.agent.PermissionMode.FULL_ACCESS }, mutableSetOf(), FileFs(root),
+                com.aikarrar.app.llm.RequestOptions(), 100_000, com.aikarrar.app.agent.AgentMode.ACT,
                 conversation = ConversationConfig(ConversationKind.CHAT)).toList()
             assertEquals(2, prompts.size)
             assertTrue(prompts.first().contains("Name is Sam"))
             assertTrue(prompts.last().contains("Name is Samuel"))
             assertEquals("Name is Samuel", db.dao().memory(original.id)!!.text)
-            assertFalse(events.any { it is com.androidharness.app.agent.AgentEvent.Error })
+            assertFalse(events.any { it is com.aikarrar.app.agent.AgentEvent.Error })
         } finally { root.deleteRecursively() }
     }
 

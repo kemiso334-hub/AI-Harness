@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.os.SystemClock
 import android.view.MotionEvent
@@ -19,10 +19,10 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.core.ToolCallData
-import com.androidharness.app.ui.chat.components.AssistantText
-import com.androidharness.app.ui.chat.components.ThinkingBlock
-import com.androidharness.app.ui.chat.components.ToolCallCard
+import com.aikarrar.app.core.ToolCallData
+import com.aikarrar.app.ui.chat.components.AssistantText
+import com.aikarrar.app.ui.chat.components.ThinkingBlock
+import com.aikarrar.app.ui.chat.components.ToolCallCard
 import java.util.concurrent.atomic.AtomicBoolean
 import org.junit.Assert.assertTrue
 import org.junit.Test

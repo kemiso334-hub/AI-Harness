@@ -1,4 +1,4 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -22,7 +22,7 @@ class CaseCollisionTest {
 
     @Test
     fun `app-private ext4 storage stays case sensitive`() {
-        assertFalse(CaseCollision.insensitiveMount("/data/user/0/com.androidharness.app/files/ws", false))
+        assertFalse(CaseCollision.insensitiveMount("/data/user/0/com.aikarrar.app/files/ws", false))
     }
 
     @Test

@@ -1,4 +1,4 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
@@ -49,7 +49,7 @@ class SearchApiBackendsTest {
         val tool = WebSearchTool(client, searchApi = { SearchApiConfig("marginalia", "") })
         val result = tool.execute(
             kotlinx.serialization.json.buildJsonObject { put("query", kotlinx.serialization.json.JsonPrimitive("small web ${System.nanoTime()}")) },
-            ToolContext(com.androidharness.app.workspace.FileFs(java.io.File("/tmp"))),
+            ToolContext(com.aikarrar.app.workspace.FileFs(java.io.File("/tmp"))),
         )
         assertTrue(result.output, result.ok)
         assertEquals("public", sentKey)

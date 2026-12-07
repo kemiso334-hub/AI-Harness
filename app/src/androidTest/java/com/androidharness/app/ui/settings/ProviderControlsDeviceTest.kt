@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.content.SharedPreferences
 import android.graphics.Rect
@@ -21,11 +21,11 @@ import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.theme.HarnessTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.launch
@@ -145,7 +145,7 @@ class ProviderControlsDeviceTest {
                 val add = generateSequence(requireNotNull(find("Add API key"))) { it.parent }.first { it.isClickable }
                 assertFalse("A full pool cannot add a twenty-first key", add.isEnabled)
                 tap("Continue")
-                await { find(context.getString(com.androidharness.app.R.string.settings_provider_choose_model_title)) != null }
+                await { find(context.getString(com.aikarrar.app.R.string.settings_provider_choose_model_title)) != null }
                 tap("Save")
                 val expected = pool.copy(keys = pool.keys.mapIndexed { i, key -> if (i == 0) key.copy(value = "edited-disabled-fixture") else key })
                 await { c.providers.apiKeys(p.id) == expected }
@@ -193,7 +193,7 @@ class ProviderControlsDeviceTest {
                 assertTrue(input("API key 2").isPassword)
                 assertSecureWindow(); assertOnScreen("Continue")
                 tap("Continue")
-                await { find(context.getString(com.androidharness.app.R.string.settings_provider_choose_model_title)) != null }
+                await { find(context.getString(com.aikarrar.app.R.string.settings_provider_choose_model_title)) != null }
                 tap("Save")
                 await { created.get() != null }
                 val saved = c.providers.apiKeys(created.get()!!.id)

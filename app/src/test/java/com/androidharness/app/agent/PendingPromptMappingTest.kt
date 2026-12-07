@@ -1,7 +1,7 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.PendingPrompt
-import com.androidharness.app.core.ToolCallData
+import com.aikarrar.app.PendingPrompt
+import com.aikarrar.app.core.ToolCallData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

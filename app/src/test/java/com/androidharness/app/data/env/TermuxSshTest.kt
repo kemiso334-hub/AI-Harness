@@ -1,4 +1,4 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
 import com.jcraft.jsch.HostKeyRepository
 import org.junit.Assert.*

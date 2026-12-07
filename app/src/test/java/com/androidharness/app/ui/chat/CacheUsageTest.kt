@@ -1,7 +1,7 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
-import com.androidharness.app.data.db.UsageEventEntity
-import com.androidharness.app.llm.ModelsDev
+import com.aikarrar.app.data.db.UsageEventEntity
+import com.aikarrar.app.llm.ModelsDev
 import org.junit.Assert.*
 import org.junit.Test
 

@@ -1,4 +1,4 @@
-package com.androidharness.app.local
+package com.aikarrar.app.local
 
 import org.junit.Assert.*
 import org.junit.Test
@@ -117,10 +117,10 @@ class LocalModelsTest {
     }
 
     @Test fun `local inference reports zero API cost without changing cloud pricing`() {
-        val local = com.androidharness.app.llm.ModelPrices.costFor("local-model:qwen-05b")
+        val local = com.aikarrar.app.llm.ModelPrices.costFor("local-model:qwen-05b")
         assertEquals(0.0, local.input, 0.0)
         assertEquals(0.0, local.output, 0.0)
-        assertTrue(com.androidharness.app.llm.ModelPrices.costFor("qwen-05b").input > 0)
+        assertTrue(com.aikarrar.app.llm.ModelPrices.costFor("qwen-05b").input > 0)
     }
 
     @Test fun `UTF8 decoding keeps split multibyte tokens intact`() {

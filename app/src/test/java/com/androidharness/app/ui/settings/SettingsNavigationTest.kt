@@ -1,8 +1,8 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import org.junit.Assert.*
 import org.junit.Test
-import com.androidharness.app.R
+import com.aikarrar.app.R
 
 class SettingsNavigationTest {
     @Test fun `chat option follows language and its startup choice is searchable`() {

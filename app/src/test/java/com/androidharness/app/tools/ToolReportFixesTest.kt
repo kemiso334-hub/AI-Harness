@@ -1,8 +1,8 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.data.WorkspaceFileHistory
-import com.androidharness.app.workspace.FileFs
-import com.androidharness.app.workspace.UnboundedFileFs
+import com.aikarrar.app.data.WorkspaceFileHistory
+import com.aikarrar.app.workspace.FileFs
+import com.aikarrar.app.workspace.UnboundedFileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -77,12 +77,12 @@ class ToolReportFixesTest {
     }
 
     @Test fun `a failed git command shows its exit code`() {
-        val failed = buildGitResult(com.androidharness.app.data.env.ShellRunResult(
-            128, false, "", "fatal: 'origin' does not appear to be a git repository", com.androidharness.app.data.env.ExecutionTier.APP_LINUX, null))
+        val failed = buildGitResult(com.aikarrar.app.data.env.ShellRunResult(
+            128, false, "", "fatal: 'origin' does not appear to be a git repository", com.aikarrar.app.data.env.ExecutionTier.APP_LINUX, null))
         assertFalse(failed.ok)
         assertTrue(failed.output, failed.output.endsWith("exit code: 128"))
-        val ok = buildGitResult(com.androidharness.app.data.env.ShellRunResult(
-            0, false, "done", "", com.androidharness.app.data.env.ExecutionTier.APP_LINUX, null))
+        val ok = buildGitResult(com.aikarrar.app.data.env.ShellRunResult(
+            0, false, "done", "", com.aikarrar.app.data.env.ExecutionTier.APP_LINUX, null))
         assertFalse(ok.output, ok.output.contains("exit code"))
     }
 

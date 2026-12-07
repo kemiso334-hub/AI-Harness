@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Rect
 import android.os.SystemClock
@@ -9,13 +9,13 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.RunManager
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.data.ConversationConfig
-import com.androidharness.app.data.ConversationKind
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.RunManager
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.data.ConversationConfig
+import com.aikarrar.app.data.ConversationKind
+import com.aikarrar.app.ui.theme.HarnessTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -42,7 +42,7 @@ class ChatThinkingScrollDeviceTest {
         try {
             c.settings.setChatKeepThinkingCollapsed(true)
             c.sessions.addMessage(sid, ChatMessage(Role.USER, "Keep this question visible"), turn)
-            live.value = RunManager.LiveRunState(sid, running = true, turnId = turn, liveMessageId = "thinking-live", streamingThinking = thought, thinkingTiming = com.androidharness.app.agent.ThinkingTiming().start(com.androidharness.app.agent.ThinkingTiming.now()))
+            live.value = RunManager.LiveRunState(sid, running = true, turnId = turn, liveMessageId = "thinking-live", streamingThinking = thought, thinkingTiming = com.aikarrar.app.agent.ThinkingTiming().start(com.aikarrar.app.agent.ThinkingTiming.now()))
             ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
                 scenario.onActivity { host ->
                     val vm = ChatViewModel(c, sid); store.put("chat", vm)

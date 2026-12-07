@@ -1,7 +1,7 @@
-package com.androidharness.app.ui.stats
+package com.aikarrar.app.ui.stats
 
-import com.androidharness.app.data.db.SessionEntity
-import com.androidharness.app.data.db.StatsUsagePojo
+import com.aikarrar.app.data.db.SessionEntity
+import com.aikarrar.app.data.db.StatsUsagePojo
 import java.time.Instant
 import java.time.ZoneId
 import org.junit.Assert.*

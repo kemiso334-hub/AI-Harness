@@ -1,8 +1,8 @@
-package com.androidharness.app.ui.chat.components
+package com.aikarrar.app.ui.chat.components
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Flag
-import com.androidharness.app.ui.chat.SlashCommands
+import com.aikarrar.app.ui.chat.SlashCommands
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

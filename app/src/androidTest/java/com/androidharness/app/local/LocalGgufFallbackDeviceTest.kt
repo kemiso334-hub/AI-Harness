@@ -1,11 +1,11 @@
-package com.androidharness.app.local
+package com.aikarrar.app.local
 
 import android.system.Os
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.jsonPrimitive

@@ -1,15 +1,15 @@
-package com.androidharness.app.data.transfer
+package com.aikarrar.app.data.transfer
 
 import android.app.NotificationManager
 import android.content.SharedPreferences
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.KeyStoreManager
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.workspace.FileFs
-import com.androidharness.app.workspace.SshConnection
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.KeyStoreManager
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.workspace.FileFs
+import com.aikarrar.app.workspace.SshConnection
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.Json

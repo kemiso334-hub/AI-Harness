@@ -1,8 +1,8 @@
-package com.androidharness.app.browser
+package com.aikarrar.app.browser
 
-import com.androidharness.app.browser.PageLoadTracker.Companion.didStart
-import com.androidharness.app.browser.PageLoadTracker.Companion.isSettled
-import com.androidharness.app.browser.PageLoadTracker.DocumentProbe
+import com.aikarrar.app.browser.PageLoadTracker.Companion.didStart
+import com.aikarrar.app.browser.PageLoadTracker.Companion.isSettled
+import com.aikarrar.app.browser.PageLoadTracker.DocumentProbe
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

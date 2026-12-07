@@ -1,12 +1,12 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
-import com.androidharness.app.data.env.PathClassifier.Region
+import com.aikarrar.app.data.env.PathClassifier.Region
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class AppWorkspaceStorageTest {
-    private val internal = "/data/user/0/com.androidharness.app"
-    private val external = "/storage/emulated/0/Android/data/com.androidharness.app/files"
+    private val internal = "/data/user/0/com.aikarrar.app"
+    private val external = "/storage/emulated/0/Android/data/com.aikarrar.app/files"
 
     @Test
     fun `default workspace uses the app shell without broad storage or Shizuku`() {
@@ -35,7 +35,7 @@ class AppWorkspaceStorageTest {
 
     @Test
     fun `own app workspace on an SD card also needs no broad storage grant`() {
-        val sdRoot = "/storage/1234-ABCD/Android/data/com.androidharness.app/files"
+        val sdRoot = "/storage/1234-ABCD/Android/data/com.aikarrar.app/files"
         assertEquals(Region.APP_DATA, PathClassifier.regionOf("$sdRoot/workspace", internal, sdRoot))
     }
 }

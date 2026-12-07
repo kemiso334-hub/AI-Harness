@@ -1,4 +1,4 @@
-package com.androidharness.app.data.env.adb
+package com.aikarrar.app.data.env.adb
 
 import android.app.ActivityManager
 import android.content.ComponentName
@@ -11,7 +11,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.ChatListTestActivity
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith

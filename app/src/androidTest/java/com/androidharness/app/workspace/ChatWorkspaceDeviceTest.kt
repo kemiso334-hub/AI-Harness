@@ -1,4 +1,4 @@
-package com.androidharness.app.workspace
+package com.aikarrar.app.workspace
 
 import android.graphics.Rect
 import android.os.SystemClock
@@ -7,15 +7,15 @@ import androidx.room.Room
 import android.content.Intent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.ToolCallData
-import com.androidharness.app.data.SessionRepository
-import com.androidharness.app.data.db.AppDatabase
-import com.androidharness.app.data.db.SessionEntity
-import com.androidharness.app.llm.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.ToolCallData
+import com.aikarrar.app.data.SessionRepository
+import com.aikarrar.app.data.db.AppDatabase
+import com.aikarrar.app.data.db.SessionEntity
+import com.aikarrar.app.llm.*
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.*
@@ -129,7 +129,7 @@ class ChatWorkspaceDeviceTest {
             assertTrue(runCatching { runs.assignWorkspace(sa, b.id) }.isFailure)
 
             // Resending Alpha while Beta is selected must rewind only Alpha.
-            val firstUser = c.sessions.messages(sa).first { it.role == com.androidharness.app.core.Role.USER }
+            val firstUser = c.sessions.messages(sa).first { it.role == com.aikarrar.app.core.Role.USER }
             start(sa, "alpha", firstUser.id)
             withTimeout(30000) { while (runs.isRunning(sa)) delay(50) }
             assertEquals("alpha original", File(aRoot, "project.txt").readText())

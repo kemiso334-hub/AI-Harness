@@ -1,4 +1,4 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -152,11 +152,11 @@ class AnthropicCacheBreakpointsTest {
 
     @Test
     fun `tool result with image serializes image block in tool_result`() {
-        val toolMsg = com.androidharness.app.core.ChatMessage(
-            role = com.androidharness.app.core.Role.TOOL,
+        val toolMsg = com.aikarrar.app.core.ChatMessage(
+            role = com.aikarrar.app.core.Role.TOOL,
             text = "screenshot taken",
             toolCallId = "call_123",
-            imageData = listOf(com.androidharness.app.core.ImageData("image/png", "base64bytes")),
+            imageData = listOf(com.aikarrar.app.core.ImageData("image/png", "base64bytes")),
         )
         val serialized = provider.serializeMessages(listOf(toolMsg))
         assertEquals(1, serialized.size)

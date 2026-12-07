@@ -1,7 +1,7 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
-import com.androidharness.app.agent.ThinkingLevel
-import com.androidharness.app.core.*
+import com.aikarrar.app.agent.ThinkingLevel
+import com.aikarrar.app.core.*
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
@@ -36,9 +36,9 @@ class ProviderThinkingIntegrationTest {
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("fixture")
                 .body("data: [DONE]\n\n".toResponseBody("text/event-stream".toMediaType())).build()
         }.build()
-        val key = com.androidharness.app.agent.CustomReasoning.key(c)
+        val key = com.aikarrar.app.agent.CustomReasoning.key(c)
         val opts = RequestOptions(thinking = ThinkingLevel.LOW,
-            customReasoning = mapOf(key to com.androidharness.app.agent.CustomReasoningConfig(listOf("Low", "Max"))),
+            customReasoning = mapOf(key to com.aikarrar.app.agent.CustomReasoningConfig(listOf("Low", "Max"))),
             customThinkingLevels = mapOf(key to "max"))
         OpenAiCompatProvider(intercepted, json).streamChat(c, "fixture", "sys", listOf(user), tools, opts).toList()
         assertEquals("/v1/responses", path)
@@ -215,7 +215,7 @@ class ProviderThinkingIntegrationTest {
     @Test fun `DeepSeek Anthropic format uses native effort even for Claude aliases`() {
         val provider = AnthropicProvider(OkHttpClient(), json)
         val c = config("claude-opus-4-8", ProviderType.ANTHROPIC, "https://api.deepseek.com/anthropic")
-        val selected = com.androidharness.app.agent.ThinkingSpecs.resolve(c, ThinkingLevel.MAX)
+        val selected = com.aikarrar.app.agent.ThinkingSpecs.resolve(c, ThinkingLevel.MAX)
         assertFalse(ThinkingLevel.XHIGH in selected.spec.levels)
         val body = provider.buildRequestBody(c, "sys", listOf(user), tools, RequestOptions(thinking = ThinkingLevel.MAX))
         assertEquals("max", body["output_config"]!!.jsonObject["effort"]!!.jsonPrimitive.content)
@@ -247,14 +247,14 @@ class ProviderThinkingIntegrationTest {
         val c = config("deepseek-v4-flash")
         val entry = ModelEntry(c.model, reasoning = false)
         val options = RequestOptions(thinking = ThinkingLevel.MAX, modelCatalogs = mapOf(c.id to listOf(entry)))
-        assertEquals(com.androidharness.app.agent.ThinkingSpecs.resolve(c, ThinkingLevel.MAX, modelEntry = entry), options.resolveThinking(c))
+        assertEquals(com.aikarrar.app.agent.ThinkingSpecs.resolve(c, ThinkingLevel.MAX, modelEntry = entry), options.resolveThinking(c))
         val body = OpenAiCompatProvider(OkHttpClient(), json).buildRequestBody(c, "sys", listOf(user), tools, options)
         assertNull(body["reasoning_effort"])
         assertNull(body["thinking"])
         // A different model must not inherit the first model's false capability flag.
         assertEquals("max", options.resolveThinking(c.copy(model = "deepseek-v4-pro")).effort)
         val alias = config("kilo-auto/free", url = HarnessProvider.KILO_BASE_URL)
-        assertEquals("Thinking", com.androidharness.app.agent.ThinkingSpecs.resolve(alias, ThinkingLevel.MAX,
+        assertEquals("Thinking", com.aikarrar.app.agent.ThinkingSpecs.resolve(alias, ThinkingLevel.MAX,
             modelEntry = ModelEntry(alias.model, reasoning = false)).label)
     }
 

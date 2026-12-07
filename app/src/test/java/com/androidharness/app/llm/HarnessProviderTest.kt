@@ -1,4 +1,4 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request

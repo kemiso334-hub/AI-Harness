@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -16,14 +16,14 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.ThinkingTiming
-import com.androidharness.app.browser.BrowserController
-import com.androidharness.app.core.*
-import com.androidharness.app.tools.*
-import com.androidharness.app.ui.chat.components.ChatActivity
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.ThinkingTiming
+import com.aikarrar.app.browser.BrowserController
+import com.aikarrar.app.core.*
+import com.aikarrar.app.tools.*
+import com.aikarrar.app.ui.chat.components.ChatActivity
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.toList
 import kotlinx.serialization.json.*
@@ -151,20 +151,20 @@ class ChatImageInspectionDeviceTest {
         val bitmap = BitmapFactory.decodeByteArray(original, 0, original.size)
         val ref = try { c.images.saveCloseUp(bitmap) } finally { bitmap.recycle() }
         val root = File(c.appContext.cacheDir, "image-numbering-${System.nanoTime()}").apply { mkdirs() }
-        val sid = c.sessions.createSession("Image numbering fixture", conversation = com.androidharness.app.data.ConversationConfig(com.androidharness.app.data.ConversationKind.CHAT))
+        val sid = c.sessions.createSession("Image numbering fixture", conversation = com.aikarrar.app.data.ConversationConfig(com.aikarrar.app.data.ConversationKind.CHAT))
         val history = listOf(ChatMessage(Role.USER, "Inspect my uploaded picture", images = listOf(ref)))
         val expected = ChatImageInventory.from(history).single().id
         var round = 0
-        val provider = object : com.androidharness.app.llm.LlmProvider {
-            override fun streamChat(config: com.androidharness.app.llm.ProviderConfig, apiKey: String, systemPrompt: String,
-                messages: List<ChatMessage>, tools: List<com.androidharness.app.llm.ToolSchema>, options: com.androidharness.app.llm.RequestOptions) = kotlinx.coroutines.flow.flow {
+        val provider = object : com.aikarrar.app.llm.LlmProvider {
+            override fun streamChat(config: com.aikarrar.app.llm.ProviderConfig, apiKey: String, systemPrompt: String,
+                messages: List<ChatMessage>, tools: List<com.aikarrar.app.llm.ToolSchema>, options: com.aikarrar.app.llm.RequestOptions) = kotlinx.coroutines.flow.flow {
                 if (round++ == 0) {
                     assertTrue(systemPrompt.contains(expected))
-                    emit(com.androidharness.app.llm.StreamEvent.TextDelta("![new link emitted alongside tools](https://not-a-real-image.invalid/new.png)"))
-                    emit(com.androidharness.app.llm.StreamEvent.ToolCallBatch(listOf(ToolCallData("view", "view_chat_image", "{\"image_number\":1}"),
+                    emit(com.aikarrar.app.llm.StreamEvent.TextDelta("![new link emitted alongside tools](https://not-a-real-image.invalid/new.png)"))
+                    emit(com.aikarrar.app.llm.StreamEvent.ToolCallBatch(listOf(ToolCallData("view", "view_chat_image", "{\"image_number\":1}"),
                         ToolCallData("zoom", "zoom_chat_image", "{\"image_number\":1}"),
                         ToolCallData("view-extra", "view_chat_image", "{\"image_number\":1}"))))
-                    emit(com.androidharness.app.llm.StreamEvent.Done("tool_calls"))
+                    emit(com.aikarrar.app.llm.StreamEvent.Done("tool_calls"))
                 } else {
                     val current = messages.filter { it.role == Role.TOOL }.takeLast(if (round == 2) 3 else 1)
                     assertEquals(if (round == 2) 3 else 1, current.size)
@@ -183,24 +183,24 @@ class ChatImageInspectionDeviceTest {
                     }
                     if (round == 2) {
                         assertTrue(systemPrompt.contains("not-a-real-image.invalid"))
-                        emit(com.androidharness.app.llm.StreamEvent.ToolCallBatch(listOf(ToolCallData("view-later", "view_chat_image", "{\"image_number\":1}"))))
-                        emit(com.androidharness.app.llm.StreamEvent.Done("tool_calls"))
+                        emit(com.aikarrar.app.llm.StreamEvent.ToolCallBatch(listOf(ToolCallData("view-later", "view_chat_image", "{\"image_number\":1}"))))
+                        emit(com.aikarrar.app.llm.StreamEvent.Done("tool_calls"))
                     } else {
                         val full = Json.parseToJsonElement(current.single().text).jsonObject.getValue("display_url").jsonPrimitive.content
                         val crop = messages.last { it.toolName == "zoom_chat_image" }.text.let { Json.parseToJsonElement(it).jsonObject.getValue("display_url").jsonPrimitive.content }
-                        emit(com.androidharness.app.llm.StreamEvent.TextDelta("The same image kept its number across requests.\n\n![Full frame]($full)\n\n![Close-up]($crop)"))
-                        emit(com.androidharness.app.llm.StreamEvent.Done("stop"))
+                        emit(com.aikarrar.app.llm.StreamEvent.TextDelta("The same image kept its number across requests.\n\n![Full frame]($full)\n\n![Close-up]($crop)"))
+                        emit(com.aikarrar.app.llm.StreamEvent.Done("stop"))
                     }
                 }
             }
         }
         try {
-            val engine = com.androidharness.app.agent.AgentEngine({ provider }, c.registry, c.checkpoints, c.images, c.linuxEnv, c.shizuku, c.skills)
-            val events = engine.run(sid, "numbering", com.androidharness.app.llm.ProviderConfig("fixture", "Fixture", com.androidharness.app.llm.ProviderType.OPENAI_COMPAT,
-                "https://example.invalid", "gpt-4o"), "", history, { com.androidharness.app.agent.PermissionMode.FULL_AUTO }, mutableSetOf(),
-                FileFs(root), com.androidharness.app.llm.RequestOptions(), 100_000, com.androidharness.app.agent.AgentMode.ACT,
-                conversation = com.androidharness.app.data.ConversationConfig(com.androidharness.app.data.ConversationKind.CHAT))
-            val committed = events.toList().filterIsInstance<com.androidharness.app.agent.AgentEvent.AssistantCommitted>().last().message
+            val engine = com.aikarrar.app.agent.AgentEngine({ provider }, c.registry, c.checkpoints, c.images, c.linuxEnv, c.shizuku, c.skills)
+            val events = engine.run(sid, "numbering", com.aikarrar.app.llm.ProviderConfig("fixture", "Fixture", com.aikarrar.app.llm.ProviderType.OPENAI_COMPAT,
+                "https://example.invalid", "gpt-4o"), "", history, { com.aikarrar.app.agent.PermissionMode.FULL_AUTO }, mutableSetOf(),
+                FileFs(root), com.aikarrar.app.llm.RequestOptions(), 100_000, com.aikarrar.app.agent.AgentMode.ACT,
+                conversation = com.aikarrar.app.data.ConversationConfig(com.aikarrar.app.data.ConversationKind.CHAT))
+            val committed = events.toList().filterIsInstance<com.aikarrar.app.agent.AgentEvent.AssistantCommitted>().last().message
             assertEquals(2, committed.images.size)
             assertTrue(committed.images.any { it.name == ref.name })
             assertTrue(committed.images.any { it.name != ref.name })
@@ -213,22 +213,22 @@ class ChatImageInspectionDeviceTest {
         val bitmap = BitmapFactory.decodeByteArray(data, 0, data.size)
         val ref = try { c.images.saveCloseUp(bitmap) } finally { bitmap.recycle() }
         val root = File(c.appContext.cacheDir, "legacy-inspection-${System.nanoTime()}").apply { mkdirs() }
-        val sid = c.sessions.createSession("Legacy delivery fixture", conversation = com.androidharness.app.data.ConversationConfig(com.androidharness.app.data.ConversationKind.CHAT))
+        val sid = c.sessions.createSession("Legacy delivery fixture", conversation = com.aikarrar.app.data.ConversationConfig(com.aikarrar.app.data.ConversationKind.CHAT))
         val prior = ChatMessage(Role.TOOL, """{"ok":false,"image_attached":false,"error":"not_in_current_context","image_id":"img_legacy_logo","caption":"A clean logo caption","origin":"tool_image","attached_bytes":0,"available_image":{"attachment_id":"img_legacy_logo","width":96,"height":64,"attached_bytes":123}}""",
             toolCallId = "old-view", toolName = "view_chat_image", isError = true, images = listOf(ref))
         val history = listOf(ChatMessage(Role.ASSISTANT, toolCalls = listOf(ToolCallData("old-view", "view_chat_image", "{}"))), prior,
             ChatMessage(Role.USER, "Inspect the logo again"))
         var round = 0
-        val provider = object : com.androidharness.app.llm.LlmProvider {
-            override fun streamChat(config: com.androidharness.app.llm.ProviderConfig, apiKey: String, systemPrompt: String, messages: List<ChatMessage>,
-                tools: List<com.androidharness.app.llm.ToolSchema>, options: com.androidharness.app.llm.RequestOptions) = kotlinx.coroutines.flow.flow {
+        val provider = object : com.aikarrar.app.llm.LlmProvider {
+            override fun streamChat(config: com.aikarrar.app.llm.ProviderConfig, apiKey: String, systemPrompt: String, messages: List<ChatMessage>,
+                tools: List<com.aikarrar.app.llm.ToolSchema>, options: com.aikarrar.app.llm.RequestOptions) = kotlinx.coroutines.flow.flow {
                 assertTrue(systemPrompt.contains("A clean logo caption")); assertFalse(systemPrompt.contains("assistant image: {"))
                 assertTrue(systemPrompt.contains("\"origin\":\"tool_image\""))
                 if (round++ == 0) {
-                    emit(com.androidharness.app.llm.StreamEvent.ToolCallBatch(listOf(
+                    emit(com.aikarrar.app.llm.StreamEvent.ToolCallBatch(listOf(
                         ToolCallData("first-view", "view_chat_image", "{\"image_id\":\"img_legacy_logo\"}"),
                         ToolCallData("first-zoom", "zoom_chat_image", "{\"image_id\":\"img_legacy_logo\"}"))))
-                    emit(com.androidharness.app.llm.StreamEvent.Done("tool_calls"))
+                    emit(com.aikarrar.app.llm.StreamEvent.Done("tool_calls"))
                 } else {
                     for (result in messages.filter { it.toolCallId in setOf("first-view", "first-zoom") && it.role == Role.TOOL }) {
                         assertFalse(result.text, result.isError); assertEquals(1, result.imageData.size)
@@ -237,19 +237,19 @@ class ChatImageInspectionDeviceTest {
                         assertTrue(body.getValue("delivered").jsonPrimitive.boolean); assertTrue(body["attached_image"] is JsonObject)
                         assertEquals("A clean logo caption", body.getValue("caption").jsonPrimitive.content)
                     }
-                    emit(com.androidharness.app.llm.StreamEvent.TextDelta("Both first inspections delivered the saved logo."))
-                    emit(com.androidharness.app.llm.StreamEvent.Done("stop"))
+                    emit(com.aikarrar.app.llm.StreamEvent.TextDelta("Both first inspections delivered the saved logo."))
+                    emit(com.aikarrar.app.llm.StreamEvent.Done("stop"))
                 }
             }
         }
         val created = mutableListOf<String>()
         try {
-            val engine = com.androidharness.app.agent.AgentEngine({ provider }, c.registry, c.checkpoints, c.images, c.linuxEnv, c.shizuku, c.skills)
-            engine.run(sid, "legacy", com.androidharness.app.llm.ProviderConfig("fixture", "Fixture", com.androidharness.app.llm.ProviderType.OPENAI_COMPAT,
-                "https://example.invalid", "gpt-4o"), "", history, { com.androidharness.app.agent.PermissionMode.FULL_AUTO }, mutableSetOf(), FileFs(root),
-                com.androidharness.app.llm.RequestOptions(), 100_000, com.androidharness.app.agent.AgentMode.ACT,
-                conversation = com.androidharness.app.data.ConversationConfig(com.androidharness.app.data.ConversationKind.CHAT)).collect { event ->
-                    if (event is com.androidharness.app.agent.AgentEvent.ToolFinished) event.result.image?.name?.let(created::add)
+            val engine = com.aikarrar.app.agent.AgentEngine({ provider }, c.registry, c.checkpoints, c.images, c.linuxEnv, c.shizuku, c.skills)
+            engine.run(sid, "legacy", com.aikarrar.app.llm.ProviderConfig("fixture", "Fixture", com.aikarrar.app.llm.ProviderType.OPENAI_COMPAT,
+                "https://example.invalid", "gpt-4o"), "", history, { com.aikarrar.app.agent.PermissionMode.FULL_AUTO }, mutableSetOf(), FileFs(root),
+                com.aikarrar.app.llm.RequestOptions(), 100_000, com.aikarrar.app.agent.AgentMode.ACT,
+                conversation = com.aikarrar.app.data.ConversationConfig(com.aikarrar.app.data.ConversationKind.CHAT)).collect { event ->
+                    if (event is com.aikarrar.app.agent.AgentEvent.ToolFinished) event.result.image?.name?.let(created::add)
                 }
             assertEquals(2, round)
         } finally { created.forEach(c.images::delete); c.images.delete(ref.name); c.sessions.session(sid)?.let { c.sessions.deleteSession(it) }; root.deleteRecursively() }
@@ -260,26 +260,26 @@ class ChatImageInspectionDeviceTest {
         val bitmap = BitmapFactory.decodeByteArray(data, 0, data.size)
         val ref = try { c.images.saveCloseUp(bitmap).copy(origin = "user_upload") } finally { bitmap.recycle() }
         val root = File(c.appContext.cacheDir, "final-image-${System.nanoTime()}").apply { mkdirs() }
-        val sid = c.sessions.createSession("Final image fixture", conversation = com.androidharness.app.data.ConversationConfig(com.androidharness.app.data.ConversationKind.CHAT))
+        val sid = c.sessions.createSession("Final image fixture", conversation = com.aikarrar.app.data.ConversationConfig(com.aikarrar.app.data.ConversationKind.CHAT))
         val user = ChatMessage(Role.USER, "Show this picture after explaining it", images = listOf(ref))
         val url = ChatResponseImages.url(ChatResponseImages.id(ref))
         val answer = "The picture has a red left half and a blue right half.\n\n![The inspected picture]($url)"
         val store = androidx.lifecycle.ViewModelStore()
-        val provider = object : com.androidharness.app.llm.LlmProvider {
-            override fun streamChat(config: com.androidharness.app.llm.ProviderConfig, apiKey: String, systemPrompt: String, messages: List<ChatMessage>,
-                tools: List<com.androidharness.app.llm.ToolSchema>, options: com.androidharness.app.llm.RequestOptions) = kotlinx.coroutines.flow.flow {
+        val provider = object : com.aikarrar.app.llm.LlmProvider {
+            override fun streamChat(config: com.aikarrar.app.llm.ProviderConfig, apiKey: String, systemPrompt: String, messages: List<ChatMessage>,
+                tools: List<com.aikarrar.app.llm.ToolSchema>, options: com.aikarrar.app.llm.RequestOptions) = kotlinx.coroutines.flow.flow {
                 assertTrue(systemPrompt.contains("Zoom is optional")); assertTrue(systemPrompt.contains(url))
-                emit(com.androidharness.app.llm.StreamEvent.TextDelta(answer)); emit(com.androidharness.app.llm.StreamEvent.Done("stop"))
+                emit(com.aikarrar.app.llm.StreamEvent.TextDelta(answer)); emit(com.aikarrar.app.llm.StreamEvent.Done("stop"))
             }
         }
         try {
             c.sessions.addMessage(sid, user, "final-image")
-            val engine = com.androidharness.app.agent.AgentEngine({ provider }, c.registry, c.checkpoints, c.images, c.linuxEnv, c.shizuku, c.skills)
-            engine.run(sid, "final-image", com.androidharness.app.llm.ProviderConfig("fixture", "Fixture", com.androidharness.app.llm.ProviderType.OPENAI_COMPAT,
-                "https://example.invalid", "gpt-4o"), "", listOf(user), { com.androidharness.app.agent.PermissionMode.FULL_AUTO }, mutableSetOf(), FileFs(root),
-                com.androidharness.app.llm.RequestOptions(), 100_000, com.androidharness.app.agent.AgentMode.ACT,
-                conversation = com.androidharness.app.data.ConversationConfig(com.androidharness.app.data.ConversationKind.CHAT)).collect { event ->
-                    if (event is com.androidharness.app.agent.AgentEvent.AssistantCommitted) c.sessions.addMessage(sid, event.message, "final-image")
+            val engine = com.aikarrar.app.agent.AgentEngine({ provider }, c.registry, c.checkpoints, c.images, c.linuxEnv, c.shizuku, c.skills)
+            engine.run(sid, "final-image", com.aikarrar.app.llm.ProviderConfig("fixture", "Fixture", com.aikarrar.app.llm.ProviderType.OPENAI_COMPAT,
+                "https://example.invalid", "gpt-4o"), "", listOf(user), { com.aikarrar.app.agent.PermissionMode.FULL_AUTO }, mutableSetOf(), FileFs(root),
+                com.aikarrar.app.llm.RequestOptions(), 100_000, com.aikarrar.app.agent.AgentMode.ACT,
+                conversation = com.aikarrar.app.data.ConversationConfig(com.aikarrar.app.data.ConversationKind.CHAT)).collect { event ->
+                    if (event is com.aikarrar.app.agent.AgentEvent.AssistantCommitted) c.sessions.addMessage(sid, event.message, "final-image")
                 }
             val saved = c.sessions.messages(sid).last { it.role == Role.ASSISTANT }
             assertEquals(answer, saved.text); assertEquals(listOf(ref), saved.images)
@@ -300,7 +300,7 @@ class ChatImageInspectionDeviceTest {
                 clickNode(requireNotNull(findDescription("Close image")))
                 scenario.onActivity { host -> host.setContent { HarnessTheme {
                     CompositionLocalProvider(LocalChatImagesEnabled provides false) {
-                        com.androidharness.app.ui.chat.components.AssistantText(answer, chatImages = ChatResponseImages.available(listOf(saved)))
+                        com.aikarrar.app.ui.chat.components.AssistantText(answer, chatImages = ChatResponseImages.available(listOf(saved)))
                     }
                 } } }
                 SystemClock.sleep(400)

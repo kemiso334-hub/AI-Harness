@@ -1,4 +1,4 @@
-package com.androidharness.app
+package com.aikarrar.app
 
 import android.Manifest
 import android.app.Notification

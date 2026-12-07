@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -16,14 +16,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.ui.LocalDesktopLayout
-import com.androidharness.app.ui.LocalDesktopInput
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.chat.components.ModelPickerSheet
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.ui.LocalDesktopLayout
+import com.aikarrar.app.ui.LocalDesktopInput
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.components.ModelPickerSheet
+import com.aikarrar.app.ui.theme.HarnessTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -135,7 +135,7 @@ class ProviderManagementDeviceTest {
                 screenshot("provider-inline-headers")
                 assertVisibleWithinWindow("Continue")
                 tap("Continue")
-                await { find(c.appContext.getString(com.androidharness.app.R.string.settings_provider_choose_model_title)) != null }
+                await { find(c.appContext.getString(com.aikarrar.app.R.string.settings_provider_choose_model_title)) != null }
                 tap("Save")
                 await { saved.get() != null && observed.get()?.headers?.firstOrNull()?.value == "edited-fixture-header" }
             }
@@ -157,7 +157,7 @@ class ProviderManagementDeviceTest {
                 scrollTo("Show header 1 value"); tap("Show header 1 value")
                 await { find("edited-fixture-header") != null }
                 tap("Remove header 2"); tap("Remove header 1")
-                tap("Continue"); await { find(c.appContext.getString(com.androidharness.app.R.string.settings_provider_choose_model_title)) != null }; tap("Save")
+                tap("Continue"); await { find(c.appContext.getString(com.aikarrar.app.R.string.settings_provider_choose_model_title)) != null }; tap("Save")
                 await { saved.get() != null && observed.get()?.headers?.isEmpty() == true }
             }
             assertTrue(KeyStoreManager(c.appContext).providerHeaders(provider.id).isEmpty())
@@ -389,7 +389,7 @@ class ProviderManagementDeviceTest {
                         onDismiss = { picker = false }, onSelect = { id, model -> selected.set(ModelShortcut(id, requireNotNull(model))) },
                         onRefreshCatalog = { null }, onManageProviders = {}, sameModelAcrossChats = false,
                         modelShortcuts = ModelShortcuts(c.appContext, shortcutsName), onAddProvider = { adding = true })
-                    if (adding) ProviderManagerSheet(listOf(first), first.id, { com.androidharness.app.llm.ProviderKeyPool() }, { adding = false }, {}, {}, { _, _ -> },
+                    if (adding) ProviderManagerSheet(listOf(first), first.id, { com.aikarrar.app.llm.ProviderKeyPool() }, { adding = false }, {}, {}, { _, _ -> },
                         { _, _, _ -> }, { _, _, _, _, _, _, _ -> }, addProviderInitially = true)
                 } } }
                 await { find("Choose a model") != null }

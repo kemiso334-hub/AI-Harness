@@ -1,8 +1,8 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.core.ToolCallData
-import com.androidharness.app.llm.StreamEvent
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.core.ToolCallData
+import com.aikarrar.app.llm.StreamEvent
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -16,8 +16,8 @@ class LiveCodeTest {
 
     @Test fun `saved rewrite uses measured counts rather than treating the whole file as new`() = runBlocking {
         val call = ToolCallData("a", "write_file", """{"path":"src/a.kt","content":"one\ntwo\nthree\n"}""",
-            codeChanges = listOf(com.androidharness.app.core.ToolCodeChange("src/a.kt", 1, 4)))
-        val result = com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.TOOL, "Overwrote src/a.kt")
+            codeChanges = listOf(com.aikarrar.app.core.ToolCodeChange("src/a.kt", 1, 4)))
+        val result = com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.TOOL, "Overwrote src/a.kt")
         val draft = LiveCodePreview.fromCall(call, result, false)!!
         assertEquals(CodeDraftStage.SAVED, draft.stage)
         assertTrue(draft.comparisonAvailable)
@@ -27,7 +27,7 @@ class LiveCodeTest {
 
     @Test fun `old saved rewrites with no baseline do not claim a measured diff`() = runBlocking {
         val call = ToolCallData("a", "write_file", """{"path":"a.kt","content":"one\n"}""")
-        val overwritten = com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.TOOL, "Overwrote a.kt")
+        val overwritten = com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.TOOL, "Overwrote a.kt")
         assertFalse(LiveCodePreview.fromCall(call, overwritten, false)!!.comparisonAvailable)
         assertTrue(LiveCodePreview.fromCall(call, overwritten.copy(text = "Created a.kt"), false)!!.comparisonAvailable)
         assertEquals(CodeDraftStage.FAILED, LiveCodePreview.fromCall(call, overwritten.copy(isError = true), false)!!.stage)
@@ -39,11 +39,11 @@ class LiveCodeTest {
         assertTrue(old.codeChanges.isEmpty())
         val patch = "--- a/one.kt\n+++ b/one.kt\n@@ -1,1 +1,1 @@\n-a\n+b\n--- a/two.py\n+++ b/two.py\n@@ -1,1 +1,1 @@\n-c\n+d\n"
         val call = ToolCallData("p", "apply_patch", buildJsonObject { put("patch", JsonPrimitive(patch)) }.toString(),
-            codeChanges = listOf(com.androidharness.app.core.ToolCodeChange("two.py", 3, 5),
-                com.androidharness.app.core.ToolCodeChange("one.kt", 2, 4)))
+            codeChanges = listOf(com.aikarrar.app.core.ToolCodeChange("two.py", 3, 5),
+                com.aikarrar.app.core.ToolCodeChange("one.kt", 2, 4)))
         val decoded = kotlinx.serialization.json.Json.decodeFromString(ToolCallData.serializer(),
             kotlinx.serialization.json.Json.encodeToString(ToolCallData.serializer(), call))
-        val files = LiveCodePreview.fromCall(decoded, com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.TOOL), false)!!.files
+        val files = LiveCodePreview.fromCall(decoded, com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.TOOL), false)!!.files
         assertEquals(listOf(2, 3), files.map { it.added })
         assertEquals(listOf(4, 5), files.map { it.removed })
     }

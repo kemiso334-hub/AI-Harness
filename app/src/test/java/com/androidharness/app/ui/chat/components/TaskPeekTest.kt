@@ -1,7 +1,7 @@
-package com.androidharness.app.ui.chat.components
+package com.aikarrar.app.ui.chat.components
 
-import com.androidharness.app.agent.TodoItem
-import com.androidharness.app.agent.TodoItem.Status
+import com.aikarrar.app.agent.TodoItem
+import com.aikarrar.app.agent.TodoItem.Status
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

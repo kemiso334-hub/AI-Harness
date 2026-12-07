@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.os.Bundle
 import android.os.Handler
@@ -21,8 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.ui.chat.components.AssistantText
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.ui.chat.components.AssistantText
+import com.aikarrar.app.ui.theme.HarnessTheme
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -128,7 +128,7 @@ class MathRenderingDeviceTest {
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
             scenario.onActivity { activity -> activity.setContent { HarnessTheme {
                 Surface(Modifier.fillMaxSize()) {
-                    com.androidharness.app.ui.chat.components.MermaidBlock("graph TD; A[Start] --> B[Done]")
+                    com.aikarrar.app.ui.chat.components.MermaidBlock("graph TD; A[Start] --> B[Done]")
                 }
             } } }
             val until = SystemClock.uptimeMillis() + 10_000

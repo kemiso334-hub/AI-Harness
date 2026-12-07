@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -9,11 +9,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.github.*
-import com.androidharness.app.ui.github.GitHubPushPresetDialog
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.github.*
+import com.aikarrar.app.ui.github.GitHubPushPresetDialog
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.*
@@ -54,11 +54,11 @@ class GitHubDeviceTest {
         val firstRoot = File(root, "first").apply { mkdirs() }
         val secondRoot = File(root, "second").apply { mkdirs() }
         val project = c.workspace.addShellProject(firstRoot.absolutePath)
-        var second: com.androidharness.app.data.db.ProjectEntity? = null
+        var second: com.aikarrar.app.data.db.ProjectEntity? = null
         try {
             ActivityScenario.launch(MainActivity::class.java).use { scenario ->
                 scenario.onActivity { activity -> activity.setContent { MaterialTheme {
-                    com.androidharness.app.ui.github.GitHubPublishDialog(c, project.id, project.name, onDismiss = {})
+                    com.aikarrar.app.ui.github.GitHubPublishDialog(c, project.id, project.name, onDismiss = {})
                 } } }
                 waitEnabled("Close")
                 assertCleanSetupPanel()
@@ -102,7 +102,7 @@ class GitHubDeviceTest {
         assumeTrue("Use an unsigned-in emulator fixture", c.keys.githubToken() == null)
         withTimeout(300_000) { c.linuxEnv.install(c.linuxEnv.corePackages) }
         val original = c.workspace.currentProjectOnce()
-        var imported: com.androidharness.app.data.db.ProjectEntity? = null
+        var imported: com.aikarrar.app.data.db.ProjectEntity? = null
         try {
             withTimeout(180_000) { c.githubRepositories.importRepository("octocat/Hello-World") }
             imported = c.workspace.currentProjectOnce()
@@ -125,14 +125,14 @@ class GitHubDeviceTest {
     @Test fun nativePresetNeedsNoAiModelAndRecordsMissingGitHubConnection() = runBlocking {
         assumeTrue("Use an unsigned-in emulator fixture", c.keys.githubToken() == null)
         val project = c.workspace.currentProjectOnce()
-        val task = com.androidharness.app.automation.AutomationTask(
+        val task = com.aikarrar.app.automation.AutomationTask(
             title = "GitHub connection test", prompt = "Publish", projectId = project.id, projectName = project.name,
             githubPush = GitHubPushPreset("https://github.com/example/repository.git", "main", "Test"))
         try {
             c.automation.save(task)
             withTimeout(30_000) { c.automation.execute(task.id) }
             val saved = requireNotNull(c.automation.repository.task(task.id))
-            assertEquals(com.androidharness.app.automation.AutomationStatus.BLOCKED, saved.lastStatus)
+            assertEquals(com.aikarrar.app.automation.AutomationStatus.BLOCKED, saved.lastStatus)
             assertTrue(saved.lastMessage.orEmpty().contains("Connect GitHub"))
             val history = c.automation.repository.history.value.first { it.taskId == task.id }
             assertEquals("github", history.providerId)
@@ -233,7 +233,7 @@ class GitHubDeviceTest {
             try {
                 ActivityScenario.launch(MainActivity::class.java).use { scenario ->
                     scenario.onActivity { activity -> activity.setContent { MaterialTheme {
-                        com.androidharness.app.ui.github.GitHubPublishDialog(c, project.id, project.name, onDismiss = {})
+                        com.aikarrar.app.ui.github.GitHubPublishDialog(c, project.id, project.name, onDismiss = {})
                     } } }
                     waitEnabled("Close")
                     scrollTo("other.txt")

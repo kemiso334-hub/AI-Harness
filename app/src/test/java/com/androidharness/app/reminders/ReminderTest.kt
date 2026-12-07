@@ -1,11 +1,11 @@
-package com.androidharness.app.reminders
+package com.aikarrar.app.reminders
 
-import com.androidharness.app.core.ChatExperience
-import com.androidharness.app.tools.ReminderCancelTool
-import com.androidharness.app.tools.ReminderListTool
-import com.androidharness.app.tools.ReminderSetTool
-import com.androidharness.app.tools.ReminderTools
-import com.androidharness.app.tools.ToolContext
+import com.aikarrar.app.core.ChatExperience
+import com.aikarrar.app.tools.ReminderCancelTool
+import com.aikarrar.app.tools.ReminderListTool
+import com.aikarrar.app.tools.ReminderSetTool
+import com.aikarrar.app.tools.ReminderTools
+import com.aikarrar.app.tools.ToolContext
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -83,7 +83,7 @@ class ReminderTest {
 
     @Test fun toolsSetListAndCancelAndWarnAboutLateOrHiddenReminders() = runBlocking {
         val backend = FakeBackend(exact = false, notifications = false)
-        val ctx = ToolContext(com.androidharness.app.workspace.FileFs(folder.root), sessionId = "chat-1")
+        val ctx = ToolContext(com.aikarrar.app.workspace.FileFs(folder.root), sessionId = "chat-1")
         val set = ReminderSetTool { backend }
         val args = buildJsonObject { put("text", "Call the bank"); put("in_minutes", JsonPrimitive(30)) }
         val result = set.execute(args, ctx)
@@ -117,11 +117,11 @@ class ClockAlarmToolsTest {
         override fun setTimer(seconds: Int, label: String?): String? { timer = seconds; return null }
     }
 
-    private val ctx = ToolContext(com.androidharness.app.workspace.FileFs(java.io.File(".")))
+    private val ctx = ToolContext(com.aikarrar.app.workspace.FileFs(java.io.File(".")))
 
     @Test fun alarmsGoToTheClockAppWithRepeatDays() = runBlocking {
         val clock = FakeClock()
-        val tool = com.androidharness.app.tools.AlarmSetTool { clock }
+        val tool = com.aikarrar.app.tools.AlarmSetTool { clock }
         val ok = tool.execute(buildJsonObject { put("time", "6:30"); put("label", "Gym"); put("days", "weekdays") }, ctx)
         assertTrue(ok.output, ok.ok)
         assertEquals(6, clock.alarms.single().first)
@@ -134,7 +134,7 @@ class ClockAlarmToolsTest {
 
     @Test fun alarmsExplainWhyTheyCannotBeSet() = runBlocking {
         val clock = FakeClock(foreground = false)
-        val tool = com.androidharness.app.tools.AlarmSetTool { clock }
+        val tool = com.aikarrar.app.tools.AlarmSetTool { clock }
         assertTrue(tool.execute(buildJsonObject { put("time", "07:00") }, ctx).output.contains("not on screen"))
         clock.available = false
         assertTrue(tool.execute(buildJsonObject { put("time", "07:00") }, ctx).output.contains("no Clock app"))
@@ -143,7 +143,7 @@ class ClockAlarmToolsTest {
 
     @Test fun timersAddMinutesAndSeconds() = runBlocking {
         val clock = FakeClock()
-        val tool = com.androidharness.app.tools.TimerSetTool { clock }
+        val tool = com.aikarrar.app.tools.TimerSetTool { clock }
         assertTrue(tool.execute(buildJsonObject { put("minutes", JsonPrimitive(2)); put("seconds", JsonPrimitive(30)) }, ctx).ok)
         assertEquals(150, clock.timer)
         assertFalse(tool.execute(buildJsonObject {}, ctx).ok)

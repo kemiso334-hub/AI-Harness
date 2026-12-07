@@ -1,4 +1,4 @@
-package com.androidharness.app.telegram
+package com.aikarrar.app.telegram
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.async

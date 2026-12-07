@@ -1,4 +1,4 @@
-package com.androidharness.app.data.env.adb
+package com.aikarrar.app.data.env.adb
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

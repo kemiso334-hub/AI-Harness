@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.Manifest
 import android.media.MediaExtractor
@@ -7,7 +7,7 @@ import android.os.SystemClock
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
+import com.aikarrar.app.HarnessApp
 import kotlinx.coroutines.*
 import org.junit.Assert.*
 import org.junit.Test

@@ -1,4 +1,4 @@
-package com.androidharness.app.artifacts
+package com.aikarrar.app.artifacts
 
 import android.app.Activity
 import android.app.Instrumentation
@@ -25,19 +25,19 @@ import androidx.room.Room
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.*
-import com.androidharness.app.data.*
-import com.androidharness.app.data.db.AppDatabase
-import com.androidharness.app.llm.*
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.chat.ChatScreen
-import com.androidharness.app.ui.chat.ChatViewModel
-import com.androidharness.app.ui.chat.components.ArtifactCard
-import com.androidharness.app.ui.chat.components.ChatAppearance
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.data.*
+import com.aikarrar.app.data.db.AppDatabase
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.chat.ChatScreen
+import com.aikarrar.app.ui.chat.ChatViewModel
+import com.aikarrar.app.ui.chat.components.ArtifactCard
+import com.aikarrar.app.ui.chat.components.ChatAppearance
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
@@ -236,10 +236,10 @@ class ArtifactDeviceTest {
             imported = Room.databaseBuilder(context, AppDatabase::class.java, importedName).build()
             run {
                 val manager = ChatBackupManager(imported, context)
-                val target = com.androidharness.app.workspace.WorkspaceManager(context, imported.dao()).currentProjectOnce()
+                val target = com.aikarrar.app.workspace.WorkspaceManager(context, imported.dao()).currentProjectOnce()
                 val preview = manager.prepareImport(Uri.fromFile(export))
                 val all = preview.chats.map { it.info.id }.toSet()
-                manager.importPrepared(preview, manager.missingWorkspaces(preview, all, com.androidharness.app.data.DuplicatePolicy.SKIP, true).associate { it.id to target.id })
+                manager.importPrepared(preview, manager.missingWorkspaces(preview, all, com.aikarrar.app.data.DuplicatePolicy.SKIP, true).associate { it.id to target.id })
             }
             assertEquals(listOf(concept, updated), SessionRepository(imported).artifacts(sid))
         } finally { db.close(); imported?.close(); context.deleteDatabase(name); context.deleteDatabase(importedName); export.delete() }

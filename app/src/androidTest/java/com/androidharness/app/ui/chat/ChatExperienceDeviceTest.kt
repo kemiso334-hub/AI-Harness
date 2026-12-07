@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
@@ -13,14 +13,14 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.core.*
-import com.androidharness.app.data.*
-import com.androidharness.app.agent.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.tools.*
-import com.androidharness.app.workspace.FileFs
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.core.*
+import com.aikarrar.app.data.*
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.tools.*
+import com.aikarrar.app.workspace.FileFs
+import com.aikarrar.app.ui.theme.HarnessTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.toList
@@ -282,7 +282,7 @@ class ChatExperienceDeviceTest {
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
             scenario.onActivity { activity -> activity.setContent { HarnessTheme(dynamicColor = false) {
                 Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp)) {
-                    com.androidharness.app.ui.chat.components.ChatActivity(messages.value, live = live.value, streamingThinking = thought.value, autoExpand = false)
+                    com.aikarrar.app.ui.chat.components.ChatActivity(messages.value, live = live.value, streamingThinking = thought.value, autoExpand = false)
                 }
             } } }
             await("Thinking"); assertNull(find("Initial thought"))
@@ -380,8 +380,8 @@ class ChatExperienceDeviceTest {
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
             scenario.onActivity { activity -> activity.setContent { HarnessTheme(dynamicColor = false) {
                 Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp)) {
-                    com.androidharness.app.ui.chat.components.ChatToolActivity(search, result.value, result.value == null) { opened = it }
-                    if (result.value != null) com.androidharness.app.ui.chat.components.ChatSources(listOf(ChatMessage(Role.ASSISTANT, toolCalls = listOf(search)), result.value!!)) { opened = it }
+                    com.aikarrar.app.ui.chat.components.ChatToolActivity(search, result.value, result.value == null) { opened = it }
+                    if (result.value != null) com.aikarrar.app.ui.chat.components.ChatSources(listOf(ChatMessage(Role.ASSISTANT, toolCalls = listOf(search)), result.value!!)) { opened = it }
                 }
             } } }
             await("Searching the web")
@@ -402,7 +402,7 @@ class ChatExperienceDeviceTest {
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
             scenario.onActivity { activity -> activity.setContent { HarnessTheme(dynamicColor = false) {
                 Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp)) {
-                    com.androidharness.app.ui.chat.components.LiveSourceChips(sources.value, "live-sources-turn", {})
+                    com.aikarrar.app.ui.chat.components.LiveSourceChips(sources.value, "live-sources-turn", {})
                 }
             } } }
             await("site1.com")
@@ -434,9 +434,9 @@ class ChatExperienceDeviceTest {
                     val density = LocalDensity.current
                     CompositionLocalProvider(LocalDensity provides Density(density.density, font.value)) {
                         Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
-                            com.androidharness.app.ui.chat.components.ChatActivity(emptyList(), live = live.value,
+                            com.aikarrar.app.ui.chat.components.ChatActivity(emptyList(), live = live.value,
                                 streamingThinking = "A private reasoning detail", autoExpand = !prefs.chatKeepThinkingCollapsed)
-                            com.androidharness.app.ui.settings.ChatOptionsSection(prefs, {}, {},
+                            com.aikarrar.app.ui.settings.ChatOptionsSection(prefs, {}, {},
                                 onKeepThinkingCollapsed = { value -> runBlocking { c.settings.setChatKeepThinkingCollapsed(value) } },
                                 onImageFrequency = { value -> runBlocking { c.settings.setChatImageFrequency(value) } },
                                 onInstructions = { c.settings.setChatInstructions(it) })
@@ -459,9 +459,9 @@ class ChatExperienceDeviceTest {
 
     @Test fun answerVersionsPersistAndRestoreTheSelectedToolHistory(): Unit = runBlocking {
         val name = "chat-versions-${System.nanoTime()}.db"
-        fun open() = androidx.room.Room.databaseBuilder(c.appContext, com.androidharness.app.data.db.AppDatabase::class.java, name)
-            .addMigrations(com.androidharness.app.data.db.AppDatabase.MIGRATION_21_22,
-                com.androidharness.app.data.db.AppDatabase.MIGRATION_22_23).build()
+        fun open() = androidx.room.Room.databaseBuilder(c.appContext, com.aikarrar.app.data.db.AppDatabase::class.java, name)
+            .addMigrations(com.aikarrar.app.data.db.AppDatabase.MIGRATION_21_22,
+                com.aikarrar.app.data.db.AppDatabase.MIGRATION_22_23).build()
         var database = open()
         try {
             var repo = SessionRepository(database)
@@ -498,7 +498,7 @@ class ChatExperienceDeviceTest {
                     val scope = rememberCoroutineScope()
                     Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp)) {
                         androidx.compose.material3.Text(messages.lastOrNull()?.text.orEmpty())
-                        com.androidharness.app.ui.chat.components.ChatAnswerVersions(sid, messages, versionRepo, true) { expected, version ->
+                        com.aikarrar.app.ui.chat.components.ChatAnswerVersions(sid, messages, versionRepo, true) { expected, version ->
                             scope.launch { versionRepo.selectChatAnswer(sid, expected, version) }
                         }
                     }
@@ -542,7 +542,7 @@ class ChatExperienceDeviceTest {
             ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
                 scenario.onActivity { activity -> activity.setContent { HarnessTheme(dynamicColor = false) {
                     Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp)) {
-                        com.androidharness.app.ui.chat.components.ChatMemoryReceipt(messages, c, false)
+                        com.aikarrar.app.ui.chat.components.ChatMemoryReceipt(messages, c, false)
                     }
                 } } }
                 tap("Memory saved"); tap(text)
@@ -575,8 +575,8 @@ class ChatExperienceDeviceTest {
                 val density = LocalDensity.current
                 CompositionLocalProvider(LocalDensity provides Density(density.density, 1.5f)) {
                     Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
-                        com.androidharness.app.ui.chat.components.ChatRecovery("Connection interrupted", { continued = true }, { retried = true })
-                        com.androidharness.app.ui.chat.components.ChatToolActivity(search, result, false) { }
+                        com.aikarrar.app.ui.chat.components.ChatRecovery("Connection interrupted", { continued = true }, { retried = true })
+                        com.aikarrar.app.ui.chat.components.ChatToolActivity(search, result, false) { }
                     }
                 }
             } } }
@@ -613,7 +613,7 @@ class ChatExperienceDeviceTest {
                 CompositionLocalProvider(LocalDensity provides Density(density.density, font.value)) {
                     androidx.compose.material3.Surface(Modifier.fillMaxSize()) {
                         Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
-                            com.androidharness.app.ui.chat.components.ChatActivity(emptyList(), live = live.value,
+                            com.aikarrar.app.ui.chat.components.ChatActivity(emptyList(), live = live.value,
                                 autoExpand = false, streamingThinking = thought.value, showThinkingMetrics = true,
                                 thinkingTiming = timing.value, reasoningTokens = reported.value)
                         }
@@ -655,7 +655,7 @@ class ChatExperienceDeviceTest {
             scenario.onActivity { activity -> activity.setContent { HarnessTheme(dynamicColor = false) {
                 androidx.compose.material3.Surface(Modifier.fillMaxSize()) {
                     Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
-                        com.androidharness.app.ui.chat.components.ThinkingBlock("abcd".repeat(50), live = live.value,
+                        com.aikarrar.app.ui.chat.components.ThinkingBlock("abcd".repeat(50), live = live.value,
                             timing = timing.value, reasoningTokens = if (live.value) null else 1500)
                     }
                 }
@@ -811,7 +811,7 @@ class ChatExperienceDeviceTest {
                         Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
                             val density = LocalDensity.current
                             CompositionLocalProvider(LocalDensity provides Density(density.density, 1.5f)) {
-                                com.androidharness.app.ui.chat.components.ChatAnswerVersions(sid, before, c.sessions, true,
+                                com.aikarrar.app.ui.chat.components.ChatAnswerVersions(sid, before, c.sessions, true,
                                     turnId = "current-version", readOnly = true, onSelect = { _, _ -> fail("Browsing older answers must not replace history") })
                             }
                         }
@@ -843,8 +843,8 @@ class ChatExperienceDeviceTest {
                     activity.setContent { HarnessTheme(dynamicColor = false) {
                         androidx.compose.material3.Surface(Modifier.fillMaxSize()) {
                             Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp)) {
-                                com.androidharness.app.ui.chat.components.QuoteReplySelection({ chosen.value = it }) {
-                                    com.androidharness.app.ui.chat.components.AssistantText(quoteText)
+                                com.aikarrar.app.ui.chat.components.QuoteReplySelection({ chosen.value = it }) {
+                                    com.aikarrar.app.ui.chat.components.AssistantText(quoteText)
                                 }
                                 if (chosen.value.isNotEmpty()) androidx.compose.material3.Text("Quoted result: " + chosen.value)
                             }
@@ -889,7 +889,7 @@ class ChatExperienceDeviceTest {
                         val state by vm.state.collectAsState()
                         androidx.compose.material3.Surface(Modifier.fillMaxSize()) {
                             Column(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
-                                com.androidharness.app.ui.chat.components.ComposerAttachmentTray(
+                                com.aikarrar.app.ui.chat.components.ComposerAttachmentTray(
                                     images = state.attachments,
                                     files = state.fileAttachments,
                                     imports = state.attachmentImports,
@@ -931,8 +931,8 @@ class ChatExperienceDeviceTest {
 
     @Test fun memoryReceiptRecordsOnlyFactsActuallySuppliedAndKeepsTheirOriginalText(): Unit = runBlocking {
         val prefs = c.settings.settings.first()
-        val db = androidx.room.Room.inMemoryDatabaseBuilder(c.appContext, com.androidharness.app.data.db.AppDatabase::class.java).build()
-        val repo = com.androidharness.app.data.MemoryRepository(db, c.settings)
+        val db = androidx.room.Room.inMemoryDatabaseBuilder(c.appContext, com.aikarrar.app.data.db.AppDatabase::class.java).build()
+        val repo = com.aikarrar.app.data.MemoryRepository(db, c.settings)
         val root = File(c.appContext.cacheDir, "memory-receipt-${System.nanoTime()}").apply { mkdirs() }
         try {
             c.settings.setMemoryEnabled(true)
@@ -956,7 +956,7 @@ class ChatExperienceDeviceTest {
             repo.update(saved, "A different preference.", MemoryCategory.PREFERENCE, MemoryScope.GLOBAL, null)
             assertEquals(saved.text, GenerationMetadata.decode(GenerationMetadata.encode(message.generation)).suppliedMemories.single().text)
             c.settings.setMemoryEnabled(false)
-            val absent = mutableListOf<com.androidharness.app.data.db.MemoryEntity>()
+            val absent = mutableListOf<com.aikarrar.app.data.db.MemoryEntity>()
             assertNull(repo.promptBlock(null, onUsed = { absent += it }))
             assertTrue(absent.isEmpty())
         } finally { c.settings.setMemoryEnabled(prefs.memoryEnabled); db.close(); root.deleteRecursively() }
@@ -1027,19 +1027,19 @@ class ChatExperienceDeviceTest {
         val show = mutableStateOf(false)
         val chosen = java.util.concurrent.atomic.AtomicReference<String?>(null)
         val projects = listOf(
-            com.androidharness.app.data.db.ProjectEntity("first", "My workspace", "APP", null, 0L),
-            com.androidharness.app.data.db.ProjectEntity("second", "Reading tracker with a longer workspace name", "APP", null, 0L),
+            com.aikarrar.app.data.db.ProjectEntity("first", "My workspace", "APP", null, 0L),
+            com.aikarrar.app.data.db.ProjectEntity("second", "Reading tracker with a longer workspace name", "APP", null, 0L),
         )
         ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
             scenario.onActivity { activity -> activity.setContent { HarnessTheme(themeMode = ThemeMode.DARK, dynamicColor = false) {
                 val density = LocalDensity.current
                 CompositionLocalProvider(LocalDensity provides Density(density.density, 1.5f)) {
                     Box(Modifier.fillMaxSize().statusBarsPadding().padding(16.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
-                        com.androidharness.app.ui.chat.components.ChatCodeHandoffCard(
+                        com.aikarrar.app.ui.chat.components.ChatCodeHandoffCard(
                             ChatExperience.CodeHandoffOffer("Build your reading tracker", "Create the screens and connect local storage."),
                             true, { show.value = true }, Modifier.widthIn(max = 320.dp))
                     }
-                    if (show.value) com.androidharness.app.ui.chat.components.ChatCodeHandoffSheet(projects, "first", true,
+                    if (show.value) com.aikarrar.app.ui.chat.components.ChatCodeHandoffSheet(projects, "first", true,
                         { show.value = false }, { chosen.set(it); show.value = false })
                 }
             } } }

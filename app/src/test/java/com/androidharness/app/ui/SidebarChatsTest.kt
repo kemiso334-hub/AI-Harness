@@ -1,8 +1,8 @@
-package com.androidharness.app.ui
+package com.aikarrar.app.ui
 
-import com.androidharness.app.agent.RunManager
-import com.androidharness.app.data.db.ProjectEntity
-import com.androidharness.app.data.db.SessionEntity
+import com.aikarrar.app.agent.RunManager
+import com.aikarrar.app.data.db.ProjectEntity
+import com.aikarrar.app.data.db.SessionEntity
 import org.junit.Assert.*
 import org.junit.Test
 

@@ -1,4 +1,4 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList

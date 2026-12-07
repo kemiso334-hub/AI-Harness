@@ -1,9 +1,9 @@
-package com.androidharness.app.tools.mcp
+package com.aikarrar.app.tools.mcp
 
 import android.content.ContextWrapper
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
+import com.aikarrar.app.HarnessApp
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test

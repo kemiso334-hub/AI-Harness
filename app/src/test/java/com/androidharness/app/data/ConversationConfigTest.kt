@@ -1,6 +1,6 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
-import com.androidharness.app.tools.*
+import com.aikarrar.app.tools.*
 import kotlinx.serialization.json.JsonObject
 import org.junit.Assert.*
 import org.junit.Test
@@ -31,16 +31,16 @@ class ConversationConfigTest {
     @Test fun legacySessionsKeepCodeAndMalformedPreferencesDoNotUnlockCodeTools() {
         assertEquals(ConversationKind.CODE, ConversationConfig.decode(null).kind)
         assertNull(ConversationConfig.decode(null).allowedTools)
-        assertEquals(com.androidharness.app.core.ChatExperience.tools, ConversationConfig.decode("broken").allowedTools)
-        assertEquals(com.androidharness.app.core.ChatExperience.tools, ConversationConfig.decode("{}").allowedTools)
-        assertEquals(com.androidharness.app.core.ChatExperience.tools, ConversationConfig.decode("{\"kind\":\"FUTURE\"}").allowedTools)
+        assertEquals(com.aikarrar.app.core.ChatExperience.tools, ConversationConfig.decode("broken").allowedTools)
+        assertEquals(com.aikarrar.app.core.ChatExperience.tools, ConversationConfig.decode("{}").allowedTools)
+        assertEquals(com.aikarrar.app.core.ChatExperience.tools, ConversationConfig.decode("{\"kind\":\"FUTURE\"}").allowedTools)
     }
 
     @Test fun legacyPreferencesStayReadableWhileChatToolsAreAlwaysAvailable() {
         val saved = ConversationConfig(ConversationKind.CHAT, toolsEnabled = true,
             selectedTools = setOf(ChatTool.WEB_SEARCH, ChatTool.ARTIFACTS), draftText = "An unsent idea")
         assertEquals(saved, ConversationConfig.decode(ConversationConfig.encode(saved)))
-        assertEquals(com.androidharness.app.core.ChatExperience.tools, saved.allowedTools)
+        assertEquals(com.aikarrar.app.core.ChatExperience.tools, saved.allowedTools)
         assertEquals(saved.allowedTools, saved.copy(toolsEnabled = false).allowedTools)
         assertEquals(saved.allowedTools, saved.copy(selectedTools = emptySet()).allowedTools)
         assertFalse(saved.allowedTools!!.any { it in setOf("shell", "read_file", "write_file", "task", "http_request", "create_artifact", "read_artifact") })

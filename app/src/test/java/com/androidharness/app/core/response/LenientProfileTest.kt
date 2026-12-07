@@ -1,4 +1,4 @@
-package com.androidharness.app.core.response
+package com.aikarrar.app.core.response
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -34,9 +34,9 @@ class LenientProfileTest {
 
     @Test fun imageUrlsWithParenthesesStayWhole() {
         val text = "![Poster](https://example.com/ramayana_(2026)-e7b8b3b0.jpg)"
-        val inventory = com.androidharness.app.tools.ChatImageInventory.from(listOf(
-            com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.ASSISTANT, text)))
+        val inventory = com.aikarrar.app.tools.ChatImageInventory.from(listOf(
+            com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.ASSISTANT, text)))
         assertEquals("https://example.com/ramayana_(2026)-e7b8b3b0.jpg",
-            (inventory.single() as com.androidharness.app.tools.ChatImageSource.Remote).url)
+            (inventory.single() as com.aikarrar.app.tools.ChatImageSource.Remote).url)
     }
 }

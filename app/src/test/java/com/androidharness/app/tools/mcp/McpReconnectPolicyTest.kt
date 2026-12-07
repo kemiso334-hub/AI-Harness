@@ -1,4 +1,4 @@
-package com.androidharness.app.tools.mcp
+package com.aikarrar.app.tools.mcp
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

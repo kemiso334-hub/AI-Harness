@@ -1,9 +1,9 @@
-package com.androidharness.app.core.response
+package com.aikarrar.app.core.response
 
-import com.androidharness.app.artifacts.ArtifactSandbox
-import com.androidharness.app.artifacts.ArtifactTheme
-import com.androidharness.app.artifacts.ChatArtifact
-import com.androidharness.app.core.ChatExperience
+import com.aikarrar.app.artifacts.ArtifactSandbox
+import com.aikarrar.app.artifacts.ArtifactTheme
+import com.aikarrar.app.artifacts.ChatArtifact
+import com.aikarrar.app.core.ChatExperience
 import org.junit.Assert.*
 import org.junit.Test
 

@@ -1,6 +1,6 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.core.StorageAccessReceipt
+import com.aikarrar.app.core.StorageAccessReceipt
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -11,7 +11,7 @@ import org.junit.Assert.fail
 import org.junit.Test
 
 class StorageAccessToolTest {
-    private val ctx = ToolContext(com.androidharness.app.workspace.FileFs(java.io.File(System.getProperty("java.io.tmpdir"))))
+    private val ctx = ToolContext(com.aikarrar.app.workspace.FileFs(java.io.File(System.getProperty("java.io.tmpdir"))))
 
     @Test fun `shows a card with the reason and path when access is missing`() = runBlocking {
         val result = StorageAccessTool { false }.execute(buildJsonObject {

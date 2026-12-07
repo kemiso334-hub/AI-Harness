@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
@@ -11,14 +11,14 @@ import androidx.compose.ui.Modifier
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.llm.RequestOptions
-import com.androidharness.app.llm.HarnessProvider
-import com.androidharness.app.local.LocalModelCatalog
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.llm.RequestOptions
+import com.aikarrar.app.llm.HarnessProvider
+import com.aikarrar.app.local.LocalModelCatalog
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -109,7 +109,7 @@ class LocalModelContextDeviceTest {
                     permissionMode = { PermissionMode.CONFIRM_ALL }, sessionAllowedTools = mutableSetOf(),
                     workspace = workspace, options = RequestOptions(thinking = ThinkingLevel.OFF, maxOutputTokens = 32),
                     maxContextTokens = 64, mode = AgentMode.ACT,
-                    conversation = com.androidharness.app.data.ConversationConfig(com.androidharness.app.data.ConversationKind.CHAT),
+                    conversation = com.aikarrar.app.data.ConversationConfig(com.aikarrar.app.data.ConversationKind.CHAT),
                     pinnedInstructions = "These project instructions should never reach plain chat. ".repeat(1000)
                 ).collect { events += it }
             }

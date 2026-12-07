@@ -1,7 +1,7 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
-import com.androidharness.app.agent.AgentEngine
-import com.androidharness.app.core.Role
+import com.aikarrar.app.agent.AgentEngine
+import com.aikarrar.app.core.Role
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

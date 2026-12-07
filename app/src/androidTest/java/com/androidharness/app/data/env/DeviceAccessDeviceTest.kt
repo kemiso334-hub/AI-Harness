@@ -1,8 +1,8 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
+import com.aikarrar.app.HarnessApp
 import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.*
@@ -26,11 +26,11 @@ class DeviceAccessDeviceTest {
             val router = ShellTierRouter(context, manager, env, access)
             val uid = raw(manager, "id -u").output.trim().toInt()
             val result = access.traceTool("fixture", "fixture-chat", requireShizuku = true) {
-                com.androidharness.app.tools.ShellTool(env, router).execute(
+                com.aikarrar.app.tools.ShellTool(env, router).execute(
                     kotlinx.serialization.json.buildJsonObject {
                         put("command", kotlinx.serialization.json.JsonPrimitive("id -u; command -v cmd; cmd package path android"))
                         put("access", kotlinx.serialization.json.JsonPrimitive("shizuku"))
-                    }, com.androidharness.app.tools.ToolContext(com.androidharness.app.workspace.FileFs(directory), sessionId = "fixture-chat"))
+                    }, com.aikarrar.app.tools.ToolContext(com.aikarrar.app.workspace.FileFs(directory), sessionId = "fixture-chat"))
             }
             assertTrue(result.output, result.ok)
             assertTrue(result.output, result.output.contains("package:"))
@@ -154,7 +154,7 @@ class DeviceAccessDeviceTest {
                                     result(actual.exitCode).copy(rawOutput = actual.output)
                                 },
                             )
-                            com.androidharness.app.tools.ToolResult(executed.exitCode == 0, executed.rawOutput)
+                            com.aikarrar.app.tools.ToolResult(executed.exitCode == 0, executed.rawOutput)
                         }
                         assertTrue(tool.ok)
                         assertEquals("0", tool.output.trim())
@@ -202,14 +202,14 @@ class DeviceAccessDeviceTest {
                     val result = ShellTierRouter(context, manager, env, access).run("id -u; printf root-stderr >&2; exit 23", File("/"), 10_000, 4_000)
                     assertEquals(23, result.exitCode)
                     assertEquals("root-stderr", result.rawStderr)
-                    com.androidharness.app.tools.ToolResult(true, result.rawOutput)
+                    com.aikarrar.app.tools.ToolResult(true, result.rawOutput)
                 }
                 assertEquals("0", tool.output.trim())
                 assertEquals("Shizuku", tool.execution.single().label)
-                val terminal = com.androidharness.app.data.TerminalManager(context, env, manager,
+                val terminal = com.aikarrar.app.data.TerminalManager(context, env, manager,
                     (context.applicationContext as HarnessApp).container.runManager, ShellTierRouter(context, manager, env, access))
                 try {
-                    terminal.send("id -u", com.androidharness.app.workspace.FileFs(context.cacheDir))
+                    terminal.send("id -u", com.aikarrar.app.workspace.FileFs(context.cacheDir))
                     val terminalResult = withTimeout(15_000) { terminal.state.first { !it.busy && it.lastCommand == "id -u" && it.backendLabel == "Shizuku" } }
                     assertEquals(0, terminalResult.lastExitCode)
                 } finally { terminal.stopTerminal() }

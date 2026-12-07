@@ -1,9 +1,9 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.ImageData
-import com.androidharness.app.core.Role
-import com.androidharness.app.core.ToolCallData
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.ImageData
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.core.ToolCallData
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive

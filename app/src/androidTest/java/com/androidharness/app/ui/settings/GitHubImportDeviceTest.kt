@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.graphics.Bitmap
 import android.os.Bundle
@@ -13,14 +13,14 @@ import androidx.compose.ui.Modifier
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.data.ThemeMode
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.github.GitHubImportPicker
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.ui.theme.LocalHarnessGlassScene
-import com.androidharness.app.ui.theme.recordHarnessGlassScene
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.data.ThemeMode
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.github.GitHubImportPicker
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.ui.theme.LocalHarnessGlassScene
+import com.aikarrar.app.ui.theme.recordHarnessGlassScene
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
@@ -114,9 +114,9 @@ class GitHubImportDeviceTest {
         val original = container.workspace.currentProjectOnce()
         val previousSession = settings.lastActiveSessionId?.let { container.sessions.session(it) }
         val existingIds = container.workspace.projects.first().map { it.id }.toSet()
-        var imported: com.androidharness.app.data.db.ProjectEntity? = null
+        var imported: com.aikarrar.app.data.db.ProjectEntity? = null
         var cloneRoot: File? = null
-        fun isFixture(project: com.androidharness.app.data.db.ProjectEntity): Boolean =
+        fun isFixture(project: com.aikarrar.app.data.db.ProjectEntity): Boolean =
             project.id !in existingIds && project.name == "Hello-World"
         try {
             container.settings.setOnboardingDone(true)
@@ -125,9 +125,9 @@ class GitHubImportDeviceTest {
                     host.window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     host.setContent {
                     HarnessTheme(themeMode = ThemeMode.DARK, dynamicColor = false, glassEnabled = true, liquidGlass = true) {
-                        com.androidharness.app.ui.AppNav(container)
+                        com.aikarrar.app.ui.AppNav(container)
                         var open by remember { mutableStateOf(true) }
-                        if (open) com.androidharness.app.ui.github.GitHubImportDialog(container,
+                        if (open) com.aikarrar.app.ui.github.GitHubImportDialog(container,
                             onDismiss = { open = false }, activateWorkspace = false)
                     }
                 } }

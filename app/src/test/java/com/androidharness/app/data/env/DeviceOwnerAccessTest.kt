@@ -1,4 +1,4 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
 import kotlinx.coroutines.*
 import org.junit.Assert.*
@@ -104,7 +104,7 @@ class DeviceOwnerAccessTest {
         assertTrue(api.process.destroyed)
     }
     @Test fun commandGrantsStaySpecificToTheOwnerTransportAndCommand() {
-        val policy = com.androidharness.app.tools.ShellPolicy
+        val policy = com.aikarrar.app.tools.ShellPolicy
         val key = policy.grantKey("device_owner_shell", "id -u")
         assertTrue(policy.isGranted("device_owner_shell", "id -u", setOf(key)))
         assertFalse(policy.isGranted("device_owner_shell", "rm file", setOf(key)))

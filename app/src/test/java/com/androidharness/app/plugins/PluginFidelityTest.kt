@@ -1,14 +1,14 @@
-package com.androidharness.app.plugins
+package com.aikarrar.app.plugins
 
-import com.androidharness.app.config.ConfigCommandHook
-import com.androidharness.app.config.ConfigPlugin
-import com.androidharness.app.config.HarnessConfigLoader
-import com.androidharness.app.config.HookEvents
-import com.androidharness.app.config.PluginHooks
-import com.androidharness.app.skills.CommandTemplate
-import com.androidharness.app.skills.SkillParser
-import com.androidharness.app.skills.SkillStore
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.config.ConfigCommandHook
+import com.aikarrar.app.config.ConfigPlugin
+import com.aikarrar.app.config.HarnessConfigLoader
+import com.aikarrar.app.config.HookEvents
+import com.aikarrar.app.config.PluginHooks
+import com.aikarrar.app.skills.CommandTemplate
+import com.aikarrar.app.skills.SkillParser
+import com.aikarrar.app.skills.SkillStore
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Rule
@@ -170,11 +170,11 @@ class PluginFidelityTest {
 
     @Test fun `a plugin agent tool list limits its tools`() {
         val listed = setOf("Read", "Grep", "mcp__github__create_issue")
-        assertTrue(com.androidharness.app.config.ConfigToolPolicy.listed(listed, "read_file"))
-        assertTrue(com.androidharness.app.config.ConfigToolPolicy.listed(listed, "grep"))
-        assertTrue(com.androidharness.app.config.ConfigToolPolicy.listed(listed, "mcp__kit_ab12_github__create_issue"))
-        assertFalse(com.androidharness.app.config.ConfigToolPolicy.listed(listed, "shell"))
-        assertFalse(com.androidharness.app.config.ConfigToolPolicy.listed(listed, "write_file"))
+        assertTrue(com.aikarrar.app.config.ConfigToolPolicy.listed(listed, "read_file"))
+        assertTrue(com.aikarrar.app.config.ConfigToolPolicy.listed(listed, "grep"))
+        assertTrue(com.aikarrar.app.config.ConfigToolPolicy.listed(listed, "mcp__kit_ab12_github__create_issue"))
+        assertFalse(com.aikarrar.app.config.ConfigToolPolicy.listed(listed, "shell"))
+        assertFalse(com.aikarrar.app.config.ConfigToolPolicy.listed(listed, "write_file"))
     }
 }
 

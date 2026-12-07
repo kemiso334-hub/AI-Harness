@@ -1,7 +1,7 @@
-package com.androidharness.app.core.response
+package com.aikarrar.app.core.response
 
-import com.androidharness.app.artifacts.ArtifactSandbox
-import com.androidharness.app.artifacts.ChatArtifact
+import com.aikarrar.app.artifacts.ArtifactSandbox
+import com.aikarrar.app.artifacts.ChatArtifact
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -87,10 +87,10 @@ class RichResponseTest {
     }
     @Test fun `editing an artifact prompt still preserves its exact selected revision`() {
         val artifact = ChatArtifact.create("A concept", "<p>Old workflow</p>")
-        val ref = com.androidharness.app.artifacts.ArtifactAttachment.from(artifact)
-        val source = com.androidharness.app.artifacts.ArtifactAttachment.attach("Revise it", ref)
+        val ref = com.aikarrar.app.artifacts.ArtifactAttachment.from(artifact)
+        val source = com.aikarrar.app.artifacts.ArtifactAttachment.attach("Revise it", ref)
         val edited = UserMessageContent.edit("Make it compact", source)
-        assertEquals(ref, com.androidharness.app.artifacts.ArtifactAttachment.fromPrompt(edited))
+        assertEquals(ref, com.aikarrar.app.artifacts.ArtifactAttachment.fromPrompt(edited))
         assertEquals("Make it compact", UserMessageContent.visibleText(edited))
     }
     @Test fun `legacy link probing only sees prose outside response components`() {

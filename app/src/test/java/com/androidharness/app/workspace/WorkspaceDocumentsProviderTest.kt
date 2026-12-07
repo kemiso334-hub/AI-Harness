@@ -1,4 +1,4 @@
-package com.androidharness.app.workspace
+package com.aikarrar.app.workspace
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows

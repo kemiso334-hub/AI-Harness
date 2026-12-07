@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.common
+package com.aikarrar.app.ui.common
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -9,9 +9,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.data.env.ShizukuState
-import com.androidharness.app.data.env.shizukuWarningController
-import com.androidharness.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.data.env.ShizukuState
+import com.aikarrar.app.data.env.shizukuWarningController
+import com.aikarrar.app.ui.chat.ChatListTestActivity
 import java.io.File
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -1,4 +1,4 @@
-package com.androidharness.app.plugins;
+package com.aikarrar.app.plugins;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;

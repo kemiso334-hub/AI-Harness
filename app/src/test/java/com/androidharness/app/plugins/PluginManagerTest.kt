@@ -1,7 +1,7 @@
-package com.androidharness.app.plugins
+package com.aikarrar.app.plugins
 
-import com.androidharness.app.config.*
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.config.*
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.serialization.json.*
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream

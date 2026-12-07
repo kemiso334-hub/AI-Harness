@@ -1,4 +1,4 @@
-package com.androidharness.app.data.env
+package com.aikarrar.app.data.env
 
 import android.Manifest
 import org.junit.Assert.assertArrayEquals

@@ -1,4 +1,4 @@
-package com.androidharness.app.browser
+package com.aikarrar.app.browser
 
 import android.graphics.BitmapFactory
 import android.graphics.Color
@@ -9,8 +9,8 @@ import android.webkit.WebViewClient
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.data.ImageStore
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.data.ImageStore
+import com.aikarrar.app.workspace.FileFs
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
@@ -126,8 +126,8 @@ class BrowserControllerAttachedDeviceTest {
                 red.toDouble() / pixels.size > 0.33,
             )
             scenario.onActivity { it.container.visibility = android.view.View.GONE }
-            val hidden = com.androidharness.app.tools.BrowserScreenshotTool(controller).execute(
-                kotlinx.serialization.json.JsonObject(emptyMap()), com.androidharness.app.tools.ToolContext(fs))
+            val hidden = com.aikarrar.app.tools.BrowserScreenshotTool(controller).execute(
+                kotlinx.serialization.json.JsonObject(emptyMap()), com.aikarrar.app.tools.ToolContext(fs))
             assertTrue("Background capture must be an explicit failure: ${hidden.output}", !hidden.ok)
             assertTrue(hidden.output, hidden.output.contains("background"))
             scenario.onActivity { it.container.visibility = android.view.View.VISIBLE }

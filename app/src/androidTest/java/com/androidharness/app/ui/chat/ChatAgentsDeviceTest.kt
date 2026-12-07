@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -13,11 +13,11 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.data.*
-import com.androidharness.app.ui.chat.components.ChatAgentEditor
-import com.androidharness.app.ui.chat.components.ChatAgentsSheet
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.data.*
+import com.aikarrar.app.ui.chat.components.ChatAgentEditor
+import com.aikarrar.app.ui.chat.components.ChatAgentsSheet
+import com.aikarrar.app.ui.theme.HarnessTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
@@ -168,47 +168,47 @@ class ChatAgentsDeviceTest {
         val id = c.startChatAgent(agent)
         val root = File(c.appContext.cacheDir, "agent-engine-${System.nanoTime()}").apply { mkdirs() }
         var codeExecuted = false
-        val forbidden = object : com.androidharness.app.tools.Tool {
+        val forbidden = object : com.aikarrar.app.tools.Tool {
             override val name = "shell"
             override val description = "Forbidden code tool"
-            override val parametersSchema = com.androidharness.app.tools.Schema.obj(emptyMap())
+            override val parametersSchema = com.aikarrar.app.tools.Schema.obj(emptyMap())
             override val isReadOnly = false
-            override suspend fun execute(args: kotlinx.serialization.json.JsonObject, ctx: com.androidharness.app.tools.ToolContext): com.androidharness.app.tools.ToolResult {
+            override suspend fun execute(args: kotlinx.serialization.json.JsonObject, ctx: com.aikarrar.app.tools.ToolContext): com.aikarrar.app.tools.ToolResult {
                 codeExecuted = true
-                return com.androidharness.app.tools.ToolResult(true, "should not run")
+                return com.aikarrar.app.tools.ToolResult(true, "should not run")
             }
         }
         var round = 0
-        val provider = object : com.androidharness.app.llm.LlmProvider {
-            override fun streamChat(config: com.androidharness.app.llm.ProviderConfig, apiKey: String, systemPrompt: String,
-                messages: List<com.androidharness.app.core.ChatMessage>, tools: List<com.androidharness.app.llm.ToolSchema>,
-                options: com.androidharness.app.llm.RequestOptions) = kotlinx.coroutines.flow.flow {
+        val provider = object : com.aikarrar.app.llm.LlmProvider {
+            override fun streamChat(config: com.aikarrar.app.llm.ProviderConfig, apiKey: String, systemPrompt: String,
+                messages: List<com.aikarrar.app.core.ChatMessage>, tools: List<com.aikarrar.app.llm.ToolSchema>,
+                options: com.aikarrar.app.llm.RequestOptions) = kotlinx.coroutines.flow.flow {
                 assertTrue(systemPrompt.contains("Patient and precise"))
                 assertTrue(systemPrompt.contains("Explain orbital motion"))
                 assertTrue(tools.any { it.name == "search_agent_knowledge" })
                 assertTrue(tools.any { it.name == "skill_view" })
                 assertFalse(tools.any { it.name in setOf("shell", "web_search", "remember", "recall") })
                 if (round++ == 0) {
-                    emit(com.androidharness.app.llm.StreamEvent.ToolCallReady(com.androidharness.app.core.ToolCallData("knowledge", "search_agent_knowledge", "{\"query\":\"Moon\"}")))
-                    emit(com.androidharness.app.llm.StreamEvent.ToolCallReady(com.androidharness.app.core.ToolCallData("skill", "skill_view", "{\"name\":\"explain\"}")))
-                    emit(com.androidharness.app.llm.StreamEvent.ToolCallReady(com.androidharness.app.core.ToolCallData("denied", "shell", "{}")))
-                    emit(com.androidharness.app.llm.StreamEvent.Done("tool_calls"))
+                    emit(com.aikarrar.app.llm.StreamEvent.ToolCallReady(com.aikarrar.app.core.ToolCallData("knowledge", "search_agent_knowledge", "{\"query\":\"Moon\"}")))
+                    emit(com.aikarrar.app.llm.StreamEvent.ToolCallReady(com.aikarrar.app.core.ToolCallData("skill", "skill_view", "{\"name\":\"explain\"}")))
+                    emit(com.aikarrar.app.llm.StreamEvent.ToolCallReady(com.aikarrar.app.core.ToolCallData("denied", "shell", "{}")))
+                    emit(com.aikarrar.app.llm.StreamEvent.Done("tool_calls"))
                 } else {
-                    assertTrue(messages.any { it.role == com.androidharness.app.core.Role.TOOL && it.text.contains("Moon orbits Earth") })
-                    assertTrue(messages.any { it.role == com.androidharness.app.core.Role.TOOL && it.text.contains("Start with a small example") })
-                    assertTrue(messages.any { it.role == com.androidharness.app.core.Role.TOOL && it.isError && it.toolName == "shell" })
-                    emit(com.androidharness.app.llm.StreamEvent.TextDelta("Explained from orbit.md."))
-                    emit(com.androidharness.app.llm.StreamEvent.Done("stop"))
+                    assertTrue(messages.any { it.role == com.aikarrar.app.core.Role.TOOL && it.text.contains("Moon orbits Earth") })
+                    assertTrue(messages.any { it.role == com.aikarrar.app.core.Role.TOOL && it.text.contains("Start with a small example") })
+                    assertTrue(messages.any { it.role == com.aikarrar.app.core.Role.TOOL && it.isError && it.toolName == "shell" })
+                    emit(com.aikarrar.app.llm.StreamEvent.TextDelta("Explained from orbit.md."))
+                    emit(com.aikarrar.app.llm.StreamEvent.Done("stop"))
                 }
             }
         }
         try {
-            val engine = com.androidharness.app.agent.AgentEngine({ provider }, com.androidharness.app.tools.ToolRegistry(listOf(forbidden)),
+            val engine = com.aikarrar.app.agent.AgentEngine({ provider }, com.aikarrar.app.tools.ToolRegistry(listOf(forbidden)),
                 c.checkpoints, c.images, c.linuxEnv, c.shizuku, c.skills)
-            engine.run(id, "agent-fixture", com.androidharness.app.llm.ProviderConfig("fixture", "Fixture", com.androidharness.app.llm.ProviderType.OPENAI_COMPAT,
-                "https://example.com", "fixture"), "", listOf(com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.USER, "Explain the Moon")),
-                { com.androidharness.app.agent.PermissionMode.FULL_ACCESS }, mutableSetOf(), com.androidharness.app.workspace.FileFs(root),
-                com.androidharness.app.llm.RequestOptions(), 32_000, com.androidharness.app.agent.AgentMode.ACT, conversation = conversation).toList()
+            engine.run(id, "agent-fixture", com.aikarrar.app.llm.ProviderConfig("fixture", "Fixture", com.aikarrar.app.llm.ProviderType.OPENAI_COMPAT,
+                "https://example.com", "fixture"), "", listOf(com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.USER, "Explain the Moon")),
+                { com.aikarrar.app.agent.PermissionMode.FULL_ACCESS }, mutableSetOf(), com.aikarrar.app.workspace.FileFs(root),
+                com.aikarrar.app.llm.RequestOptions(), 32_000, com.aikarrar.app.agent.AgentMode.ACT, conversation = conversation).toList()
             assertEquals(2, round)
             assertFalse(codeExecuted)
         } finally {
@@ -230,7 +230,7 @@ class ChatAgentsDeviceTest {
         try {
             val db = helper.writableDatabase
             db.execSQL("INSERT INTO memories VALUES ('legacy', 'Keep this exact text', 'CHAT')")
-            com.androidharness.app.data.db.AppDatabase.MIGRATION_23_24.migrate(db)
+            com.aikarrar.app.data.db.AppDatabase.MIGRATION_23_24.migrate(db)
             db.query("SELECT text, section, agentId FROM memories WHERE id = 'legacy'").use { row ->
                 assertTrue(row.moveToFirst()); assertEquals("Keep this exact text", row.getString(0))
                 assertEquals("CHAT", row.getString(1)); assertTrue(row.isNull(2))
@@ -323,7 +323,7 @@ class ChatAgentsDeviceTest {
                 while (current.value == session && SystemClock.uptimeMillis() < createdDeadline) SystemClock.sleep(100)
                 assertNotEquals("Creating an agent opens its conversation", session, current.value)
                 assertNull(find { it.text?.toString() == "Set a chat agent" })
-                c.sessions.addMessage(current.value, com.androidharness.app.core.ChatMessage(com.androidharness.app.core.Role.USER, "First sent message"), "chooser-turn")
+                c.sessions.addMessage(current.value, com.aikarrar.app.core.ChatMessage(com.aikarrar.app.core.Role.USER, "First sent message"), "chooser-turn")
                 awaitText("First sent message")
                 instrumentation.waitForIdleSync(); SystemClock.sleep(300)
                 assertNull(find { it.text?.toString() == "Personalized" })
@@ -339,10 +339,10 @@ class ChatAgentsDeviceTest {
 
     @Test fun agentEditorOnlyShowsTheSelectedModelsExistingThinkingAndKeepsCustomChoice(): Unit = runBlocking {
         val original = c.settings.settings.first()
-        val provider = c.providers.add("Agent reasoning fixture", com.androidharness.app.llm.ProviderType.OPENAI_COMPAT,
+        val provider = c.providers.add("Agent reasoning fixture", com.aikarrar.app.llm.ProviderType.OPENAI_COMPAT,
             "https://example.com/v1", "agent-reasoning-fixture", "")
         val config = provider.copy(model = "agent-reasoning-fixture")
-        val key = com.androidharness.app.agent.CustomReasoning.key(config)
+        val key = com.aikarrar.app.agent.CustomReasoning.key(config)
         val initial = ChatAgentProfile(name = "Thinking fixture", model = ChatModelChoice(config.id, config.model),
             customThinkingLevels = mapOf(key to "quiet"))
         try {
@@ -355,7 +355,7 @@ class ChatAgentsDeviceTest {
                 assertNull(find { it.text?.toString() == "Thinking" })
                 assertNull(find { it.text?.toString() == "Minimal" })
             }
-            c.settings.setReasoningConfig(key, com.androidharness.app.agent.CustomReasoningConfig(listOf("Quiet", "Focused"),
+            c.settings.setReasoningConfig(key, com.aikarrar.app.agent.CustomReasoningConfig(listOf("Quiet", "Focused"),
                 "{\"reasoning_effort\": level}"))
             ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
                 var saved = false

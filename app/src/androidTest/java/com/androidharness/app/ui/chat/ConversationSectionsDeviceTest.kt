@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Rect
 import android.os.SystemClock
@@ -14,15 +14,15 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.agent.*
-import com.androidharness.app.core.*
-import com.androidharness.app.data.*
-import com.androidharness.app.llm.*
-import com.androidharness.app.tools.*
-import com.androidharness.app.ui.AppNav
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.agent.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.data.*
+import com.aikarrar.app.llm.*
+import com.aikarrar.app.tools.*
+import com.aikarrar.app.ui.AppNav
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonObject
@@ -80,7 +80,7 @@ class ConversationSectionsDeviceTest {
                 if (policy.isChat) {
                     assertEquals(listOf("web_search", "zoom_chat_image"), advertised)
                     assertEquals(listOf("web_search"), executed)
-                    assertTrue(prompt.startsWith(com.androidharness.app.core.ChatExperience.SYSTEM_PROMPT))
+                    assertTrue(prompt.startsWith(com.aikarrar.app.core.ChatExperience.SYSTEM_PROMPT))
                     assertTrue(prompt.contains("Current local date: ${java.time.LocalDate.now()}"))
                     assertFalse(prompt.contains(root.absolutePath))
                     assertTrue(events.filterIsInstance<AgentEvent.ToolMessageCommitted>().any {
@@ -146,7 +146,7 @@ class ConversationSectionsDeviceTest {
                     activity.setContent { HarnessTheme(themeMode = theme.value, dynamicColor = false) {
                         val density = LocalDensity.current
                         CompositionLocalProvider(LocalDensity provides Density(density.density, scale.value),
-                            com.androidharness.app.ui.LocalDesktopLayout provides desktop.value) {
+                            com.aikarrar.app.ui.LocalDesktopLayout provides desktop.value) {
                             Box(Modifier.width(if (desktop.value) 1000.dp else 320.dp).fillMaxHeight()) {
                                 val vm = if (section.value == ConversationKind.CODE) a else b
                                 current.set(vm)
@@ -190,10 +190,10 @@ class ConversationSectionsDeviceTest {
         val before = c.sessions.sessions.first().map { it.id }.toSet()
         val project = c.workspace.currentProjectOnce()
         val chat = c.sessions.createSession("Navigation Chat fixture", project.id, ConversationConfig(ConversationKind.CHAT))
-        c.settings.setStartScreen(com.androidharness.app.data.StartScreen.CODE)
+        c.settings.setStartScreen(com.aikarrar.app.data.StartScreen.CODE)
         c.settings.setOnboardingDone(true)
         c.settings.setResumeLastChat(true)
-        c.settings.setChatStart(com.androidharness.app.data.ChatStartMode.NEW_CHAT)
+        c.settings.setChatStart(com.aikarrar.app.data.ChatStartMode.NEW_CHAT)
         c.settings.setWorkspaceLayout(WorkspaceLayoutMode.PHONE)
         c.settings.setLastActiveSessionId(chat)
         try {
@@ -262,7 +262,7 @@ class ConversationSectionsDeviceTest {
         c.settings.setOnboardingDone(true)
         c.settings.setStartScreen(StartScreen.CODE)
         c.settings.setResumeLastChat(true)
-        c.settings.setChatStart(com.androidharness.app.data.ChatStartMode.NEW_CHAT)
+        c.settings.setChatStart(com.aikarrar.app.data.ChatStartMode.NEW_CHAT)
         c.settings.setWorkspaceLayout(WorkspaceLayoutMode.DESKTOP)
         c.settings.setLastActiveSessionId(chat)
         try {
@@ -314,7 +314,7 @@ class ConversationSectionsDeviceTest {
             androidx.sqlite.db.SupportSQLiteOpenHelper.Configuration.builder(c.appContext).name(name).callback(callback).build())
         try {
             val db = helper.writableDatabase
-            com.androidharness.app.data.db.AppDatabase.MIGRATION_19_20.migrate(db)
+            com.aikarrar.app.data.db.AppDatabase.MIGRATION_19_20.migrate(db)
             db.query("SELECT title, conversationJson FROM sessions WHERE id = 'legacy'").use {
                 assertTrue(it.moveToFirst()); assertEquals("Original title", it.getString(0))
                 assertTrue(it.isNull(1)); assertEquals(ConversationKind.CODE, ConversationConfig.decode(null).kind)

@@ -1,7 +1,7 @@
-package com.androidharness.app.local
+package com.aikarrar.app.local
 
-import com.androidharness.app.core.*
-import com.androidharness.app.llm.*
+import com.aikarrar.app.core.*
+import com.aikarrar.app.llm.*
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Test
@@ -30,11 +30,11 @@ class LocalChatCodecTest {
     }
 
     @Test fun `existing settings default to plain local chat and opt in survives serialization`() {
-        val oldSettings = Json.decodeFromString<com.androidharness.app.data.AppSettings>("{}")
+        val oldSettings = Json.decodeFromString<com.aikarrar.app.data.AppSettings>("{}")
         assertFalse(oldSettings.localModelAgentContext)
         val optedIn = oldSettings.copy(localModelAgentContext = true)
-        assertTrue(Json.decodeFromString<com.androidharness.app.data.AppSettings>(
-            Json.encodeToString(com.androidharness.app.data.AppSettings.serializer(), optedIn)).localModelAgentContext)
+        assertTrue(Json.decodeFromString<com.aikarrar.app.data.AppSettings>(
+            Json.encodeToString(com.aikarrar.app.data.AppSettings.serializer(), optedIn)).localModelAgentContext)
     }
 
     @Test fun `local requests preserve tool calls results and image order`() {

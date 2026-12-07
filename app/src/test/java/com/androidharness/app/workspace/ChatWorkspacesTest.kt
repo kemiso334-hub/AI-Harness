@@ -1,9 +1,9 @@
-package com.androidharness.app.workspace
+package com.aikarrar.app.workspace
 
-import com.androidharness.app.data.CheckpointStore
-import com.androidharness.app.data.db.CheckpointEntity
-import com.androidharness.app.data.db.HarnessDao
-import com.androidharness.app.tools.*
+import com.aikarrar.app.data.CheckpointStore
+import com.aikarrar.app.data.db.CheckpointEntity
+import com.aikarrar.app.data.db.HarnessDao
+import com.aikarrar.app.tools.*
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
@@ -40,17 +40,17 @@ class ChatWorkspacesTest {
 
     @Test fun `chat backup and tool metadata retain workspace identity while old data stays readable`() {
         val selection = ChatWorkspaceSelection("a", listOf(ChatWorkspaceGrant("a", true), ChatWorkspaceGrant("b")))
-        val session = com.androidharness.app.data.BackupSession("chat", "Projects", 1, 2, projectId = "a",
+        val session = com.aikarrar.app.data.BackupSession("chat", "Projects", 1, 2, projectId = "a",
             workspaceSelectionJson = ChatWorkspaceSelection.encode(selection))
-        val file = com.androidharness.app.data.ChatBackupFile(sessions = listOf(session))
-        val restored = com.androidharness.app.data.ChatBackupCodec.decode(com.androidharness.app.data.ChatBackupCodec.encode(file))
+        val file = com.aikarrar.app.data.ChatBackupFile(sessions = listOf(session))
+        val restored = com.aikarrar.app.data.ChatBackupCodec.decode(com.aikarrar.app.data.ChatBackupCodec.encode(file))
         assertEquals(selection, ChatWorkspaceSelection.decode(restored.sessions.single().workspaceSelectionJson!!))
-        val call = com.androidharness.app.core.ToolCallData("id", "read_file", "{}", workspaceId = "b", workspaceName = "Beta")
-        val encoded = Json.encodeToString(com.androidharness.app.core.ToolCallData.serializer(), call)
-        val decoded = Json.decodeFromString(com.androidharness.app.core.ToolCallData.serializer(), encoded)
+        val call = com.aikarrar.app.core.ToolCallData("id", "read_file", "{}", workspaceId = "b", workspaceName = "Beta")
+        val encoded = Json.encodeToString(com.aikarrar.app.core.ToolCallData.serializer(), call)
+        val decoded = Json.decodeFromString(com.aikarrar.app.core.ToolCallData.serializer(), encoded)
         assertEquals(call, decoded)
-        assertTrue(com.androidharness.app.agent.toolPresentation(decoded).title.startsWith("Beta ·"))
-        assertNull(Json.decodeFromString(com.androidharness.app.core.ToolCallData.serializer(), """{"id":"old","name":"read_file","argumentsJson":"{}"}""").workspaceId)
+        assertTrue(com.aikarrar.app.agent.toolPresentation(decoded).title.startsWith("Beta ·"))
+        assertNull(Json.decodeFromString(com.aikarrar.app.core.ToolCallData.serializer(), """{"id":"old","name":"read_file","argumentsJson":"{}"}""").workspaceId)
     }
 
     @Test fun `same named files stay separate and normal paths use the primary`() {

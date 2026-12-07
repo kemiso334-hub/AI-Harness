@@ -1,8 +1,8 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.data.env.PackageIndex
-import com.androidharness.app.data.env.PkgMeta
-import com.androidharness.app.workspace.WorkspaceFs
+import com.aikarrar.app.data.env.PackageIndex
+import com.aikarrar.app.data.env.PkgMeta
+import com.aikarrar.app.workspace.WorkspaceFs
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
@@ -18,12 +18,12 @@ class PkgToolsTest {
 
     @Test fun `install progress is forwarded to its tool context and failure cannot report success`() = runBlocking {
         val workspace = createMockWorkspace()
-        val received = mutableListOf<com.androidharness.app.data.env.PackageInstallStatus>()
+        val received = mutableListOf<com.aikarrar.app.data.env.PackageInstallStatus>()
         val context = ToolContext(workspace, onPackageProgress = { received += it })
         val tool = PkgInstallTool({ true }, { emptyList() }, {}, installWithProgress = { names, owner, progress ->
             assertEquals(workspace.displayPath, owner)
-            progress(com.androidharness.app.data.env.PackageInstallStatus(names,
-                com.androidharness.app.data.env.PackageInstallPhase.VERIFYING, currentPackage = "ffmpeg"))
+            progress(com.aikarrar.app.data.env.PackageInstallStatus(names,
+                com.aikarrar.app.data.env.PackageInstallPhase.VERIFYING, currentPackage = "ffmpeg"))
             error("Checksum mismatch")
         })
         val result = tool.execute(buildJsonObject { put("packages", buildJsonArray { add(kotlinx.serialization.json.JsonPrimitive("ffmpeg")) }) }, context)
@@ -257,6 +257,6 @@ Description: Fast search tool that respects your gitignore
     private fun createMockWorkspace(): WorkspaceFs {
         val tempDir = File.createTempFile("harness-test", "").apply { delete(); mkdirs() }
         tempDir.deleteOnExit()
-        return com.androidharness.app.workspace.FileFs(tempDir)
+        return com.aikarrar.app.workspace.FileFs(tempDir)
     }
 }

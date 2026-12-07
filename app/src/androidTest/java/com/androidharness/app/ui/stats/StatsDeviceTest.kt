@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.stats
+package com.aikarrar.app.ui.stats
 
 import android.content.Intent
 import android.graphics.Bitmap
@@ -9,12 +9,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.data.SessionRepository
-import com.androidharness.app.data.db.AppDatabase
-import com.androidharness.app.data.db.SessionEntity
-import com.androidharness.app.data.db.UsageEventEntity
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.data.SessionRepository
+import com.aikarrar.app.data.db.AppDatabase
+import com.aikarrar.app.data.db.SessionEntity
+import com.aikarrar.app.data.db.UsageEventEntity
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId

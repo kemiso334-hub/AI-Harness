@@ -1,4 +1,4 @@
-package com.androidharness.app.local
+package com.aikarrar.app.local
 
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
@@ -10,9 +10,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.MainActivity
-import com.androidharness.app.ui.settings.LocalModelCard
-import com.androidharness.app.ui.settings.LocalBenchmarkScreen
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.ui.settings.LocalModelCard
+import com.aikarrar.app.ui.settings.LocalBenchmarkScreen
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.jsonObject
@@ -181,7 +181,7 @@ class LocalStopUnloadDeviceTest {
                 assertTrue("Stopping a benchmark must be reported", updates.last().stopped)
                 assertFalse("Stopped benchmark must release the model", LocalNative.isModelCached(target.absolutePath.toByteArray()))
             }
-            val settings = com.androidharness.app.data.SettingsRepository(context)
+            val settings = com.aikarrar.app.data.SettingsRepository(context)
             android.util.Log.i("HarnessBenchTest", "starting both benchmark")
             val experimental = settings.settings.first().localModelExperimental
             try {

@@ -1,11 +1,11 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
-import com.androidharness.app.data.AppSettings
-import com.androidharness.app.data.SteeringMode
-import com.androidharness.app.ui.settings.SettingsPage
-import com.androidharness.app.ui.settings.settingsDeepLink
-import com.androidharness.app.ui.settings.settingsDeepLinkAnchor
-import com.androidharness.app.ui.settings.settingsTarget
+import com.aikarrar.app.data.AppSettings
+import com.aikarrar.app.data.SteeringMode
+import com.aikarrar.app.ui.settings.SettingsPage
+import com.aikarrar.app.ui.settings.settingsDeepLink
+import com.aikarrar.app.ui.settings.settingsDeepLinkAnchor
+import com.aikarrar.app.ui.settings.settingsTarget
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull

@@ -1,4 +1,4 @@
-package com.androidharness.app.plugins
+package com.aikarrar.app.plugins
 
 import android.content.ContextWrapper
 import android.graphics.Bitmap
@@ -19,13 +19,13 @@ import androidx.javascriptengine.JavaScriptSandbox
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.config.HarnessConfigRepository
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.settings.PluginManagerSection
-import com.androidharness.app.ui.settings.PluginMcpServersSection
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.config.HarnessConfigRepository
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.settings.PluginManagerSection
+import com.aikarrar.app.ui.settings.PluginMcpServersSection
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.json.*
@@ -37,7 +37,7 @@ import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import java.util.concurrent.atomic.AtomicInteger
-import com.androidharness.app.data.env.PackageInstallStatus
+import com.aikarrar.app.data.env.PackageInstallStatus
 
 @RunWith(AndroidJUnit4::class)
 class PluginManagerDeviceTest {
@@ -178,14 +178,14 @@ class PluginManagerDeviceTest {
             val candidate = f.manager.prepare(PluginOrigin("archive", Uri.fromFile(zip).toString()))
             f.manager.install(candidate, "global", "Global")
             val config = HarnessConfigRepository(f.context, c.keys, f.manager).load(f.workspace)
-            val mcp = com.androidharness.app.tools.mcp.McpManager(f.context, c.linuxEnv, c.keys)
+            val mcp = com.aikarrar.app.tools.mcp.McpManager(f.context, c.linuxEnv, c.keys)
             try {
                 assertTrue(mcp.activeTools(f.workspace, config, leaseId = "plugin-fixture").isEmpty())
                 mcp.approveWorkspace(f.workspace, config)
                 val tools = withTimeout(20_000) { mcp.activeTools(f.workspace, config, leaseId = "plugin-fixture") }
                 assertEquals(mcp.statuses.value.toString(), 1, tools.size)
                 assertTrue(tools.single().name.startsWith("mcp__device_mcp_"))
-                val result = tools.single().execute(buildJsonObject {}, com.androidharness.app.tools.ToolContext(f.workspace))
+                val result = tools.single().execute(buildJsonObject {}, com.aikarrar.app.tools.ToolContext(f.workspace))
                 assertTrue(result.output.contains("INSTALLED_MCP_TOOL_RESULT"))
                 mcp.releaseWorkspaceTools("plugin-fixture")
                 assertTrue(mcp.statuses.value.isEmpty())

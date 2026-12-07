@@ -1,8 +1,8 @@
-package com.androidharness.app.ui.chat.components
+package com.aikarrar.app.ui.chat.components
 
-import com.androidharness.app.agent.SubagentRun
-import com.androidharness.app.agent.SubagentStatus
-import com.androidharness.app.core.ToolCallData
+import com.aikarrar.app.agent.SubagentRun
+import com.aikarrar.app.agent.SubagentStatus
+import com.aikarrar.app.core.ToolCallData
 import org.junit.Assert.*
 import org.junit.Test
 

@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
@@ -13,13 +13,13 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.core.ToolCallData
-import com.androidharness.app.ui.chat.components.ThinkingBlock
-import com.androidharness.app.ui.chat.components.ToolGroupCard
-import com.androidharness.app.ui.chat.components.TurnActivityCard
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.core.ToolCallData
+import com.aikarrar.app.ui.chat.components.ThinkingBlock
+import com.aikarrar.app.ui.chat.components.ToolGroupCard
+import com.aikarrar.app.ui.chat.components.TurnActivityCard
+import com.aikarrar.app.ui.theme.HarnessTheme
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

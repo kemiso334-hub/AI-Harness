@@ -1,6 +1,6 @@
-package com.androidharness.app.data
+package com.aikarrar.app.data
 
-import com.androidharness.app.data.db.MemoryEntity
+import com.aikarrar.app.data.db.MemoryEntity
 import kotlinx.serialization.json.Json
 import org.junit.Assert.*
 import org.junit.Test

@@ -1,6 +1,6 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
-import com.androidharness.app.core.*
+import com.aikarrar.app.core.*
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Test

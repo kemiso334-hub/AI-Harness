@@ -1,4 +1,4 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

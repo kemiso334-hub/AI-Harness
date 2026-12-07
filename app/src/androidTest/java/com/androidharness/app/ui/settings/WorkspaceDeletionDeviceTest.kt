@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.graphics.Bitmap
 import android.os.SystemClock
@@ -7,11 +7,11 @@ import androidx.activity.compose.setContent
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.ui.chat.ChatListTestActivity
-import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.workspace.ChatWorkspaceGrant
-import com.androidharness.app.workspace.ChatWorkspaceSelection
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.ui.theme.HarnessTheme
+import com.aikarrar.app.workspace.ChatWorkspaceGrant
+import com.aikarrar.app.workspace.ChatWorkspaceSelection
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*

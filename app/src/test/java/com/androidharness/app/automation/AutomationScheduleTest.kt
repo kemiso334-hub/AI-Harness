@@ -1,4 +1,4 @@
-package com.androidharness.app.automation
+package com.aikarrar.app.automation
 
 import org.junit.Assert.*
 import org.junit.Test

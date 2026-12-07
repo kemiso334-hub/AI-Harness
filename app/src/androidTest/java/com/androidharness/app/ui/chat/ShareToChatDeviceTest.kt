@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.content.ClipData
 import android.content.ComponentName
@@ -12,9 +12,9 @@ import androidx.core.content.FileProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.data.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.data.*
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
@@ -166,7 +166,7 @@ class ShareToChatDeviceTest {
                     val density = androidx.compose.ui.platform.LocalDensity.current
                     androidx.compose.runtime.CompositionLocalProvider(
                         androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density, 1.5f)) {
-                        com.androidharness.app.ui.theme.HarnessTheme { com.androidharness.app.ui.AppNav(c) }
+                        com.aikarrar.app.ui.theme.HarnessTheme { com.aikarrar.app.ui.AppNav(c) }
                     }
                 } }
                 await("Workspace files")
@@ -213,7 +213,7 @@ class ShareToChatDeviceTest {
     }
     private fun share(intent: Intent) {
         c.appContext.startActivity(intent.apply {
-            component = ComponentName(c.appContext.packageName, "com.androidharness.app.ShareToChat")
+            component = ComponentName(c.appContext.packageName, "com.aikarrar.app.ShareToChat")
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         })
     }

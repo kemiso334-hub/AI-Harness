@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -23,18 +23,18 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.Role
-import com.androidharness.app.core.ToolCallData
-import com.androidharness.app.data.env.EnvState
-import com.androidharness.app.data.ThemeMode
-import com.androidharness.app.data.AppSettings
-import com.androidharness.app.ui.LocalDesktopInput
-import com.androidharness.app.ui.LocalDesktopLayout
-import com.androidharness.app.ui.chat.components.MessageComposer
-import com.androidharness.app.ui.chat.components.ToolCallCard
-import com.androidharness.app.ui.common.PackageInstallProgress
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.core.ToolCallData
+import com.aikarrar.app.data.env.EnvState
+import com.aikarrar.app.data.ThemeMode
+import com.aikarrar.app.data.AppSettings
+import com.aikarrar.app.ui.LocalDesktopInput
+import com.aikarrar.app.ui.LocalDesktopLayout
+import com.aikarrar.app.ui.chat.components.MessageComposer
+import com.aikarrar.app.ui.chat.components.ToolCallCard
+import com.aikarrar.app.ui.common.PackageInstallProgress
+import com.aikarrar.app.ui.theme.HarnessTheme
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,7 +65,7 @@ class ComposerProgressDeviceTest {
                     }
                 }
             } }
-            val description = context.getString(com.androidharness.app.R.string.ui_recording_release_to_send_slide_left_to)
+            val description = context.getString(com.aikarrar.app.R.string.ui_recording_release_to_send_slide_left_to)
             await { find { it.contentDescription?.toString() == description } != null }
             SystemClock.sleep(500)
             val mic = bounds(requireNotNull(find { it.contentDescription?.toString() == description }))
@@ -81,14 +81,14 @@ class ComposerProgressDeviceTest {
             assertTrue("The recording lock rail must draw above the composer", railPixels > 200)
             screenshot("composer-recording-rail")
             instrumentation.runOnMainSync { recording.value = GroqRecordState.LOCKED }
-            val transcribe = context.getString(com.androidharness.app.R.string.ui_transcribe_voice_message)
+            val transcribe = context.getString(com.aikarrar.app.R.string.ui_transcribe_voice_message)
             await { find { it.contentDescription?.toString() == transcribe } != null }
             var action = requireNotNull(find { it.contentDescription?.toString() == transcribe })
             while (!action.isClickable && action.parent != null) action = action.parent
             assertTrue(action.performAction(AccessibilityNodeInfo.ACTION_CLICK))
             assertEquals(1, transcribed.get())
             instrumentation.runOnMainSync { recording.value = GroqRecordState.TRANSCRIBING }
-            awaitText(context.getString(com.androidharness.app.R.string.voice_transcribing))
+            awaitText(context.getString(com.aikarrar.app.R.string.voice_transcribing))
             instrumentation.runOnMainSync { recording.value = GroqRecordState.IDLE }
         }
     }
@@ -131,7 +131,7 @@ class ComposerProgressDeviceTest {
                     }
                 }
             } }
-            val idle = context.getString(com.androidharness.app.R.string.ui_tap_to_lock_recording_hold_to_record)
+            val idle = context.getString(com.aikarrar.app.R.string.ui_tap_to_lock_recording_hold_to_record)
             val density = context.resources.displayMetrics.density
             fun node(description: String): AccessibilityNodeInfo {
                 await { find { it.contentDescription?.toString() == description } != null }
@@ -172,11 +172,11 @@ class ComposerProgressDeviceTest {
             gesture()
             await { state.value == GroqRecordState.TRANSCRIBING }
             assertEquals(1, finishes.get())
-            awaitText(context.getString(com.androidharness.app.R.string.voice_transcribing))
+            awaitText(context.getString(com.aikarrar.app.R.string.voice_transcribing))
             assertNull("Processing cannot start another recording", find { it.contentDescription?.toString() == idle })
             assertEquals("Voice processing never sends the existing draft", 0, sends.get())
             screenshot("voice-transcribing")
-            click(context.getString(com.androidharness.app.R.string.settings_action_cancel))
+            click(context.getString(com.aikarrar.app.R.string.settings_action_cancel))
             await { state.value == GroqRecordState.IDLE }
             assertEquals(1, cancels.get())
             gesture(dx = -125 * density)
@@ -186,22 +186,22 @@ class ComposerProgressDeviceTest {
             await { state.value == GroqRecordState.LOCKED }
             SystemClock.sleep(500)
             screenshot("voice-hands-free")
-            click(context.getString(com.androidharness.app.R.string.ui_transcribe_voice_message))
+            click(context.getString(com.aikarrar.app.R.string.ui_transcribe_voice_message))
             await { state.value == GroqRecordState.TRANSCRIBING }
             assertEquals(2, finishes.get())
             assertEquals(0, sends.get())
             instrumentation.runOnMainSync { state.value = GroqRecordState.IDLE }
             click(idle)
             await { state.value == GroqRecordState.LOCKED }
-            click(context.getString(com.androidharness.app.R.string.ui_discard_recording))
+            click(context.getString(com.aikarrar.app.R.string.ui_discard_recording))
             await { state.value == GroqRecordState.IDLE }
             assertEquals(3, cancels.get())
             click(idle)
             await { state.value == GroqRecordState.LOCKED }
-            click(context.getString(com.androidharness.app.R.string.ui_transcribe_voice_message))
+            click(context.getString(com.aikarrar.app.R.string.ui_transcribe_voice_message))
             await { state.value == GroqRecordState.TRANSCRIBING }
             assertEquals(3, finishes.get())
-            click(context.getString(com.androidharness.app.R.string.settings_action_cancel))
+            click(context.getString(com.aikarrar.app.R.string.settings_action_cancel))
             await { state.value == GroqRecordState.IDLE }
             assertEquals(4, cancels.get())
             awaitText("Keep this queued draft")
@@ -233,18 +233,18 @@ class ComposerProgressDeviceTest {
             SystemClock.sleep(400)
             val density = context.resources.displayMetrics.density
             assertTrue("Recording stays in one compact row at large fonts", composerHeight.get() <= 80 * density)
-            val finish = bounds(requireNotNull(find { it.contentDescription?.toString() == context.getString(com.androidharness.app.R.string.ui_transcribe_voice_message) }))
+            val finish = bounds(requireNotNull(find { it.contentDescription?.toString() == context.getString(com.aikarrar.app.R.string.ui_transcribe_voice_message) }))
             val timer = bounds(requireNotNull(find { it.text?.toString() == "1:12" }))
             assertFalse("Timer and finish targets do not overlap", Rect.intersects(timer, finish))
             screenshot("voice-large-font-locked")
             instrumentation.runOnMainSync { state.value = GroqRecordState.TRANSCRIBING }
-            val label = context.getString(com.androidharness.app.R.string.voice_transcribing)
+            val label = context.getString(com.aikarrar.app.R.string.voice_transcribing)
             awaitText(label)
             val text = bounds(requireNotNull(find { it.text?.toString() == label }))
             assertTrue("Processing title stays compact at large fonts", text.height() <= 64 * density)
             assertTrue("Processing label stays within the narrow panel", text.right <= 320 * density)
             await {
-                find { it.contentDescription?.toString() == context.getString(com.androidharness.app.R.string.settings_action_cancel) }
+                find { it.contentDescription?.toString() == context.getString(com.aikarrar.app.R.string.settings_action_cancel) }
                     ?.let { it.isVisibleToUser && bounds(it).bottom <= context.resources.displayMetrics.heightPixels } == true
             }
             SystemClock.sleep(400) // Inspect the settled panel, while its progress animation continues.

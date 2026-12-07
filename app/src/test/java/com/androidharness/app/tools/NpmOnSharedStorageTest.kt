@@ -1,4 +1,4 @@
-package com.androidharness.app.tools
+package com.aikarrar.app.tools
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -9,7 +9,7 @@ import java.io.File
 class NpmOnSharedStorageTest {
 
     private val shared = File("/storage/emulated/0/Projects/app")
-    private val appData = File("/data/user/0/com.androidharness.app/workspace")
+    private val appData = File("/data/user/0/com.aikarrar.app/workspace")
     private val system = File("/system/etc")
 
     @Test

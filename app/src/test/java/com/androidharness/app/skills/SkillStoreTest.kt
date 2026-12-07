@@ -1,4 +1,4 @@
-package com.androidharness.app.skills
+package com.aikarrar.app.skills
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -156,12 +156,12 @@ class SkillStoreTest {
         guide(alpha, "Alpha guide")
         guide(beta, "Beta guide")
         val bindings = listOf(
-            com.androidharness.app.workspace.ChatWorkspaceBinding("a", "Alpha", false, com.androidharness.app.workspace.FileFs(alpha)),
-            com.androidharness.app.workspace.ChatWorkspaceBinding("b", "Beta", true, com.androidharness.app.workspace.FileFs(beta)))
+            com.aikarrar.app.workspace.ChatWorkspaceBinding("a", "Alpha", false, com.aikarrar.app.workspace.FileFs(alpha)),
+            com.aikarrar.app.workspace.ChatWorkspaceBinding("b", "Beta", true, com.aikarrar.app.workspace.FileFs(beta)))
         val base = store()
-        val captured = base.forWorkspace(com.androidharness.app.workspace.ChatWorkspaceFs("a", bindings))
+        val captured = base.forWorkspace(com.aikarrar.app.workspace.ChatWorkspaceFs("a", bindings))
         assertTrue(captured.view("androidharness-environment").getOrThrow().content.contains("Alpha guide"))
-        assertTrue(base.forWorkspace(com.androidharness.app.workspace.ChatWorkspaceFs("b", bindings))
+        assertTrue(base.forWorkspace(com.aikarrar.app.workspace.ChatWorkspaceFs("b", bindings))
             .view("androidharness-environment").getOrThrow().content.contains("Beta guide"))
         assertTrue(captured.view("androidharness-environment").getOrThrow().content.contains("Alpha guide"))
     }
@@ -189,7 +189,7 @@ class SkillStoreTest {
         val unbound = base.view("runner").getOrThrow().content
         assertTrue(unbound, unbound.contains("Run ${mine.path}/go.sh in \${CLAUDE_PROJECT_DIR}"))
         val workspace = tmp.newFolder("open-project")
-        val bound = base.forWorkspace(com.androidharness.app.workspace.FileFs(workspace))
+        val bound = base.forWorkspace(com.aikarrar.app.workspace.FileFs(workspace))
         val withProject = bound.view("runner").getOrThrow().content
         assertTrue(withProject, withProject.contains("Run ${mine.path}/go.sh in ${workspace.path}"))
     }
@@ -199,7 +199,7 @@ class SkillStoreTest {
         val inProject = workspace.resolve(".harness/skills/helper").apply { mkdirs() }
         inProject.resolve("SKILL.md").writeText(skill("helper", "work", "Use \${CLAUDE_SKILL_DIR}/tool.py"))
         val base = store(bundled = mapOf("plain" to SkillStore.BundledSkill("plain", skill("plain", "work", "See \${CLAUDE_SKILL_DIR}/x"))))
-        val bound = base.forWorkspace(com.androidharness.app.workspace.FileFs(workspace))
+        val bound = base.forWorkspace(com.aikarrar.app.workspace.FileFs(workspace))
         assertTrue(bound.view("helper").getOrThrow().content.contains("Use ${inProject.path}/tool.py"))
         assertTrue(bound.view("plain").getOrThrow().content.contains("See \${CLAUDE_SKILL_DIR}/x"))
     }

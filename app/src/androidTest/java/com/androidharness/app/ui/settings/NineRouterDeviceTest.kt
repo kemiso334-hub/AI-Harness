@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.content.Intent
 import androidx.activity.compose.setContent
@@ -11,9 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.MainActivity
-import com.androidharness.app.router.*
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.MainActivity
+import com.aikarrar.app.router.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.*
@@ -117,7 +117,7 @@ class NineRouterDeviceTest {
         var dark by mutableStateOf(false)
         try {
             instrumentation.runOnMainSync { activity.setContent {
-                com.androidharness.app.ui.theme.HarnessTheme(themeMode = if (dark) com.androidharness.app.data.ThemeMode.DARK else com.androidharness.app.data.ThemeMode.LIGHT) {
+                com.aikarrar.app.ui.theme.HarnessTheme(themeMode = if (dark) com.aikarrar.app.data.ThemeMode.DARK else com.aikarrar.app.data.ThemeMode.LIGHT) {
                     Surface(Modifier.fillMaxSize()) {
                         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(16.dp)) {
                             NineRouterPanel(snapshot, {}, {}, {}, {}, {})

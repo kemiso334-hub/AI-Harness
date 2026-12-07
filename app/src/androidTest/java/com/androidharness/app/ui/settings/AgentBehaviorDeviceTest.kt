@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.settings
+package com.aikarrar.app.ui.settings
 
 import android.graphics.Bitmap
 import android.os.SystemClock
@@ -20,9 +20,9 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.agent.PermissionMode
-import com.androidharness.app.data.AppSettings
-import com.androidharness.app.ui.chat.ChatListTestActivity
+import com.aikarrar.app.agent.PermissionMode
+import com.aikarrar.app.data.AppSettings
+import com.aikarrar.app.ui.chat.ChatListTestActivity
 import java.io.File
 import org.junit.Assert.*
 import org.junit.Test

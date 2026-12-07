@@ -1,17 +1,17 @@
-package com.androidharness.app.skills
+package com.aikarrar.app.skills
 
 import android.content.ContextWrapper
 import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.config.HarnessConfigRepository
-import com.androidharness.app.data.env.ShellTierRouter
-import com.androidharness.app.plugins.PluginManager
-import com.androidharness.app.plugins.PluginOrigin
-import com.androidharness.app.tools.ShellTool
-import com.androidharness.app.tools.ToolContext
-import com.androidharness.app.workspace.FileFs
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.config.HarnessConfigRepository
+import com.aikarrar.app.data.env.ShellTierRouter
+import com.aikarrar.app.plugins.PluginManager
+import com.aikarrar.app.plugins.PluginOrigin
+import com.aikarrar.app.tools.ShellTool
+import com.aikarrar.app.tools.ToolContext
+import com.aikarrar.app.workspace.FileFs
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout

@@ -1,6 +1,6 @@
-package com.androidharness.app.llm
+package com.aikarrar.app.llm
 
-import com.androidharness.app.core.*
+import com.aikarrar.app.core.*
 import org.junit.Assert.*
 import org.junit.Test
 

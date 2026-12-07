@@ -1,10 +1,10 @@
-package com.androidharness.app.agent
+package com.aikarrar.app.agent
 
-import com.androidharness.app.core.ChatMessage
-import com.androidharness.app.core.ImageData
-import com.androidharness.app.core.ImageRef
-import com.androidharness.app.core.Role
-import com.androidharness.app.llm.visionCapable
+import com.aikarrar.app.core.ChatMessage
+import com.aikarrar.app.core.ImageData
+import com.aikarrar.app.core.ImageRef
+import com.aikarrar.app.core.Role
+import com.aikarrar.app.llm.visionCapable
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

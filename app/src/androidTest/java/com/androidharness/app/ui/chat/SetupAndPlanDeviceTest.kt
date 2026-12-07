@@ -1,4 +1,4 @@
-package com.androidharness.app.ui.chat
+package com.aikarrar.app.ui.chat
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -16,10 +16,10 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.androidharness.app.HarnessApp
-import com.androidharness.app.ui.chat.components.PlanApprovalCard
-import com.androidharness.app.ui.setup.SetupScreen
-import com.androidharness.app.ui.theme.HarnessTheme
+import com.aikarrar.app.HarnessApp
+import com.aikarrar.app.ui.chat.components.PlanApprovalCard
+import com.aikarrar.app.ui.setup.SetupScreen
+import com.aikarrar.app.ui.theme.HarnessTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
@@ -40,7 +40,7 @@ class SetupAndPlanDeviceTest {
         val finished = AtomicBoolean(false)
         try {
             // The runner changes this grant before instrumentation, because revocation kills the app.
-            assertFalse(com.androidharness.app.data.env.StorageAccess.isGranted(c.appContext))
+            assertFalse(com.aikarrar.app.data.env.StorageAccess.isGranted(c.appContext))
             c.settings.setOnboardingDone(false)
             ActivityScenario.launch(ChatListTestActivity::class.java).use { scenario ->
                 scenario.onActivity { host -> host.setContent { HarnessTheme { SetupScreen(c) { finished.set(true) } } } }
