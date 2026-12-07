@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "name": "AI Harness Knowledge Index",
+  "version": "ALL+1",
+  "generated_at": "2026-12-07T02:54:48Z",
+  "source_root": "AI-Harness/project",
+  "upstream": "https://github.com/Sanuu7/AndroidHarness",
+  "commit": "",
+  "files": 2616,
+  "chunks": 26214,
+  "characters": 39490580,
+  "by_kind": {
+    "docs": 120,
+    "config": 40,
+    "source": 1941,
+    "test": 515
+  },
+  "by_lang": {
+    "markdown": 119,
+    "kotlin": 1280,
+    "properties": 3,
+    "text": 13,
+    "yaml": 7,
+    "proguard": 1,
+    "xml": 1142,
+    "json": 30,
+    "python": 3,
+    "java": 5,
+    "aidl": 1,
+    "javascript": 5,
+    "html": 2,
+    "css": 1,
+    "shell": 3,
+    "toml": 1
+  },
+  "db_bytes": 65085440,
+  "db_sha256": "1ccae103d1ad0f6b0859f4fa1c0884f678c246d9c60e84da8163e9e0619442bd",
+  "tokenizer": "unicode61",
+  "fts_built_in": false,
+  "query_modes": [
+    "fts5",
+    "fts4",
+    "like"
+  ]
+}
