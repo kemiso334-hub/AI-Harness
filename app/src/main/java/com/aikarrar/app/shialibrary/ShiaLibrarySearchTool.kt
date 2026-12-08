@@ -6,6 +6,8 @@ import com.aikarrar.app.tools.ToolResult
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
+import kotlinx.serialization.json.putJsonObject
 
 class ShiaLibrarySearchTool : Tool {
     override val name = "shia_library_search"
