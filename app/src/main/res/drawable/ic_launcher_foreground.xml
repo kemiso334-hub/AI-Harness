@@ -1,20 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AH monogram: the A's right leg is the H's left leg, and one strap crosses both letters. -->
+<!-- KAI monogram for AI-KARRAR launcher icon -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- A diagonal and shared stem -->
+    <!-- K -->
     <path
         android:fillColor="#FFF4F4F7"
-        android:pathData="M32.04,72.36 L39.96,72.36 L51.12,51.79 L51.12,72.36 L58.32,72.36 L58.32,35.64 L51.12,35.64 Z" />
-    <!-- H right leg -->
+        android:pathData="M24,36 L30,36 L30,72 L24,72 Z" />
     <path
         android:fillColor="#FFF4F4F7"
-        android:pathData="M68.76,35.64 L75.96,35.64 L75.96,72.36 L68.76,72.36 Z" />
-    <!-- strap -->
+        android:pathData="M30,54 L46,36 L52,36 L36,54 L52,72 L46,72 Z" />
+    <!-- A -->
+    <path
+        android:fillColor="#FFF4F4F7"
+        android:pathData="M56,72 L62,36 L68,36 L74,72 L68,72 L66.5,62 L57.5,62 L56,72 Z M58.5,57 L65.5,57 L62,42 Z" />
+    <!-- I -->
+    <path
+        android:fillColor="#FFF4F4F7"
+        android:pathData="M80,36 L86,36 L86,72 L80,72 Z" />
+    <!-- accent strap -->
     <path
         android:fillColor="#FF3DDC84"
-        android:pathData="M37.66,61.56 L40.64,55.8 L75.96,55.8 L75.96,61.56 Z" />
+        android:pathData="M24,60 L86,60 L86,64 L24,64 Z" />
 </vector>
