@@ -30,12 +30,12 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Build release APK
+        run: ./gradlew :app:assembleRelease --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AI-Harness-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: AI-KARRAR-release-apk
+          path: app/build/outputs/apk/release/*.apk
           retention-days: 30
