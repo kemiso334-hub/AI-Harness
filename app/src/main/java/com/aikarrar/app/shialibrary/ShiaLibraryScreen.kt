@@ -11,7 +11,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun ShiaLibraryScreen() {
     var status by remember { mutableStateOf("جاهز") }
-    var books by remember { mutableStateOf<List<ScrapedBook>>(emptyList()) }
+    var books by remember { mutableStateOf<List<ShiaLibraryScraper.ScrapedBook>>(emptyList()) }
     var sectionId by remember { mutableStateOf("30") }
 
     Column(Modifier.fillMaxSize().padding(16.dp)) {
