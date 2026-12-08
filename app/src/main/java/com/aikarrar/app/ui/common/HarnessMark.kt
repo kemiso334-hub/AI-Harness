@@ -18,12 +18,11 @@ import androidx.compose.ui.unit.dp
 import com.aikarrar.app.ui.theme.LocalHarnessGlass
 
 /**
- * The Harness brand mark: an AH monogram. The A's right leg is also the H's left
- * leg, and one strap crosses both letters.
+ * The AI-KARRAR brand mark: a KAI monogram. Three letters K, A, I.
  *
- * Geometry mirrors `res/drawable/ic_launcher_monochrome.xml` (the launcher icon)
- * scaled to a 24dp viewport, so the in-app identity and the home-screen icon match.
- * Filled, not stroked, it stays crisp at 14dp and holds up at 56dp.
+ * Geometry mirrors the launcher icon scaled to a 24dp viewport, so the in-app
+ * identity and the home-screen icon match. Filled, not stroked, it stays crisp
+ * at 14dp and holds up at 56dp.
  */
 val PromptMark: ImageVector = ImageVector.Builder(
     name = "PromptMark",
@@ -32,46 +31,69 @@ val PromptMark: ImageVector = ImageVector.Builder(
     viewportWidth = 24f,
     viewportHeight = 24f,
 ).apply {
+    // K vertical stem
     path(fill = SolidColor(Color.Black)) {
-        // A diagonal and shared stem
-        moveTo(2f, 20.36f)
-        lineTo(5.6f, 20.36f)
-        lineTo(10.69f, 10.99f)
-        lineTo(10.69f, 20.36f)
-        lineTo(13.97f, 20.36f)
-        lineTo(13.97f, 3.64f)
-        lineTo(10.69f, 3.64f)
+        moveTo(2f, 4f)
+        lineTo(5f, 4f)
+        lineTo(5f, 20f)
+        lineTo(2f, 20f)
         close()
     }
+    // K upper diagonal
     path(fill = SolidColor(Color.Black)) {
-        // H right leg
-        moveTo(18.72f, 3.64f)
-        lineTo(22f, 3.64f)
-        lineTo(22f, 20.36f)
-        lineTo(18.72f, 20.36f)
+        moveTo(5f, 12f)
+        lineTo(9f, 4f)
+        lineTo(12f, 4f)
+        lineTo(8f, 12f)
         close()
     }
+    // K lower diagonal
     path(fill = SolidColor(Color.Black)) {
-        // strap
-        moveTo(4.55f, 15.44f)
-        lineTo(5.92f, 12.82f)
-        lineTo(22f, 12.82f)
-        lineTo(22f, 15.44f)
+        moveTo(5f, 12f)
+        lineTo(8f, 12f)
+        lineTo(12f, 20f)
+        lineTo(9f, 20f)
+        close()
+    }
+    // A left leg
+    path(fill = SolidColor(Color.Black)) {
+        moveTo(13f, 20f)
+        lineTo(15.5f, 4f)
+        lineTo(17f, 4f)
+        lineTo(14.5f, 20f)
+        close()
+    }
+    // A right leg
+    path(fill = SolidColor(Color.Black)) {
+        moveTo(19.5f, 4f)
+        lineTo(22f, 4f)
+        lineTo(19.5f, 20f)
+        lineTo(17f, 20f)
+        close()
+    }
+    // A crossbar
+    path(fill = SolidColor(Color.Black)) {
+        moveTo(14.5f, 12f)
+        lineTo(18.5f, 12f)
+        lineTo(18.5f, 14f)
+        lineTo(14.5f, 14f)
+        close()
+    }
+    // I
+    path(fill = SolidColor(Color.Black)) {
+        moveTo(20f, 4f)
+        lineTo(23f, 4f)
+        lineTo(23f, 20f)
+        lineTo(20f, 20f)
         close()
     }
 }.build()
 
-/**
- * Brand tile: the AH monogram on a near-black (light theme) / near-white (dark
- * theme) rounded square. Deliberately monochrome, the dynamic accent is reserved
- * for actions, not logos.
- */
 @Composable
 fun HarnessMark(
     size: Dp,
     modifier: Modifier = Modifier,
 ) {
-    // Harness Glass clears the surface role, so the glyph falls back to the glass base color.
     val ink = MaterialTheme.colorScheme.surface.takeIf { it.alpha > 0f } ?: LocalHarnessGlass.current.surface
     Surface(
         color = MaterialTheme.colorScheme.onSurface,
