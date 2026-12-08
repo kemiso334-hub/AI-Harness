@@ -213,6 +213,7 @@ class ToolRegistry(private val tools: List<Tool>) {
                     )
                 )
             }
+            baseTools.add(com.aikarrar.app.shialibrary.ShiaLibrarySearchTool())
             return ToolRegistry(baseTools)
         }
     }
