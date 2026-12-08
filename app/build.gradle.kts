@@ -60,6 +60,7 @@ android {
 
     defaultConfig {
         applicationId = "com.aikarrar.app"
+        archivesBaseName = "Shia-Library-Manager"
         minSdk = 26
         targetSdk = 36
         versionCode = 43
