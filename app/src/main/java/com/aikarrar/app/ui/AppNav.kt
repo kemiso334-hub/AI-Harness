@@ -89,7 +89,7 @@ import com.aikarrar.app.ui.files.WorkspaceEditorScreen
 import com.aikarrar.app.ui.files.FilesScreen
 import com.aikarrar.app.ui.settings.ProvidersScreen
 import com.aikarrar.app.ui.settings.SettingsScreen
-import com.aikarrar.app.ui.settings.SkillsScreen
+import com.aikarrar.app.shialibrary.ShiaLibraryScreen
 import com.aikarrar.app.ui.setup.SetupScreen
 import com.aikarrar.app.ui.terminal.TerminalScreen
 import kotlinx.coroutines.delay
@@ -982,7 +982,9 @@ fun AppNav(container: AppContainer) {
                     },
                 )
             }
-            // Restore back stacks saved by builds that included the removed page.
+            composable("shia-library") {
+                ShiaLibraryScreen()
+            }
             composable("my-ai") {
                 androidx.compose.runtime.LaunchedEffect(Unit) {
                     nav.navigate("settings") { popUpTo("my-ai") { inclusive = true }; launchSingleTop = true }
