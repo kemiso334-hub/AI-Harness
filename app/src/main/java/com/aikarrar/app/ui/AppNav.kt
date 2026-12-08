@@ -89,6 +89,7 @@ import com.aikarrar.app.ui.files.WorkspaceEditorScreen
 import com.aikarrar.app.ui.files.FilesScreen
 import com.aikarrar.app.ui.settings.ProvidersScreen
 import com.aikarrar.app.ui.settings.SettingsScreen
+import com.aikarrar.app.ui.settings.SkillsScreen
 import com.aikarrar.app.shialibrary.ShiaLibraryScreen
 import com.aikarrar.app.ui.setup.SetupScreen
 import com.aikarrar.app.ui.terminal.TerminalScreen
