@@ -25,5 +25,3 @@ class ShiaLibrarySearchTool : Tool {
         return ToolResult(true, "Shia Library search: not yet wired to storage (stub).")
     }
 }
-EOF
-echo done
